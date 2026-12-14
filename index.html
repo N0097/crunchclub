@@ -19,14 +19,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* header */
 header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px clamp(14px,3vw,36px);pointer-events:none}
 header>*{pointer-events:auto}
-.logo img{display:block;height:54px;width:auto;filter:drop-shadow(0 4px 10px rgba(60,10,20,.18))}
+.logo img{display:block;height:68px;width:auto;filter:drop-shadow(0 4px 10px rgba(60,10,20,.18))}
 header nav{margin-left:auto;display:flex;gap:6px}
 header nav a,.hbtn{font-size:15px;text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--cream);color:var(--maroon);box-shadow:0 2px 0 rgba(110,22,38,.25)}
 header nav a:hover,.hbtn:hover{transform:translateY(-2px) rotate(-2deg)}
 .burger{width:46px;height:46px;border-radius:50%;background:var(--maroon);display:grid;place-items:center}
 .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:3px;border-radius:3px;background:var(--cream);position:relative;content:""}
 .burger span::before{position:absolute;top:-7px}.burger span::after{position:absolute;top:7px}
-@media(max-width:700px){header nav{display:none}.logo img{height:46px}.hbtn{margin-left:auto}}
+@media(max-width:700px){header nav{display:none}.logo img{height:56px}.hbtn{margin-left:auto}}
 /* views */
 main>section{display:none}
 main>section.on{display:block}
@@ -127,7 +127,7 @@ body.open .drawer.cur{transform:none}
 </head>
 <body>
 <header>
-  <a class="logo" href="#home" aria-label="Crunch Club home"><img id="logo" src="img/logo.png" alt="crunch club"></a>
+  <a class="logo" href="#home" aria-label="Crunch Club home"><img id="logo" src="img/logo.png?v=2" alt="crunch club, gourmet popcorn"></a>
   <nav><a href="#products">Popcorns</a><a href="#about">About</a></nav>
   <button class="hbtn" data-open="cart">Order</button>
   <button class="burger" data-open="menu" aria-label="Open menu"><span></span></button>
