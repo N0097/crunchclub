@@ -296,6 +296,8 @@ function layout(){
 const TINR=(420+92)/360;
 const bedH=()=>Math.max(90,Math.min(H*.2,190));
 function setFlavourScale(s){if(!loaded(PILE[s]))return;const bhh=bedH();BS=bhh*.925/(PILE[s].naturalHeight*.93);const r=SPR[s].rad;KR=r.reduce((a,b)=>a+b,0)/r.length*BS}
+const SHADE={};function pileShade(s){if(SHADE[s])return SHADE[s];const im=PILE[s],t=document.createElement("canvas");t.width=t.height=24;const x=t.getContext("2d");x.drawImage(im,0,0,24,24);let r=0,g=0,bl=0,n=0;try{const q=x.getImageData(0,0,24,24).data;for(let i=0;i<q.length;i+=4)if(q[i+3]>200){r+=q[i];g+=q[i+1];bl+=q[i+2];n++}}catch(e){}
+ if(!n)return "rgba(40,20,15,1)";return SHADE[s]=`rgb(${Math.round(r/n*.42)},${Math.round(g/n*.42)},${Math.round(bl/n*.42)})`}
 function buildBed(s){if(!loaded(PILE[s])){bed=null;heightMap=null;return}
  // a real heap made from this flavour's photo, packed edge to edge with overlap
  const bh=bedH();
@@ -304,11 +306,16 @@ function buildBed(s){if(!loaded(PILE[s])){bed=null;heightMap=null;return}
  while(x<W+bh*.3){i++;const h=bh*R(.85,1),w=im.naturalWidth/im.naturalHeight*h;items.push([im,x,bh+30-h,w,h,i%3==1]);x+=w*.62}
  // the bottom 7% of the photo shows the tin rim, so leave it out
  const put=(im,x,y,w,h,fl)=>{const sw=im.naturalWidth,sh=im.naturalHeight*.93;if(fl){b.save();b.translate(x+w,0);b.scale(-1,1);b.drawImage(im,0,0,sw,sh,0,y,w,h);b.restore()}else b.drawImage(im,0,0,sw,sh,x,y,w,h)};
+ b.filter="brightness(.68) saturate(.9)";items.forEach(([im,x,y,w,h,fl],k)=>{if(k%2)put(im,x-w*.31,y,w,h,!fl)});
  b.filter="brightness(.8) saturate(.9)";items.forEach(([im,x,y,w,h,fl],k)=>{if(k%2)put(im,x,y-bh*.18,w,h,fl)});
  b.filter="none";items.forEach(([im,x,y,w,h,fl],k)=>{if(!(k%2))put(im,x,y,w,h,fl)});
  bed={c,y:H-(bh+30)+14,h:bh+30,t0:performance.now()};
- const d=b.getImageData(0,0,c.width,c.height).data;heightMap=new Float32Array(Math.ceil(W)+2);
- for(let X=0;X<heightMap.length;X++){const px=Math.min(c.width-1,Math.round(X*DPR));let top=c.height;for(let Y=0;Y<c.height;Y+=2){if(d[(Y*c.width+px)*4+3]>150){top=Y;break}}heightMap[X]=bed.y+top/DPR}
+ const d=b.getImageData(0,0,c.width,c.height).data;heightMap=new Float32Array(Math.ceil(W)+2);const tops=new Float32Array(heightMap.length);
+ for(let X=0;X<heightMap.length;X++){const px=Math.min(c.width-1,Math.round(X*DPR));let top=c.height;for(let Y=0;Y<c.height;Y+=2){if(d[(Y*c.width+px)*4+3]>150){top=Y;break}}tops[X]=top/DPR;heightMap[X]=bed.y+top/DPR}
+ // fill every gap under the heap's outline with a dark shade of the popcorn, so the background never shows between pieces
+ {const col=pileShade(s),n=tops.length,k=8;b.save();b.globalCompositeOperation="destination-over";b.fillStyle=col;b.beginPath();b.moveTo(0,bh+30);
+  for(let X=0;X<n;X++){let m=0;for(let j=Math.max(0,X-k);j<=Math.min(n-1,X+k);j++)m=Math.max(m,tops[j]);b.lineTo(X,Math.min(bh+30,m+5))}
+  b.lineTo(n,bh+30);b.closePath();b.fill();b.restore()}
  for(let p=0;p<3;p++)for(let X=1;X<heightMap.length-1;X++)heightMap[X]=(heightMap[X-1]+heightMap[X]*2+heightMap[X+1])/4;
 }
 const floorAt=x=>heightMap?heightMap[Math.max(0,Math.min(heightMap.length-1,Math.round(x)))]:H+400;
