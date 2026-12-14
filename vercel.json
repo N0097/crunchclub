@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/products", "destination": "/#products", "permanent": false },
+    { "source": "/products/sweetened", "destination": "/#sweetened", "permanent": false },
+    { "source": "/products/savoury", "destination": "/#savoury", "permanent": false },
+    { "source": "/about", "destination": "/#about", "permanent": false }
+  ]
+}
