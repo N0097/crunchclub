@@ -309,10 +309,10 @@ function buildBed(s){if(!loaded(PILE[s])){bed=null;heightMap=null;return}
  b.filter="brightness(.68) saturate(.9)";items.forEach(([im,x,y,w,h,fl],k)=>{if(k%2)put(im,x-w*.31,y,w,h,!fl)});
  b.filter="brightness(.8) saturate(.9)";items.forEach(([im,x,y,w,h,fl],k)=>{if(k%2)put(im,x,y-bh*.18,w,h,fl)});
  b.filter="none";items.forEach(([im,x,y,w,h,fl],k)=>{if(!(k%2))put(im,x,y,w,h,fl)});
- bed={c,y:H-(bh+30)+14,h:bh+30,t0:performance.now(),pat,col:pileShade(s)};
+ bed={c,y:H-(bh+30)+14,h:bh+30,t0:performance.now(),pat:null,col:pileShade(s)};
  const d=b.getImageData(0,0,c.width,c.height).data;heightMap=new Float32Array(Math.ceil(W)+2);const tops=new Float32Array(heightMap.length);
  for(let X=0;X<heightMap.length;X++){const px=Math.min(c.width-1,Math.round(X*DPR));let top=c.height;for(let Y=0;Y<c.height;Y+=2){if(d[(Y*c.width+px)*4+3]>150){top=Y;break}}tops[X]=top/DPR;heightMap[X]=bed.y+top/DPR}
- let pat=null;{const pc=document.createElement("canvas"),ph=Math.round(bh*.9),pw=Math.round(im.naturalWidth/im.naturalHeight*ph);pc.width=pw;pc.height=ph;const px=pc.getContext("2d");px.fillStyle=pileShade(s);px.fillRect(0,0,pw,ph);px.filter="brightness(.72) saturate(.92)";px.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*.93,0,0,pw,ph);try{pat=g.createPattern(pc,"repeat")}catch(e){}}
+ let pat=null;{const pc=document.createElement("canvas"),ph=Math.round(bh*.9),pw=Math.round(im.naturalWidth/im.naturalHeight*ph);pc.width=pw;pc.height=ph;const px=pc.getContext("2d");px.fillStyle=pileShade(s);px.fillRect(0,0,pw,ph);px.filter="brightness(.72) saturate(.92)";px.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*.93,0,0,pw,ph);try{pat=g.createPattern(pc,"repeat")}catch(e){}bed.pat=pat}
  // fill every gap under the heap's outline with deeper popcorn, and bridge the dips between mounds, so the background never shows between pieces
  {const n=tops.length,lo=(arr,k,f)=>{const o=new Float32Array(arr.length);for(let X=0;X<arr.length;X++){let m=f>0?-1e9:1e9;for(let j=Math.max(0,X-k);j<=Math.min(arr.length-1,X+k);j++)m=f>0?Math.max(m,arr[j]):Math.min(m,arr[j]);o[X]=m}return o};
   const k=Math.round(bh*.4),closed=lo(lo(tops,k,-1),k,1),inner=lo(tops,8,1);
