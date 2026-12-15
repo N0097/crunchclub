@@ -1,11 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Crunch Club</title>
+<title>Crunch Club | Gourmet Popcorn in Gurugram · 11 Flavours</title>
+<meta name="description" content="Crunch Club is a gourmet popcorn brand from Masters' Union, Gurugram. 11 flavours, from Crunchy Litchi and Caramel Krisp to Chilli Caramel and Sriracha Spice. Launching soon.">
+<link rel="canonical" href="https://crunchclub.in/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#6E1626">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crunch Club">
+<meta property="og:url" content="https://crunchclub.in/">
+<meta property="og:title" content="Crunch Club | Gourmet Popcorn in Gurugram · 11 Flavours">
+<meta property="og:description" content="Crunch Club is a gourmet popcorn brand from Masters' Union, Gurugram. 11 flavours, from Crunchy Litchi and Caramel Krisp to Chilli Caramel and Sriracha Spice. Launching soon.">
+<meta property="og:image" content="https://crunchclub.in/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crunch Club | Gourmet Popcorn in Gurugram · 11 Flavours">
+<meta name="twitter:description" content="Crunch Club is a gourmet popcorn brand from Masters' Union, Gurugram. 11 flavours, from Crunchy Litchi and Caramel Krisp to Chilli Caramel and Sriracha Spice. Launching soon.">
+<meta name="twitter:image" content="https://crunchclub.in/img/og.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Crunch Club", "alternateName": "Crunch Club Gourmet Popcorn", "url": "https://crunchclub.in/", "logo": "https://crunchclub.in/img/logo.png", "image": "https://crunchclub.in/img/og.jpg", "description": "Crunch Club is a gourmet popcorn brand from Masters' Union, Gurugram. 11 flavours, from Crunchy Litchi and Caramel Krisp to Chilli Caramel and Sriracha Spice. Launching soon.", "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressRegion": "Haryana", "addressCountry": "IN"}}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Crunch Club", "alternateName": "Crunch Club Gourmet Popcorn", "url": "https://crunchclub.in/"}]</script>
 <link rel="icon" href="/favicon.svg">
-<meta name="description" content="Crunch Club gourmet popcorn. Eleven flavours, sweetened and savoury.">
 <style>
 @font-face{font-family:"CCDisplay";src:url(font/display-black.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"CCText";src:url(font/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -106,6 +123,10 @@ main>section.on{display:block}
 #about .pagehead p{max-width:44ch;font-size:clamp(17px,2vw,22px);line-height:1.45}
 footer{padding:40px clamp(18px,6vw,80px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px;background:var(--maroon);color:var(--cream)}
 .flogo{display:block;width:min(240px,60vw);height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer .fl{flex-basis:100%;font-size:13px;line-height:1.6;opacity:.85;max-width:90ch}
+footer .lg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+footer .lg a{color:var(--cream);opacity:.85}
 /* drawers */
 .scrim{position:fixed;inset:0;background:rgba(40,8,14,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
 .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);background:var(--maroon);color:var(--cream);z-index:41;transform:translateX(105%);transition:transform .45s cubic-bezier(.3,1.3,.5,1);padding:26px 26px 40px;overflow:auto}
@@ -139,7 +160,7 @@ body.open .drawer.cur{transform:none}
       <div class="hero stage" id="hero" data-s="0">
         <canvas id="ing" aria-hidden="true"></canvas>
         <canvas id="world" aria-hidden="true"></canvas>
-        <div class="intro"><p class="plain">plain popcorn</p><h1 class="d nah jumpy" id="nah">nahh not here</h1></div>
+        <h1 class="sr">Crunch Club: gourmet popcorn from Gurugram</h1><div class="intro"><p class="plain">plain popcorn</p><p class="d nah jumpy" id="nah">nahh not here</p></div>
         <div class="scopy" id="scopy"><div class="kind" id="skind"></div><h2 class="d" id="sname"></h2><p id="sdesc"></p><p class="price">Price coming soon</p><a class="btn" id="slink" href="#products">Open</a></div>
         <div class="tinwrap" id="tinwrap" aria-hidden="true"><img id="tinbody" alt=""><img id="tinlid" alt="" src="img/tin/lid.webp"></div>
         <canvas id="front" aria-hidden="true"></canvas>
@@ -182,7 +203,8 @@ body.open .drawer.cur{transform:none}
   </section>
 </main>
 
-<footer><img class="flogo" src="img/logo-full.png" alt="crunch club, gourmet popcorn"><span>Gurugram · Prices coming soon</span></footer>
+<noscript><section><h2>Our flavours</h2><ul><li><b>Crunchy Litchi</b> (sweetened): Sweet, floral litchi on a crunchy shell.</li><li><b>Caramel Krisp</b> (sweetened): Golden caramel coating with a proper crackle.</li><li><b>Double Choco Fudge</b> (sweetened): Chocolate on chocolate. Fudge-level rich.</li><li><b>Blueberry</b> (sweetened): Bright, fruity blueberry sweetness.</li><li><b>Confetti</b> (sweetened): Every piece a different colour. Our Christmas special, in limited stock.</li><li><b>Matcha</b> (sweetened): Green tea, sweet and a little earthy.</li><li><b>Chilli Caramel</b> (savoury): Chilli, cheese and a little caramel. Sweet, then the kick.</li><li><b>Garlic Cheese</b> (savoury): Toasty garlic and cheese in every handful.</li><li><b>Cheddar Cheese</b> (savoury): Sharp, salty cheddar, edge to edge.</li><li><b>Cheesy Sriracha</b> (savoury): Cheese first, then the sriracha kicks in.</li><li><b>Sriracha Spice</b> (savoury): Straight sriracha heat. For the brave.</li></ul></section></noscript>
+<footer><img class="flogo" src="img/logo-full.png" alt="Crunch Club gourmet popcorn logo"><span>Gurugram · Prices coming soon</span><p class="fl">Gourmet popcorn in 11 flavours. Sweetened: Crunchy Litchi, Caramel Krisp, Double Choco Fudge, Blueberry, Confetti, Matcha. Savoury: Chilli Caramel, Garlic Cheese, Cheddar Cheese, Cheesy Sriracha, Sriracha Spice.</p><nav class="lg" aria-label="Policies"><a href="/contact.html">Contact</a><a href="/shipping.html">Shipping</a><a href="/refund.html">Refunds</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></nav></footer>
 
 <div class="scrim" data-close></div>
 <aside class="drawer" id="menu" aria-label="Menu">
