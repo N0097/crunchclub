@@ -216,7 +216,7 @@ const F=[
  {s:"blueberry",n:"Blueberry",k:"sweet",bg:"#CDA9C9",ink:"#4A0D19",d:"Bright, fruity blueberry sweetness."},
  {s:"confetti",n:"Confetti",k:"sweet",bg:"#1E4A37",ink:"#F6EAD3",x:"Christmas special · Limited stock",d:"Every piece a different colour. Our Christmas special, in limited stock."},
  {s:"matcha",n:"Matcha",k:"sweet",bg:"#C6D7A0",ink:"#4A0D19",x:"Limited stock",d:"Green tea, sweet and a little earthy."},
- {s:"chilli-caramel",n:"Chilli Caramel",k:"savoury",bg:"#E0A15A",ink:"#4A0D19",d:"Caramel glaze, then a chilli-cheese dust. Sweet, then the kick."},
+ {s:"chilli-caramel",n:"Chilli Caramel",k:"savoury",bg:"#7E2A19",ink:"#F6EAD3",d:"Chilli, cheese and a little caramel. Sweet, then the kick."},
  {s:"garlic-cheese",n:"Garlic Cheese",k:"savoury",bg:"#F2E2A8",ink:"#6E1626",d:"Toasty garlic and cheese in every handful."},
  {s:"cheddar-cheese",n:"Cheddar Cheese",k:"savoury",bg:"#F5C24D",ink:"#5A1220",d:"Sharp, salty cheddar, edge to edge."},
  {s:"cheesy-sriracha",n:"Cheesy Sriracha",k:"savoury",bg:"#F29A55",ink:"#4A0D19",d:"Cheese first, then the sriracha kicks in."},
@@ -270,7 +270,7 @@ const SPR={"crunchy-litchi":{ims:CC,rad:CCR}};
 for(const s of ORDER){if(SPR[s])continue;SPR[s]={ims:RAD[s].map(()=>new Image()),rad:RAD[s]}}
 // floating ingredients behind each flavour (placeholder art)
 const INGN={"crunchy-litchi":["litchi0","litchi1","litchi2","litchi-peeled"],"caramel-krisp":["caramel0","caramel1"],"double-choco-fudge":["choc0","choc1","whitechoc"],"blueberry":["blueberry0","blueberry1"],
- "garlic-cheese":["garlic0","garlic1","cheese0","cheese1"],"cheddar-cheese":["cheddar0","cheese0","cheese1"],"cheesy-sriracha":["cheese0","cheese1","chilli0","chilli1"],"sriracha-spice":["chilli0","chilli1","chilli2"],"chilli-caramel":["caramel0","caramel1","chilli0","chilli1"],"matcha":[],"confetti":["confettipc0","confettipc1","confettipc2","star"]};
+ "garlic-cheese":["garlic0","garlic1","cheese0","cheese1"],"cheddar-cheese":["cheddar0","cheese0","cheese1"],"cheesy-sriracha":["cheese0","cheese1","chilli0","chilli1"],"sriracha-spice":["chilli0","chilli1","chilli2"],"chilli-caramel":["cheese0","chilli0","cheese1","chilli1","caramel0"],"matcha":[],"confetti":["confettipc0","confettipc1","confettipc2","star"]};
 const INGI={};for(const n of new Set(Object.values(INGN).flat()))INGI[n]=[new Image(),new Image()];
 const TIN={};ORDER.forEach(s=>{TIN[s]=new Image()});
 const AREADY={};
