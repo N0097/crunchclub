@@ -336,7 +336,7 @@ function buildBed(s){if(!loaded(PILE[s])){bed=null;heightMap=null;return}
  bed={c,y:H-(bh+30)+14,h:bh+30,t0:performance.now(),pat:null,col:pileShade(s)};
  const d=b.getImageData(0,0,c.width,c.height).data;heightMap=new Float32Array(Math.ceil(W)+2);const tops=new Float32Array(heightMap.length);
  for(let X=0;X<heightMap.length;X++){const px=Math.min(c.width-1,Math.round(X*DPR));let top=c.height;for(let Y=0;Y<c.height;Y+=2){if(d[(Y*c.width+px)*4+3]>150){top=Y;break}}tops[X]=top/DPR;heightMap[X]=bed.y+top/DPR}
- let pat=null;{const pc=document.createElement("canvas"),ph=Math.round(bh*.9),pw=Math.round(im.naturalWidth/im.naturalHeight*ph);pc.width=pw;pc.height=ph;const px=pc.getContext("2d");px.fillStyle=pileShade(s);px.fillRect(0,0,pw,ph);px.filter="brightness(.72) saturate(.92)";px.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*.93,0,0,pw,ph);try{pat=g.createPattern(pc,"repeat")}catch(e){}bed.pat=pat}
+ let pat=null;{const pc=document.createElement("canvas"),ph=Math.round(bh*.9),pw=Math.round(im.naturalWidth/im.naturalHeight*ph);pc.width=pw;pc.height=ph;const px=pc.getContext("2d");px.fillStyle=pileShade(s);px.fillRect(0,0,pw,ph);px.filter="brightness(.72) saturate(.92)";px.drawImage(im,0,im.naturalHeight*.45,im.naturalWidth,im.naturalHeight*.48,0,0,pw,ph);try{pat=g.createPattern(pc,"repeat")}catch(e){}bed.pat=pat}
  // fill every gap under the heap's outline with deeper popcorn, and bridge the dips between mounds, so the background never shows between pieces
  {const n=tops.length,lo=(arr,k,f)=>{const o=new Float32Array(arr.length);for(let X=0;X<arr.length;X++){let m=f>0?-1e9:1e9;for(let j=Math.max(0,X-k);j<=Math.min(arr.length-1,X+k);j++)m=f>0?Math.max(m,arr[j]):Math.min(m,arr[j]);o[X]=m}return o};
   const k=Math.round(bh*.4),closed=lo(lo(tops,k,-1),k,1),inner=lo(tops,8,1);
@@ -350,7 +350,7 @@ function spawn(x,y,vx,vy,sc=1){
  if(!CUR)return;const S=SPR[CUR],i=Math.floor(Math.random()*S.ims.length),im=S.ims[i],k=R(.92,1.08)*sc,ds=BS*k;
  const r=S.rad[i]*ds*.95;
  bodies.push({x,y,vx,vy,a:R(0,6.28),va:R(-.25,.25),r,ds,im,i,still:0,sleep:false,born:performance.now(),fade:1});
- if(bodies.length>MAX){const k=bodies.findIndex(b=>b.sleep&&b.fade===1);if(k>=0)bodies[k].fade=.999}
+ if(bodies.length>MAX){let k=bodies.findIndex(b=>b.sleep&&b.fade===1);if(k<0)k=bodies.findIndex(b=>b.fade===1);if(k>=0)bodies[k].fade=.999}
 }
 const burstCount=()=>{const old=Math.max(13,Math.min(27,W/46));return Math.max(narrow()?10:30,Math.round(Math.max(55,Math.min(135,W*H/9500))*(old/KR)**2*.8))};
 function pour(){
@@ -397,7 +397,8 @@ function step(){
   if(b.sup){b.vx*=.95;b.va*=.75}b.va=Math.max(-.08,Math.min(.08,b.va));
   const sp=Math.abs(b.vx)+Math.abs(b.vy);
   if(sp<(b.sup?.6:.22)&&Math.abs(b.va)<.03){if(++b.still>(b.sup?16:45)){b.sleep=true;b.vx=b.vy=b.va=0}}else b.still=0}
- const nowF=performance.now();for(const b of bodies){if(b.out){b.fade=Math.min(b.fade,1-ez((nowF-b.out)/FADE));b.y+=.08}else if(b.fade<1)b.fade-=.04}
+ const nowF=performance.now(),cap=H-bedH()-30-KR*3.5;for(const b of bodies){if(!b.drop&&!b.out&&b.sleep&&heightMap&&b.y<cap)b.out=nowF}
+ for(const b of bodies){if(b.out){b.fade=Math.min(b.fade,1-ez((nowF-b.out)/FADE));b.y+=.08}else if(b.fade<1)b.fade-=.04}
  bodies=bodies.filter(b=>b.fade>0&&b.y<H+200);
 }
 
@@ -415,7 +416,7 @@ function drawIngs(t,dt){ig.clearRect(0,0,W,H);const now=performance.now();
   ig.save();ig.translate(o.x,o.y);ig.rotate(o.a);ig.globalAlpha=al*(o.far?.6:.95);ig.drawImage(im,-w/2,-h/2,w,h);ig.restore()}}
 // fill the space between resting popcorn with deeper popcorn, so the background never shows through the pile
 function backfill(){const st=4,n=Math.ceil(W/st)+2,top=new Float32Array(n).fill(1e9);let any=false;
- for(const b of bodies){if(b.drop||b.out||b.fade<.9||!b.sleep||b.y<H*.35)continue;
+ for(const b of bodies){if(b.drop||b.out||b.fade<.9||!b.sleep||b.y<H*.35||!heightMap||b.y<floorAt(b.x)-KR*4)continue;
   const R1=b.r*1.05,i0=Math.max(0,Math.floor((b.x-R1)/st)),i1=Math.min(n-1,Math.ceil((b.x+R1)/st));
   for(let i=i0;i<=i1;i++){const dx=(i*st-b.x)/b.r,ty=b.y-b.r*.12+dx*dx*b.r*.8;if(ty<top[i]){top[i]=ty;any=true}}}
  if(!any)return;
@@ -502,7 +503,7 @@ $("#hint").addEventListener("click",()=>{if(scene<NS-1)stepScene(1);else $(".aim
 hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(pointer){const v=Math.hypot(x-pointer.x,y-pointer.y);if(v>6)wakeNear(x,y,KR*2,Math.min(4,v*.2))}pointer={x,y}});
 hero.addEventListener("pointerleave",()=>pointer=null);
 hero.addEventListener("pointerdown",e=>{if(e.target.closest("a,button")||!CUR)return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- wakeNear(x,y,KR*4,6);for(let i=0;i<7;i++)spawn(x+R(-10,10),y+R(-10,10),R(-6,6),R(-12,-5));wake()});
+ wakeNear(x,y,KR*4,6);const live=bodies.filter(b=>!b.drop&&!b.out).length;if(live<MAX*.6)for(let i=0;i<7;i++)spawn(x+R(-10,10),y+R(-10,10),R(-6,6),R(-12,-5));wake()});
 // ---------- popcorn that flies out of flavour pages (overlay) ----------
 const fx=$("#fx"),xg=fx.getContext("2d");let parts=[],fxOn=false;
 function fxSize(){const d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d;fx.height=innerHeight*d;xg.setTransform(d,0,0,d,0,0)}
