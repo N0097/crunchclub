@@ -234,6 +234,9 @@ const KIMG=[];let kReady=0;
 for(let i=0;i<NK;i++){const im=new Image();im.onload=()=>{kReady++};im.src=`img/k/k${String(i).padStart(2,"0")}.webp`;KIMG.push(im)}
 for(let i=0;i<21;i++){const im=new Image();im.src=`img/pc/confetti/p${i}.webp`;KIMG.push(im)}
 for(let i=0;i<14;i++){const im=new Image();im.src=`img/pc/sriracha-spice/p${i}.webp`;KIMG.push(im)}
+// single pieces cut from the same red-orange heap photo, so falling popcorn matches the heap
+const CC=[],CCR=[64.0, 60.0, 58.0, 58.0, 58.0, 57.0, 50.0, 50.0];
+for(let i=0;i<CCR.length;i++){const im=new Image();im.src=`img/cc/c${String(i).padStart(2,"0")}.webp`;CC.push(im)}
 const PILE={};F.forEach(f=>{const im=new Image();im.src=`img/pile/${f.s}.webp`;PILE[f.s]=im});
 const loaded=im=>im.complete&&im.naturalWidth>0;
 const settle=im=>new Promise(r=>{if(im.complete&&(im.naturalWidth>0||im.dataset.retried)){r();return}
@@ -262,8 +265,8 @@ const GRAV=0.42,REST=0.32,MAX=190;
 const ORDER=["crunchy-litchi","caramel-krisp","double-choco-fudge","blueberry","confetti","matcha","chilli-caramel","garlic-cheese","cheddar-cheese","cheesy-sriracha","sriracha-spice"];
 const NS=2+ORDER.length;
 // single popcorn pieces cut from each flavour's real heap photo
-const RAD={"crunchy-litchi":[66.6, 66.8, 67.2, 65.5, 67.0, 67.6, 64.8, 67.1, 66.9],"caramel-krisp":[68.6, 67.2, 69.1, 68.8, 67.3, 67.4, 68.1, 68.3, 70.4],"chilli-caramel":[68.6, 67.2, 69.1, 68.8, 67.3, 67.4, 68.1, 68.3, 70.4],"matcha":[66.6, 66.8, 67.2, 65.5, 67.0, 67.6, 64.8, 67.1, 66.9],"confetti":[51.8, 51.8, 51.8, 59.7, 59.7, 59.7, 62.3, 62.3, 62.3, 55.7, 55.7, 55.7, 54.4, 54.4, 54.4, 41.0, 41.0, 41.0, 42.5, 42.5, 42.5],"double-choco-fudge": [58.3, 55.6, 58.3, 55.6, 55.6, 41.1, 51.7, 55.6], "blueberry": [48.4, 53.7, 56.3, 56.3, 55.0, 56.3, 51.0, 56.3], "garlic-cheese": [44.7, 47.3, 43.4, 39.4], "cheddar-cheese": [54.6, 46.2, 47.8, 36.8, 44.0, 34.6, 54.3], "cheesy-sriracha": [46.7, 37.3, 43.7, 41.4, 44.0, 34.8, 38.8, 45.4], "sriracha-spice":[51.8, 51.8, 59.7, 59.7, 62.3, 62.3, 55.7, 55.7, 54.4, 54.4, 41.0, 41.0, 42.5, 42.5]};
-const SPR={};
+const RAD={"chilli-caramel":[53.1, 56.2, 51.5, 51.4, 56.1, 55.9, 51.2],"matcha":[51.8, 59.7, 62.3, 55.7, 54.4, 41.0, 42.5],"confetti":[51.8, 51.8, 51.8, 59.7, 59.7, 59.7, 62.3, 62.3, 62.3, 55.7, 55.7, 55.7, 54.4, 54.4, 54.4, 41.0, 41.0, 41.0, 42.5, 42.5, 42.5],"caramel-krisp": [51.8, 59.7, 62.3, 55.7, 54.4, 41.0, 42.5], "double-choco-fudge": [58.3, 55.6, 58.3, 55.6, 55.6, 41.1, 51.7, 55.6], "blueberry": [48.4, 53.7, 56.3, 56.3, 55.0, 56.3, 51.0, 56.3], "garlic-cheese": [44.7, 47.3, 43.4, 39.4], "cheddar-cheese": [54.6, 46.2, 47.8, 36.8, 44.0, 34.6, 54.3], "cheesy-sriracha": [46.7, 37.3, 43.7, 41.4, 44.0, 34.8, 38.8, 45.4], "sriracha-spice":[51.8, 51.8, 59.7, 59.7, 62.3, 62.3, 55.7, 55.7, 54.4, 54.4, 41.0, 41.0, 42.5, 42.5]};
+const SPR={"crunchy-litchi":{ims:CC,rad:CCR}};
 for(const s of ORDER){if(SPR[s])continue;SPR[s]={ims:RAD[s].map(()=>new Image()),rad:RAD[s]}}
 // floating ingredients behind each flavour (placeholder art)
 const INGN={"crunchy-litchi":["litchi0","litchi1","litchi2","litchi-peeled"],"caramel-krisp":["caramel0","caramel1"],"double-choco-fudge":["choc0","choc1","whitechoc"],"blueberry":["blueberry0","blueberry1"],
@@ -272,7 +275,7 @@ const INGI={};for(const n of new Set(Object.values(INGN).flat()))INGI[n]=[new Im
 const TIN={};ORDER.forEach(s=>{TIN[s]=new Image()});
 const AREADY={};
 function assets(s){if(AREADY[s])return AREADY[s];
- if(!SPR[s].started){SPR[s].started=1;SPR[s].ims.forEach((im,i)=>{im.src=`img/pc/${s}/p${i}.webp`})}
+ if(!SPR[s].started){SPR[s].started=1;if(s!=="crunchy-litchi")SPR[s].ims.forEach((im,i)=>{im.src=`img/pc/${s}/p${i}.webp`})}
  if(!TIN[s].src)TIN[s].src=`img/tin/${s}.webp`;
  for(const n of INGN[s]){const [a,b]=INGI[n];if(!a.src){a.src=`img/ing/${n}.webp`;b.src=`img/ing/${n}-b.webp`}}
  return AREADY[s]=waitImgs([PILE[s],TIN[s],...SPR[s].ims])}
@@ -481,8 +484,8 @@ hero.addEventListener("pointerdown",e=>{if(e.target.closest("a,button")||!CUR)re
 // ---------- popcorn that flies out of flavour pages (overlay) ----------
 const fx=$("#fx"),xg=fx.getContext("2d");let parts=[],fxOn=false;
 function fxSize(){const d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d;fx.height=innerHeight*d;xg.setTransform(d,0,0,d,0,0)}
-function burstList(s){const S=SPR[s];if(S){const l=S.ims.filter(loaded);if(l.length)return l}return KM[s]||[0]}
-function fxBurst(x,y,n,list){if(calm)return;for(let i=0;i<n;i++){const id=list[Math.floor(Math.random()*list.length)];parts.push({x,y,vx:R(-7,7),vy:R(-16,-8),a:R(0,6),va:R(-.3,.3),r:R(13,22),im:typeof id=="number"?KIMG[id]:id})}if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
+function burstList(s){const S=SPR[s];if(S){if(!AREADY[s])assets(s);const l=S.ims.filter(loaded);if(l.length)return l}return KM[s]||[]}
+function fxBurst(x,y,n,list){if(calm||!list||!list.length)return;for(let i=0;i<n;i++){const id=list[Math.floor(Math.random()*list.length)];parts.push({x,y,vx:R(-7,7),vy:R(-16,-8),a:R(0,6),va:R(-.3,.3),r:R(13,22),im:typeof id=="number"?KIMG[id]:id})}if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
 function fxLoop(){xg.clearRect(0,0,innerWidth,innerHeight);for(const p of parts){p.vy+=.5;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;drawKernel(xg,{...p,fade:1})}parts=parts.filter(p=>p.y<innerHeight+60);if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;xg.clearRect(0,0,innerWidth,innerHeight)}}
 addEventListener("pointerdown",e=>{if(e.target.closest("#hero,a,button,.drawer"))return;fxBurst(e.clientX,e.clientY,4,[...Array(NK).keys()])});
 
