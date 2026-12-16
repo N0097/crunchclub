@@ -31,13 +31,8 @@
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
 /* while the flavour story runs, the page itself cannot scroll: a hard fling moves one flavour, never to the bottom */
 html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
-/* the flavour story and the end page are two separate states: while the story runs the end page and footer are not on the page, and once you reach the end page the story is gone, so part of one can never peek into the other */
+/* before the last flavour the end section and footer are not on the page, so there is nothing to scroll to */
 html.instory #home .aim,html.instory footer{display:none}
-#home.ended .story{display:none}
-#home.ended .aim{animation:endin .35s cubic-bezier(.25,1,.5,1) both}
-#home.back .stage{animation:endfade .3s ease-out both}
-@keyframes endin{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes endfade{from{opacity:0}to{opacity:1}}
 /* nothing on the site can be highlighted, copied or dragged out (form fields still can) */
 body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
@@ -96,7 +91,7 @@ main>section.on{display:block}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #3E0A14}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 3px currentColor}
 .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
-.aim{padding:clamp(80px,12vw,160px) clamp(18px,6vw,80px);background:var(--maroon);color:var(--cream)}
+.aim{padding:clamp(80px,12vw,160px) clamp(18px,6vw,80px);background:var(--maroon);color:var(--cream);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start} /* at least a full screen, so scrolling past the last flavour always covers it completely */
 .aim h2{font-size:clamp(48px,9vw,130px);max-width:11ch}
 .aim p{margin-top:28px;max-width:44ch;font-size:clamp(17px,2vw,22px);line-height:1.45;opacity:.92}
 .aim .btn{margin-top:34px;background:var(--cream);color:var(--maroon);box-shadow:0 5px 0 #C9B48F}
@@ -464,7 +459,7 @@ function tinFrame(){const now=performance.now();let x=tin.x,y=tin.y,r=-.06,s=1,o
  tinwrap.style.opacity=o;tinwrap.style.transform=`translate(${x-tin.w/2}px,${y-tin.h/2}px) rotate(${r}rad) scale(${s})`;
  tinlid.style.opacity=lid.o;tinlid.style.transform=`translate(0,${lid.y}px) rotate(${lid.r}rad)`}
 function loop(t){
- if(!$("#home").classList.contains("on")||ended){running=false;return}
+ if(!$("#home").classList.contains("on")){running=false;return}
  const dt=Math.min(50,t-lastT);lastT=t;const steps=dt>24?2:1;
  for(let s=0;s<steps;s++)step();
  idleT+=dt;if(idleT>R(5000,8000)){idleT=0;const tops=bodies.filter(b=>b.sleep&&!b.drop).sort((a,b)=>a.y-b.y).slice(0,12);const b=tops[Math.floor(Math.random()*tops.length)];if(b){b.sleep=false;b.still=0;b.vx=R(-.8,.8);b.vy=-R(.4,1.1);b.va=0}}
@@ -500,40 +495,30 @@ document.addEventListener("copy",e=>{if(!isField(document.activeElement))e.preve
 document.addEventListener("selectionchange",()=>{const sel=getSelection();if(sel&&sel.rangeCount&&!sel.isCollapsed&&!isField(document.activeElement))sel.removeAllRanges()});
 // jump to the very top without the page's smooth scrolling (works in every Safari)
 function jumpTop(){const r=document.documentElement;r.style.scrollBehavior="auto";scrollTo(0,0);r.style.scrollBehavior=""}
-let ended=false;
-function syncLock(){const on=homeOn()&&!ended,r=document.documentElement;r.classList.toggle("lockscroll",on);r.classList.toggle("instory",on)}
-addEventListener("scroll",()=>{if(homeOn()&&!ended&&scrollY>0)jumpTop()},{passive:true});
-// after the last flavour: swap to the end page, starting at its top
-function enterEnd(){ended=true;endStream=true;lockT=performance.now()+650;acc=0;const h=$("#home");h.classList.remove("back");h.classList.add("ended");syncLock();jumpTop()}
-// from the top of the end page: swap straight back to the last flavour
-function exitEnd(){ended=false;lockT=performance.now()+650;acc=0;const h=$("#home");h.classList.remove("ended");h.classList.add("back");setTimeout(()=>h.classList.remove("back"),400);syncLock();jumpTop();if(hero.clientWidth!==W||hero.clientHeight!==H)layout();wake()}
+function syncLock(){const on=homeOn()&&scene<NS-1,r=document.documentElement;r.classList.toggle("lockscroll",on);r.classList.toggle("instory",on)}
+addEventListener("scroll",()=>{if(homeOn()&&scene<NS-1&&scrollY>0)jumpTop()},{passive:true});
 const HOLD=0;let lockT=0,acc=0,lastW=0,heldW=false;
-function stepScene(d){const now=performance.now();if(now<lockT){acc=0;return true}
- if(ended){if(d<0){exitEnd();return true}return false}
- if(d>0&&scene===NS-1){enterEnd();return true}
- const n=Math.max(minScene(),Math.min(NS-1,scene+d));if(n===scene)return false;lockT=now+(scene>=2&&n>=2&&!calm?650:500);acc=0;setScene(n);return true}
+function stepScene(d){const now=performance.now();if(now<lockT){acc=0;return true}const n=Math.max(minScene(),Math.min(NS-1,scene+d));if(n===scene)return false;lockT=now+(scene>=2&&n>=2&&!calm?650:500);acc=0;setScene(n);return true}
 const atTop=()=>scrollY<4;
 // the two intro screens are one way: once you are past them, scrolling up stops at the first flavour
 const minScene=()=>scene>=2?2:scene;
-const wants=d=>homeOn()&&!ended&&atTop()&&(d>0||scene>minScene());
-let lastAny=0,streamTop=false,endStream=false;
+const wants=d=>homeOn()&&atTop()&&(d>0?scene<NS-1:scene>minScene());
+let lastAny=0,streamTop=false;
 addEventListener("wheel",e=>{if(!homeOn())return;const d=Math.sign(e.deltaY);if(!d)return;const now=performance.now();
- if(now-lastAny>=160){streamTop=atTop();endStream=false}lastAny=now; // a new scroll gesture: did it start at the top of the page?
- if(ended){if(endStream||now<lockT){e.preventDefault();return} // the swipe that brought you here doesn't carry on
-  if(d>0||!atTop())return;                          // ordinary scrolling on the end page
-  if(!streamTop){e.preventDefault();return}}        // a scroll that started lower down stops at the top instead of throwing you back
- else if(!wants(d))return;
+ if(now-lastAny>=160)streamTop=atTop();lastAny=now; // a new scroll gesture: did it start at the top of the page?
+ if(!wants(d))return;
+ if(d<0&&scene===NS-1&&!streamTop){e.preventDefault();return} // scrolling up from the end section stops on the last flavour; a fresh scroll goes back further
  e.preventDefault();const gap=now-lastW;lastW=now;
  if(now<lockT){acc=0;heldW=true;return}
  if(heldW&&gap<160){acc=0;return}heldW=false; // a trackpad's leftover glide never skips a flavour
  acc+=e.deltaY;if(Math.abs(acc)>80)stepScene(d)},{passive:false});
 let ty0=null;
-let touchTop=false;const canStep=d=>ended?(d<0&&atTop()&&touchTop&&performance.now()>=lockT):wants(d);
+let touchTop=false;const canStep=d=>wants(d)&&!(d<0&&scene===NS-1&&!touchTop);
 addEventListener("touchstart",e=>{ty0=e.touches[0].clientY;touchTop=atTop()},{passive:true});
 addEventListener("touchmove",e=>{if(ty0==null)return;const dy=ty0-e.touches[0].clientY,d=Math.sign(dy);if(homeOn()&&d&&canStep(d))e.preventDefault()},{passive:false});
 addEventListener("touchend",e=>{if(ty0==null)return;const dy=ty0-e.changedTouches[0].clientY;ty0=null;if(homeOn()&&Math.abs(dy)>60&&canStep(Math.sign(dy)))stepScene(Math.sign(dy))});
-addEventListener("keydown",e=>{if(!homeOn())return;const d=["ArrowDown","PageDown"," "].includes(e.key)?1:["ArrowUp","PageUp"].includes(e.key)?-1:0;if(!d)return;if(ended){if(d<0&&atTop()&&performance.now()>=lockT){e.preventDefault();stepScene(-1)}return}if(wants(d)){e.preventDefault();stepScene(d)}});
-$("#hint").addEventListener("click",()=>{if(scene<NS-1)stepScene(1);else enterEnd()});
+addEventListener("keydown",e=>{if(!homeOn())return;const d=["ArrowDown","PageDown"," "].includes(e.key)?1:["ArrowUp","PageUp"].includes(e.key)?-1:0;if(d&&wants(d)){e.preventDefault();stepScene(d)}});
+$("#hint").addEventListener("click",()=>{if(scene<NS-1)stepScene(1);else $(".aim").scrollIntoView({behavior:"smooth"})});
 // pointer: your cursor shoves popcorn; a tap pops more
 hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(pointer){const v=Math.hypot(x-pointer.x,y-pointer.y);if(v>6)wakeNear(x,y,KR*2,Math.min(4,v*.2))}pointer={x,y}});
 hero.addEventListener("pointerleave",()=>pointer=null);
@@ -586,10 +571,10 @@ function route(){const h=location.hash.slice(1)||"home";let id=h;
  setTheme(id=="flavour"?by[h]:null);
  if(["products","sweetened","savoury","flavour"].includes(id))watchPanels($("#"+id));
  $$(`#${id} .pagehead .jumpy`).forEach(el=>{el.classList.remove("hop");void el.offsetWidth;el.classList.add("hop")});
-  if(id=="home"){if(ended){ended=false;$("#home").classList.remove("ended")}requestAnimationFrame(()=>{layout();scene=-1;setScene(0);wake()})}
+  if(id=="home"){requestAnimationFrame(()=>{layout();scene=-1;setScene(0);wake()})}
 }
 addEventListener("hashchange",route);
-let rt;addEventListener("resize",()=>{fxSize();clearTimeout(rt);rt=setTimeout(()=>{if($("#home").classList.contains("on")&&!ended){const oW=W,oH=H;layout();bodies.forEach(b=>{b.x*=W/oW;b.y+=H-oH;b.sleep=false;b.still=0});wake()}},150)});
+let rt;addEventListener("resize",()=>{fxSize();clearTimeout(rt);rt=setTimeout(()=>{if($("#home").classList.contains("on")){const oW=W,oH=H;layout();bodies.forEach(b=>{b.x*=W/oW;b.y+=H-oH;b.sleep=false;b.still=0});wake()}},150)});
 fxSize();
 route();
 })();
