@@ -28,7 +28,9 @@
 @font-face{font-family:"CCText";src:url(font/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{--maroon:#6E1626;--cream:#F6EAD3;--beige:#EFE3CD;--gold:#E2B260;--ink:#6E1626;--bg:#EFE3CD}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+/* while the flavour story runs, the page itself cannot scroll: a hard fling moves one flavour, never to the bottom */
+html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
 body{background:var(--bg);color:var(--ink);font-family:"CCText",system-ui,sans-serif;font-weight:600;transition:background-color .7s ease,color .7s ease;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -482,10 +484,12 @@ function setScene(i){
  const hold=(prev>=2&&i>=2&&!calm)?HOLD:0,later=()=>hold?setTimeout(go,hold):go();
  if(tin.vis&&!calm){tin.ex=performance.now();tin.next=later}else{tin.vis=false;tin.ex=0;later()}
  if(i==1)retext($("#nah"),"nahh not here");
- wake();
+ syncLock();wake();
 }
 // one scroll, swipe or key press moves one scene; after the last flavour the page scrolls on as normal
 const homeOn=()=>$("#home").classList.contains("on");
+function syncLock(){document.documentElement.classList.toggle("lockscroll",homeOn()&&scene<NS-1)}
+addEventListener("scroll",()=>{if(homeOn()&&scene<NS-1&&scrollY>0)scrollTo({top:0,behavior:"instant"})},{passive:true});
 const HOLD=0;let lockT=0,acc=0,lastW=0,heldW=false;
 function stepScene(d){const now=performance.now();if(now<lockT){acc=0;return true}const n=Math.max(minScene(),Math.min(NS-1,scene+d));if(n===scene)return false;lockT=now+(scene>=2&&n>=2&&!calm?1400:800);acc=0;setScene(n);return true}
 const atTop=()=>scrollY<4;
@@ -543,7 +547,7 @@ function route(){const h=location.hash.slice(1)||"home";let id=h;
   sec.insertAdjacentHTML("beforeend",`<div class="more"><h3>More ${f.k=="sweet"?"sweetened":"savoury"}</h3><div class="minis">${sib.map(x=>`<a class="mini" href="#${x.s}"><img alt="" src="img/pile/${x.s}.webp"><b>${x.n}</b></a>`).join("")}</div></div>`);
   sec.querySelectorAll(".jumpy").forEach(jumpy)}
  else if(!["home","products","sweetened","savoury","about"].includes(h))id="home";
- $$("main>section").forEach(s=>s.classList.toggle("on",s.id==id));
+ $$("main>section").forEach(s=>s.classList.toggle("on",s.id==id));syncLock();
  scrollTo({top:0,behavior:"instant"});
  setTheme(id=="flavour"?by[h]:null);
  if(["products","sweetened","savoury","flavour"].includes(id))watchPanels($("#"+id));
