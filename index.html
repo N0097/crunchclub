@@ -510,7 +510,11 @@ $("#hint").addEventListener("click",()=>{if(scene<NS-1)stepScene(1);else $(".aim
 hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(pointer){const v=Math.hypot(x-pointer.x,y-pointer.y);if(v>6)wakeNear(x,y,KR*2,Math.min(4,v*.2))}pointer={x,y}});
 hero.addEventListener("pointerleave",()=>pointer=null);
 hero.addEventListener("pointerdown",e=>{if(e.target.closest("a,button")||!CUR)return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- wakeNear(x,y,KR*4,6);const live=bodies.filter(b=>!b.drop&&!b.out).length;if(live<MAX*.6)for(let i=0;i<7;i++)spawn(x+R(-10,10),y+R(-10,10),R(-6,6),R(-12,-5));wake()});
+ wakeNear(x,y,KR*4,6);for(let i=0;i<9;i++)spawn(x+R(-10,10),y+R(-10,10),R(-6,6),R(-12,-5));
+ // every tap pops a fresh burst; to keep the heap from climbing, the oldest popcorn already resting on it fades out quietly
+ const now=performance.now(),live=bodies.filter(b=>!b.drop&&!b.out),extra=live.length-Math.round(MAX*.75);
+ if(extra>0)live.filter(b=>b.sleep).sort((a,b)=>a.born-b.born).slice(0,extra).forEach(b=>b.out=now);
+ wake()});
 // ---------- popcorn that flies out of flavour pages (overlay) ----------
 const fx=$("#fx"),xg=fx.getContext("2d");let parts=[],fxOn=false;
 function fxSize(){const d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d;fx.height=innerHeight*d;xg.setTransform(d,0,0,d,0,0)}
