@@ -487,9 +487,11 @@ function setScene(i){
 // one scroll, swipe or key press moves one scene; after the last flavour the page scrolls on as normal
 const homeOn=()=>$("#home").classList.contains("on");
 const HOLD=0;let lockT=0,acc=0,lastW=0,heldW=false;
-function stepScene(d){const now=performance.now();if(now<lockT){acc=0;return true}const n=Math.max(0,Math.min(NS-1,scene+d));if(n===scene)return false;lockT=now+(scene>=2&&n>=2&&!calm?1400:800);acc=0;setScene(n);return true}
+function stepScene(d){const now=performance.now();if(now<lockT){acc=0;return true}const n=Math.max(minScene(),Math.min(NS-1,scene+d));if(n===scene)return false;lockT=now+(scene>=2&&n>=2&&!calm?1400:800);acc=0;setScene(n);return true}
 const atTop=()=>scrollY<4;
-const wants=d=>homeOn()&&atTop()&&(d>0?scene<NS-1:scene>0);
+// the two intro screens are one way: once you are past them, scrolling up stops at the first flavour
+const minScene=()=>scene>=2?2:scene;
+const wants=d=>homeOn()&&atTop()&&(d>0?scene<NS-1:scene>minScene());
 addEventListener("wheel",e=>{const d=Math.sign(e.deltaY);if(!d||!wants(d))return;e.preventDefault();const now=performance.now(),gap=now-lastW;lastW=now;
  if(now<lockT){acc=0;heldW=true;return}
  if(heldW&&gap<160){acc=0;return}heldW=false; // a trackpad's leftover glide never skips a flavour
