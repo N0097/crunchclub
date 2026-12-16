@@ -5,6 +5,19 @@ module.exports = async (req, res) => {
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
 
+  // ---- Test payment (test keys only): a ₹1 order to check the Razorpay connection ----
+  if (body && body.test === true) {
+    if (!L.razorpayEnabled()) return L.send(res, 400, { error: "Razorpay keys aren't set on this deployment." });
+    if (!L.isTestMode()) return L.send(res, 403, { error: "Test payments only work with test keys." });
+    const testId = "TEST-" + L.newOrderId().slice(3);
+    try {
+      const o = await L.razorpay("POST", "/orders", { amount: 100, currency: "INR", receipt: testId, notes: { test: "1", crunch_order: testId } });
+      return L.send(res, 200, { orderId: testId, razorpayOrderId: o.id, order_id: o.id, amount: o.amount, currency: o.currency, keyId: L.RZP_KEY_ID, total: 1 });
+    } catch (e) {
+      return razorpayError(res, e);
+    }
+  }
+
   let order;
   try {
     order = L.priceOrder(body || {});
@@ -29,10 +42,12 @@ module.exports = async (req, res) => {
 
   // ---- Online (Razorpay) ----
   if (!L.razorpayEnabled()) return L.send(res, 400, { error: "Online payment isn't set up yet. Please choose Cash on Delivery." });
+  const amount = Math.round(order.total * 100); // paise
+  if (!(amount >= 100)) return L.send(res, 400, { error: "The order total must be at least ₹1." });
   try {
     // Order details travel inside the Razorpay order (notes), so we can read them back after payment.
     const rzpOrder = await L.razorpay("POST", "/orders", {
-      amount: order.total * 100, // paise
+      amount,
       currency: "INR",
       receipt: orderId,
       notes: {
@@ -49,10 +64,18 @@ module.exports = async (req, res) => {
       },
     });
     return L.send(res, 200, {
-      orderId, razorpayOrderId: rzpOrder.id, amount: rzpOrder.amount, keyId: L.RZP_KEY_ID, total: order.total,
+      orderId, razorpayOrderId: rzpOrder.id, order_id: rzpOrder.id, amount: rzpOrder.amount, currency: rzpOrder.currency, keyId: L.RZP_KEY_ID, total: order.total,
     });
   } catch (e) {
-    console.error("Razorpay order error:", e.message);
-    return L.send(res, 502, { error: "Couldn't start the payment. Please try again or choose Cash on Delivery." });
+    return razorpayError(res, e);
   }
 };
+
+function razorpayError(res, e) {
+  if (e.status === 401) {
+    console.error("Razorpay rejected the API keys (check RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET in Vercel):", e.message);
+    return L.send(res, 401, { error: "Online payment isn't available right now. Please try again later." });
+  }
+  console.error("Razorpay order error:", e.status, e.message);
+  return L.send(res, 500, { error: "Couldn't start the payment. Please try again." });
+}

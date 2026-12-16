@@ -5,7 +5,7 @@
  * The website and the payment server both read prices from here,
  * so a customer can never change the price in their browser.
  *
- * Everything below is a PLACEHOLDER — swap in your real flavours/prices.
+ * Flavours are the real ones. Prices are not set yet (see products below).
  * Prices are in rupees.
  */
 (function (root) {
@@ -33,65 +33,210 @@
 
     // Pack sizes. Each flavour's price list below must use these ids.
     sizes: [
-      { id: "regular", label: "Regular tub · 100g" },
-      { id: "party", label: "Party tub · 250g" }
+      { id: "90g", label: "Pouch · 90 g" },
+      { id: "130g", label: "Pouch · 130 g" }
     ],
 
+    // The 14 flavours, as on the website.
+    // PRICES ARE NOT SET YET: fill in the MRP in rupees for each size, e.g. prices: { "90g": 0, "130g": 0 }.
+    // A flavour with no price can't be ordered: the server refuses it.
     products: [
-      {
-        id: "classic-butter",
-        name: "Classic Butter",
-        tagline: "The movie-night OG",
-        description: "Fluffy mushroom popcorn tossed in slow-melted butter and a pinch of sea salt. Simple, warm, and impossible to stop eating.",
-        prices: { regular: 129, party: 249 },
-        colors: ["#FFD23F", "#F4A300"],
-        tags: ["Bestseller", "Savoury"]
-      },
-      {
-        id: "cheddar-cheese",
-        name: "Cheddar Cheese",
-        tagline: "Loud, orange, cheesy",
-        description: "Every kernel coated edge-to-edge in sharp aged cheddar seasoning. Leaves the good kind of orange on your fingers.",
-        prices: { regular: 149, party: 279 },
-        colors: ["#FF9F1C", "#E5600B"],
-        tags: ["Bestseller", "Savoury"]
-      },
-      {
-        id: "salted-caramel",
-        name: "Salted Caramel",
-        tagline: "Crunchy glass-coat caramel",
-        description: "Hand-tossed in golden caramel, then finished with flaky salt for that sweet-salty crunch you'll hear across the room.",
-        prices: { regular: 159, party: 299 },
-        colors: ["#D98E04", "#8C4A0B"],
-        tags: ["Bestseller", "Sweet"]
-      },
-      {
-        id: "peri-peri",
-        name: "Peri-Peri",
-        tagline: "Hot. Tangy. Dangerous.",
-        description: "African bird's-eye chilli, garlic and lemon dusted generously. Starts friendly, ends spicy.",
-        prices: { regular: 149, party: 279 },
-        colors: ["#E8452C", "#A3200F"],
-        tags: ["Spicy", "Savoury"]
-      },
-      {
-        id: "belgian-chocolate",
-        name: "Belgian Chocolate",
-        tagline: "Dessert, but crunchier",
-        description: "Caramel-crisp popcorn drizzled with rich dark Belgian chocolate. Basically a chocolate bar that learned to pop.",
-        prices: { regular: 179, party: 329 },
-        colors: ["#7A4A2A", "#3B2314"],
-        tags: ["Sweet", "Premium"]
-      },
-      {
-        id: "pani-puri",
-        name: "Pani Puri Masala",
-        tagline: "Our weird one. Trust us.",
-        description: "Tangy pudina, jaljeera and black salt — the gol-gappa stall flavour, on popcorn. The flavour everyone dares their friend to try.",
-        prices: { regular: 149, party: 279 },
-        colors: ["#4CB944", "#1F7A3A"],
-        tags: ["Weird one", "Tangy"]
-      }
+          {
+                "id": "crunchy-litchi",
+                "name": "Crunchy Litchi",
+                "tagline": "Sweet, floral litchi on a crunchy shell.",
+                "description": "Sweet, floral litchi on a crunchy shell.",
+                "prices": {},
+                "colors": [
+                      "#F3C3C6",
+                      "#F3C3C6"
+                ],
+                "tags": [
+                      "Sweetened"
+                ]
+          },
+          {
+                "id": "caramel-krisp",
+                "name": "Caramel Krisp",
+                "tagline": "Golden caramel coating with a proper crackle.",
+                "description": "Golden caramel coating with a proper crackle.",
+                "prices": {},
+                "colors": [
+                      "#E8C08A",
+                      "#E8C08A"
+                ],
+                "tags": [
+                      "Sweetened"
+                ]
+          },
+          {
+                "id": "double-choco-fudge",
+                "name": "Double Choco Fudge",
+                "tagline": "Chocolate on chocolate. Fudge-level rich.",
+                "description": "Chocolate on chocolate. Fudge-level rich.",
+                "prices": {},
+                "colors": [
+                      "#4A2418",
+                      "#4A2418"
+                ],
+                "tags": [
+                      "Sweetened"
+                ]
+          },
+          {
+                "id": "blueberry",
+                "name": "Blueberry",
+                "tagline": "Bright, fruity blueberry sweetness.",
+                "description": "Bright, fruity blueberry sweetness.",
+                "prices": {},
+                "colors": [
+                      "#CDA9C9",
+                      "#CDA9C9"
+                ],
+                "tags": [
+                      "Sweetened"
+                ]
+          },
+          {
+                "id": "confetti",
+                "name": "Confetti",
+                "tagline": "Every piece a different colour. Our Christmas special, in limited stock.",
+                "description": "Every piece a different colour. Our Christmas special, in limited stock.",
+                "prices": {},
+                "colors": [
+                      "#1E4A37",
+                      "#1E4A37"
+                ],
+                "tags": [
+                      "Sweetened"
+                ]
+          },
+          {
+                "id": "matcha",
+                "name": "Matcha",
+                "tagline": "Green tea, sweet and a little earthy.",
+                "description": "Green tea, sweet and a little earthy.",
+                "prices": {},
+                "colors": [
+                      "#C6D7A0",
+                      "#C6D7A0"
+                ],
+                "tags": [
+                      "Sweetened"
+                ]
+          },
+          {
+                "id": "chilli-caramel",
+                "name": "Chilli Caramel",
+                "tagline": "Chilli, cheese and a little caramel. Sweet, then the kick.",
+                "description": "Chilli, cheese and a little caramel. Sweet, then the kick.",
+                "prices": {},
+                "colors": [
+                      "#7E2A19",
+                      "#7E2A19"
+                ],
+                "tags": [
+                      "Savoury"
+                ]
+          },
+          {
+                "id": "garlic-cheese",
+                "name": "Garlic Cheese",
+                "tagline": "Toasty garlic and cheese in every handful.",
+                "description": "Toasty garlic and cheese in every handful.",
+                "prices": {},
+                "colors": [
+                      "#F2E2A8",
+                      "#F2E2A8"
+                ],
+                "tags": [
+                      "Savoury"
+                ]
+          },
+          {
+                "id": "cheddar-cheese",
+                "name": "Cheddar Cheese",
+                "tagline": "Sharp, salty cheddar, edge to edge.",
+                "description": "Sharp, salty cheddar, edge to edge.",
+                "prices": {},
+                "colors": [
+                      "#F5C24D",
+                      "#F5C24D"
+                ],
+                "tags": [
+                      "Savoury"
+                ]
+          },
+          {
+                "id": "cheesy-sriracha",
+                "name": "Cheesy Sriracha",
+                "tagline": "Cheese first, then the sriracha kicks in.",
+                "description": "Cheese first, then the sriracha kicks in.",
+                "prices": {},
+                "colors": [
+                      "#F29A55",
+                      "#F29A55"
+                ],
+                "tags": [
+                      "Savoury"
+                ]
+          },
+          {
+                "id": "sriracha-spice",
+                "name": "Sriracha Spice",
+                "tagline": "Straight sriracha heat. For the brave.",
+                "description": "Straight sriracha heat. For the brave.",
+                "prices": {},
+                "colors": [
+                      "#A3241A",
+                      "#A3241A"
+                ],
+                "tags": [
+                      "Savoury"
+                ]
+          },
+          {
+                "id": "peri-peri",
+                "name": "Peri Peri",
+                "tagline": "Bird's eye chilli, garlic and a squeeze of lemon. Hot and bright.",
+                "description": "Bird's eye chilli, garlic and a squeeze of lemon. Hot and bright.",
+                "prices": {},
+                "colors": [
+                      "#2F5A45",
+                      "#2F5A45"
+                ],
+                "tags": [
+                      "Savoury"
+                ]
+          },
+          {
+                "id": "magic-masala",
+                "name": "Magic Masala",
+                "tagline": "Warm Indian masala on every piece. The desi one.",
+                "description": "Warm Indian masala on every piece. The desi one.",
+                "prices": {},
+                "colors": [
+                      "#6B3A1E",
+                      "#6B3A1E"
+                ],
+                "tags": [
+                      "Savoury"
+                ]
+          },
+          {
+                "id": "maggie-masala",
+                "name": "Maggie Masala",
+                "tagline": "The noodle-masala taste you grew up on, now on popcorn.",
+                "description": "The noodle-masala taste you grew up on, now on popcorn.",
+                "prices": {},
+                "colors": [
+                      "#2E3F7A",
+                      "#2E3F7A"
+                ],
+                "tags": [
+                      "Savoury"
+                ]
+          }
     ]
   };
 

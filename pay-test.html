@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Payment test · Crunch Club</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+@font-face{font-family:"CCDisplay";src:url(font/display-black.woff2) format("woff2");font-weight:900}
+@font-face{font-family:"CCText";src:url(font/inter-semibold.woff2) format("woff2");font-weight:600}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;background:#6E1626;color:#F6EAD3;font-family:"CCText",system-ui,sans-serif;padding:24px}
+.card{max-width:460px;width:100%;background:#F6EAD3;color:#6E1626;border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+h1{font-family:"CCDisplay",system-ui;font-size:40px;letter-spacing:-.03em;line-height:.95;text-transform:lowercase}
+p{margin-top:14px;line-height:1.45}
+.btn{margin-top:22px;width:100%;font:inherit;font-size:18px;padding:16px;border:0;border-radius:999px;background:#6E1626;color:#F6EAD3;cursor:pointer;box-shadow:0 5px 0 #3E0A14}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.msg{margin-top:16px;padding:12px 14px;border-radius:12px;background:#fff;display:none}
+.ok{background:#E3F2E1;color:#1E5A2A}.err{background:#F9E1E1;color:#8E1B10}
+small{display:block;margin-top:14px;opacity:.75;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>payment test</h1>
+  <p>This checks that Razorpay is connected. It makes a <b>₹1 test payment</b> with Razorpay's test keys: no real money moves.</p>
+  <button class="btn" id="pay" disabled>Checking…</button>
+  <div class="msg" id="msg"></div>
+  <small>In the Razorpay window choose UPI and enter <b>success@razorpay</b> for a successful payment, or <b>failure@razorpay</b> to see a failure.</small>
+</div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById("pay"), box = document.getElementById("msg");
+  function show(text, ok) { box.textContent = text; box.className = "msg " + (ok ? "ok" : "err"); box.style.display = "block"; }
+  function ready() { btn.disabled = false; btn.textContent = "Pay ₹1 (test)"; }
+  function json(r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong"); return j; }); }
+
+  fetch("/api/config").then(json).then(function (cfg) {
+    if (!cfg.razorpayEnabled) { btn.textContent = "Not set up here"; return show("Razorpay keys aren't set on this deployment.", false); }
+    if (!cfg.testMode) { btn.textContent = "Live keys: test off"; return show("This site uses live keys, so the test payment is switched off.", false); }
+    ready();
+  }).catch(function () { btn.textContent = "Couldn't check"; show("Couldn't reach the payment server.", false); });
+
+  btn.addEventListener("click", function () {
+    box.style.display = "none";
+    btn.disabled = true; btn.textContent = "Starting…";
+    fetch("/api/create-order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ test: true }) })
+      .then(json)
+      .then(function (o) {
+        if (!window.Razorpay) throw new Error("The Razorpay window didn't load. Check your connection and try again.");
+        var rzp = new window.Razorpay({
+          key: o.keyId, amount: o.amount, currency: o.currency, order_id: o.razorpayOrderId,
+          name: "Crunch Club", description: "Payment test " + o.orderId,
+          theme: { color: "#6E1626" },
+          handler: function (resp) {
+            btn.textContent = "Verifying…";
+            fetch("/api/verify-payment", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ orderId: o.orderId, razorpay_order_id: resp.razorpay_order_id, razorpay_payment_id: resp.razorpay_payment_id, razorpay_signature: resp.razorpay_signature })
+            }).then(json)
+              .then(function () { show("Payment verified. Razorpay is connected. Payment ID: " + resp.razorpay_payment_id, true); ready(); })
+              .catch(function (e) { show(e.message, false); ready(); });
+          },
+          modal: { ondismiss: function () { show("Payment cancelled.", false); ready(); } }
+        });
+        rzp.on("payment.failed", function (r) { show("Payment failed: " + ((r.error && r.error.description) || "please try again") + ".", false); });
+        rzp.open();
+      })
+      .catch(function (e) { show(e.message, false); ready(); });
+  });
+})();
+</script>
+</body>
+</html>

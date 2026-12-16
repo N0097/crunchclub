@@ -10,6 +10,11 @@ function razorpayEnabled() {
   return Boolean(RZP_KEY_ID && RZP_KEY_SECRET);
 }
 
+// Test keys (rzp_test_...) move no real money; live keys start with rzp_live_.
+function isTestMode() {
+  return RZP_KEY_ID.startsWith("rzp_test_");
+}
+
 function send(res, status, body) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json");
@@ -29,7 +34,8 @@ function priceOrder(body) {
     const p = CATALOG.products.find((x) => x.id === i.id);
     const unit = p && p.prices[i.size];
     const qty = Math.floor(Number(i.qty));
-    if (!p || !unit || !(qty >= 1 && qty <= 20)) throw new Error("Something in your cart is no longer available. Please refresh and try again.");
+    if (p && !unit) throw new Error(p.name + " can't be ordered yet: its price isn't set.");
+    if (!p || !(qty >= 1 && qty <= 20)) throw new Error("Something in your cart is no longer available. Please refresh and try again.");
     const size = CATALOG.sizes.find((s) => s.id === i.size);
     return { id: p.id, name: p.name, size: size ? size.label : i.size, qty, unit, total: unit * qty };
   });
@@ -77,8 +83,9 @@ async function razorpay(method, path, body) {
   });
   const json = await r.json().catch(() => ({}));
   if (!r.ok) {
-    const msg = (json.error && json.error.description) || "Razorpay request failed";
-    throw new Error(msg);
+    const err = new Error((json.error && json.error.description) || "Razorpay request failed");
+    err.status = r.status; // 401 means Razorpay rejected the keys
+    throw err;
   }
   return json;
 }
@@ -111,6 +118,6 @@ async function recordOrder(order) {
 }
 
 module.exports = {
-  CATALOG, RZP_KEY_ID, razorpayEnabled, send, priceOrder, newOrderId, itemsSummary,
+  CATALOG, RZP_KEY_ID, razorpayEnabled, isTestMode, send, priceOrder, newOrderId, itemsSummary,
   razorpay, verifySignature, recordOrder,
 };

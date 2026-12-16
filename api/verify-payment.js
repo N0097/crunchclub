@@ -8,7 +8,11 @@ module.exports = async (req, res) => {
   b = b || {};
 
   const { razorpay_order_id: rzpOrderId, razorpay_payment_id: paymentId, razorpay_signature: signature } = b;
-  if (!rzpOrderId || !paymentId || !L.verifySignature(rzpOrderId, paymentId, signature)) {
+  if (!rzpOrderId || !paymentId || !signature) {
+    return L.send(res, 400, { error: "Missing payment details." });
+  }
+  // HMAC-SHA256(order_id + "|" + payment_id, key secret) must match Razorpay's signature; otherwise nothing is marked paid
+  if (!L.verifySignature(rzpOrderId, paymentId, signature)) {
     return L.send(res, 400, { error: "Payment could not be verified." });
   }
 
@@ -17,7 +21,7 @@ module.exports = async (req, res) => {
     const o = await L.razorpay("GET", "/orders/" + encodeURIComponent(rzpOrderId));
     const n = o.notes || {};
     await L.recordOrder({
-      orderId: n.crunch_order || b.orderId || "", status: "PAID", payment: "Online (Razorpay)",
+      orderId: n.crunch_order || b.orderId || "", status: n.test ? "TEST PAYMENT (no real money)" : "PAID", payment: "Online (Razorpay)",
       name: n.name || "", phone: n.phone || "", email: n.email || "", delivery: n.delivery || "",
       address: n.address || "", notes: n.notes || "", items: n.items || "",
       subtotal: Number(n.subtotal || 0), shipping: Number(n.shipping || 0), total: o.amount / 100,
