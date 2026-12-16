@@ -253,17 +253,11 @@ const F=[
  {s:"sriracha-spice",n:"Sriracha Spice",k:"savoury",bg:"#A3241A",ink:"#F6EAD3",d:"Straight sriracha heat. For the brave."}];
 const by=Object.fromEntries(F.map(f=>[f.s,f]));
 // which cut-out kernels belong to which flavour
-const KM={"caramel-krisp":[0,1,2,3,4,5],"cheddar-cheese":[6,7,8],"cheesy-sriracha":[9,6],"crunchy-litchi":[10,11,12],"double-choco-fudge":[13,14,15],"garlic-cheese":[16,6],"blueberry":[10,11,12],"sriracha-spice":[38,39,40,41,42,43,44,45,46,47,48,49,50,51],"confetti":[17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37]};
-const NK=17;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=(a,b)=>a+Math.random()*(b-a);
 
 // ---------- images ----------
-const KIMG=[];let kReady=0;
-for(let i=0;i<NK;i++){const im=new Image();im.onload=()=>{kReady++};im.src=`img/k/k${String(i).padStart(2,"0")}.webp`;KIMG.push(im)}
-for(let i=0;i<21;i++){const im=new Image();im.src=`img/pc/confetti/p${i}.webp`;KIMG.push(im)}
-for(let i=0;i<14;i++){const im=new Image();im.src=`img/pc/sriracha-spice/p${i}.webp`;KIMG.push(im)}
 // single pieces cut from the same red-orange heap photo, so falling popcorn matches the heap
 const CC=[],CCR=[64.0, 60.0, 58.0, 58.0, 58.0, 57.0, 50.0, 50.0];
 for(let i=0;i<CCR.length;i++){const im=new Image();im.src=`img/cc/c${String(i).padStart(2,"0")}.webp`;CC.push(im)}
@@ -493,6 +487,10 @@ function setScene(i){
 }
 // one scroll, swipe or key press moves one scene; after the last flavour the page scrolls on as normal
 const homeOn=()=>$("#home").classList.contains("on");
+const isField=el=>el&&el.closest&&el.closest("input,textarea,select,[contenteditable]");
+document.addEventListener("selectstart",e=>{if(!isField(e.target))e.preventDefault()});
+document.addEventListener("copy",e=>{if(!isField(document.activeElement))e.preventDefault()});
+document.addEventListener("selectionchange",()=>{const sel=getSelection();if(sel&&sel.rangeCount&&!sel.isCollapsed&&!isField(document.activeElement))sel.removeAllRanges()});
 function syncLock(){document.documentElement.classList.toggle("lockscroll",homeOn()&&scene<NS-1)}
 addEventListener("scroll",()=>{if(homeOn()&&scene<NS-1&&scrollY>0)scrollTo({top:0,behavior:"instant"})},{passive:true});
 const HOLD=0;let lockT=0,acc=0,lastW=0,heldW=false;
@@ -523,10 +521,12 @@ hero.addEventListener("pointerdown",e=>{if(e.target.closest("a,button")||!CUR)re
 // ---------- popcorn that flies out of flavour pages (overlay) ----------
 const fx=$("#fx"),xg=fx.getContext("2d");let parts=[],fxOn=false;
 function fxSize(){const d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d;fx.height=innerHeight*d;xg.setTransform(d,0,0,d,0,0)}
-function burstList(s){const S=SPR[s];if(S){if(!AREADY[s])assets(s);const l=S.ims.filter(loaded);if(l.length)return l}return KM[s]||[]}
-function fxBurst(x,y,n,list){if(calm||!list||!list.length)return;for(let i=0;i<n;i++){const id=list[Math.floor(Math.random()*list.length)];parts.push({x,y,vx:R(-7,7),vy:R(-16,-8),a:R(0,6),va:R(-.3,.3),r:R(13,22),im:typeof id=="number"?KIMG[id]:id})}if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
+// popping always uses the same pieces as the flavour scenes
+function burstList(s){const S=SPR[s];if(S){if(!AREADY[s])assets(s);const l=S.ims.filter(loaded);if(l.length)return l}return allPieces()}
+function allPieces(){const l=[];for(const s of ORDER)for(const im of SPR[s].ims)if(loaded(im))l.push(im);return l}
+function fxBurst(x,y,n,list){if(calm||!list||!list.length)return;for(let i=0;i<n;i++){const id=list[Math.floor(Math.random()*list.length)];parts.push({x,y,vx:R(-7,7),vy:R(-16,-8),a:R(0,6),va:R(-.3,.3),r:R(13,22),im:id})}if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
 function fxLoop(){xg.clearRect(0,0,innerWidth,innerHeight);for(const p of parts){p.vy+=.5;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;drawKernel(xg,{...p,fade:1})}parts=parts.filter(p=>p.y<innerHeight+60);if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;xg.clearRect(0,0,innerWidth,innerHeight)}}
-addEventListener("pointerdown",e=>{if(e.target.closest("#hero,a,button,.drawer"))return;fxBurst(e.clientX,e.clientY,4,[...Array(NK).keys()])});
+addEventListener("pointerdown",e=>{if(e.target.closest("#hero,a,button,.drawer"))return;const fl=location.hash.slice(1);fxBurst(e.clientX,e.clientY,5,by[fl]?burstList(fl):allPieces())});
 
 // ---------- flavour panels ----------
 function panel(f,big){const el=document.createElement("article");el.className="panel";el.dataset.s=f.s;
