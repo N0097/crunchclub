@@ -31,6 +31,11 @@
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
 /* while the flavour story runs, the page itself cannot scroll: a hard fling moves one flavour, never to the bottom */
 html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
+/* nothing on the site can be highlighted, copied or dragged out (form fields still can) */
+body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none;user-drag:none}
+body ::selection{background:transparent}
 body{background:var(--bg);color:var(--ink);font-family:"CCText",system-ui,sans-serif;font-weight:600;transition:background-color .7s ease,color .7s ease;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
