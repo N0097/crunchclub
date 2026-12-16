@@ -487,6 +487,12 @@ function setScene(i){
 }
 // one scroll, swipe or key press moves one scene; after the last flavour the page scrolls on as normal
 const homeOn=()=>$("#home").classList.contains("on");
+// after the last flavour, never leave part of the scene peeking under the header
+const aimTop=()=>$(".aim").getBoundingClientRect().top+scrollY;let gliding=0;
+function glide(top){gliding=performance.now()+800;scrollTo({top,behavior:"smooth"})}
+function pastStory(){if(!homeOn()||scene!==NS-1)return false;if(performance.now()<gliding)return true;const t=aimTop();if(scrollY<t-2){glide(t);return true}return false}
+let settleT=0;addEventListener("scroll",()=>{clearTimeout(settleT);settleT=setTimeout(()=>{if(!homeOn()||scene!==NS-1||performance.now()<gliding)return;const t=aimTop(),y=scrollY;if(y>1&&y<t-1)glide(y<t*.5?0:t)},140)},{passive:true});
+addEventListener("touchend",e=>{if(ty0!=null&&ty0-e.changedTouches[0].clientY>60)pastStory()},{passive:true});
 const isField=el=>el&&el.closest&&el.closest("input,textarea,select,[contenteditable]");
 document.addEventListener("selectstart",e=>{if(!isField(e.target))e.preventDefault()});
 document.addEventListener("copy",e=>{if(!isField(document.activeElement))e.preventDefault()});
@@ -499,7 +505,7 @@ const atTop=()=>scrollY<4;
 // the two intro screens are one way: once you are past them, scrolling up stops at the first flavour
 const minScene=()=>scene>=2?2:scene;
 const wants=d=>homeOn()&&atTop()&&(d>0?scene<NS-1:scene>minScene());
-addEventListener("wheel",e=>{const d=Math.sign(e.deltaY);if(!d||!wants(d))return;e.preventDefault();const now=performance.now(),gap=now-lastW;lastW=now;
+addEventListener("wheel",e=>{const d=Math.sign(e.deltaY);if(d>0&&pastStory()){e.preventDefault();return}if(!d||!wants(d))return;e.preventDefault();const now=performance.now(),gap=now-lastW;lastW=now;
  if(now<lockT){acc=0;heldW=true;return}
  if(heldW&&gap<160){acc=0;return}heldW=false; // a trackpad's leftover glide never skips a flavour
  acc+=e.deltaY;if(Math.abs(acc)>80)stepScene(d)},{passive:false});
@@ -507,7 +513,7 @@ let ty0=null;
 addEventListener("touchstart",e=>{ty0=e.touches[0].clientY},{passive:true});
 addEventListener("touchmove",e=>{if(ty0==null)return;const dy=ty0-e.touches[0].clientY,d=Math.sign(dy);if(d&&wants(d))e.preventDefault()},{passive:false});
 addEventListener("touchend",e=>{if(ty0==null)return;const dy=ty0-e.changedTouches[0].clientY;ty0=null;if(Math.abs(dy)>60&&wants(Math.sign(dy)))stepScene(Math.sign(dy))});
-addEventListener("keydown",e=>{if(!homeOn())return;const d=["ArrowDown","PageDown"," "].includes(e.key)?1:["ArrowUp","PageUp"].includes(e.key)?-1:0;if(d&&wants(d)){e.preventDefault();stepScene(d)}});
+addEventListener("keydown",e=>{if(!homeOn())return;const d=["ArrowDown","PageDown"," "].includes(e.key)?1:["ArrowUp","PageUp"].includes(e.key)?-1:0;if(d>0&&pastStory()){e.preventDefault();return}if(d&&wants(d)){e.preventDefault();stepScene(d)}});
 $("#hint").addEventListener("click",()=>{if(scene<NS-1)stepScene(1);else $(".aim").scrollIntoView({behavior:"smooth"})});
 // pointer: your cursor shoves popcorn; a tap pops more
 hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(pointer){const v=Math.hypot(x-pointer.x,y-pointer.y);if(v>6)wakeNear(x,y,KR*2,Math.min(4,v*.2))}pointer={x,y}});
