@@ -130,8 +130,8 @@
           {
                 "id": "chilli-caramel",
                 "name": "Chilli Caramel",
-                "tagline": "Chilli, cheese and a little caramel. Sweet, then the kick.",
-                "description": "Chilli, cheese and a little caramel. Sweet, then the kick.",
+                "tagline": "Chilli and caramel. Sweet first, then the kick.",
+                "description": "Chilli and caramel. Sweet first, then the kick.",
                 "prices": {"tin": 219},
                 "colors": [
                       "#7E2A19",
