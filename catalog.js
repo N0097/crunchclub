@@ -102,8 +102,8 @@
           {
                 "id": "confetti",
                 "name": "Confetti",
-                "tagline": "Every piece a different colour. Our Christmas special, in limited stock.",
-                "description": "Every piece a different colour. Our Christmas special, in limited stock.",
+                "tagline": "Every piece a different colour.",
+                "description": "Every piece a different colour.",
                 "prices": {"tin": 299},
                 "colors": [
                       "#1E4A37",
