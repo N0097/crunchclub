@@ -7,7 +7,7 @@
  *
  * Flavours are the real ones. Prices are the selling prices from the team's
  * cost sheet (December 2026), in rupees. Sweetened flavours and Chilli Caramel
- * come in a tin; the other savoury flavours come in 90 g and 130 g pouches.
+ * come in a 150 g tin; the other savoury flavours come in 90 g and 130 g pouches.
  */
 (function (root) {
   var CATALOG = {
@@ -34,7 +34,7 @@
 
     // Pack sizes. Each flavour's price list below must use these ids.
     sizes: [
-      { id: "tin", label: "Tin" },
+      { id: "tin", label: "Tin · 150 g" },
       { id: "90g", label: "Pouch · 90 g" },
       { id: "130g", label: "Pouch · 130 g" }
     ],
