@@ -28,6 +28,7 @@
 @font-face{font-family:"CCText";src:url(font/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{--maroon:#6E1626;--cream:#F6EAD3;--beige:#EFE3CD;--gold:#E2B260;--ink:#6E1626;--bg:#EFE3CD}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important} /* hidden must win over any display rule (form fields, buttons) */
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
 /* while the flavour story runs, the page itself cannot scroll: a hard fling moves one flavour, never to the bottom */
 html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
