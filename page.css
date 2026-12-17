@@ -1,0 +1,38 @@
+/* Crunch Club: shared look for the contact, policy and 404 pages (matches the home page) */
+@font-face{font-family:"CCDisplay";src:url(/font/display-black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"CCText";src:url(/font/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--maroon:#6E1626;--cream:#F6EAD3;--beige:#EFE3CD;--gold:#E2B260}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--beige);color:var(--maroon);font-family:"CCText",system-ui,sans-serif;font-weight:600;-webkit-tap-highlight-color:transparent;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+header.ph{display:flex;align-items:center;gap:14px;padding:12px clamp(14px,3vw,36px)}
+.logo img{display:block;height:68px;width:auto;filter:drop-shadow(0 4px 10px rgba(60,10,20,.18))}
+header nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+header nav a{font-size:15px;text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--cream);color:var(--maroon);box-shadow:0 2px 0 rgba(110,22,38,.25);transition:transform .15s}
+header nav a:hover{transform:translateY(-2px) rotate(-2deg)}
+header nav a.xm{background:#1E4A37;color:var(--cream);box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178,96,.85)}
+header nav a.po{background:var(--maroon);color:var(--cream)}
+@media(max-width:700px){.logo img{height:52px}header nav a{padding:9px 12px;font-size:14px}header nav .ab,header nav .pp{display:none}}
+main.pg{flex:1 0 auto;width:100%;max-width:760px;margin:0 auto;padding:36px clamp(18px,5vw,40px) 90px}
+.pg h1{font-family:"CCDisplay",system-ui,sans-serif;font-weight:900;letter-spacing:-.035em;line-height:.92;text-transform:lowercase;font-size:clamp(50px,10vw,104px);margin:10px 0 18px}
+.pg .updated{font-size:14px;opacity:.7}
+.pg h2{font-size:21px;margin:34px 0 10px}
+.pg p,.pg li{font-size:17px;line-height:1.6;opacity:.92}
+.pg ul{padding-left:22px;display:grid;gap:6px}
+.pg p+p{margin-top:12px}
+.btn{display:inline-block;text-decoration:none;font-size:17px;padding:15px 24px;border-radius:999px;background:var(--maroon);color:var(--cream);box-shadow:0 5px 0 #3E0A14;transition:transform .15s}
+.btn:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.card{padding:18px 20px;border-radius:22px;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 2px rgba(110,22,38,.08)}
+.card b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.card a{font-size:19px;word-break:break-word}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+footer{padding:40px clamp(18px,6vw,80px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px;background:#561020;color:var(--cream)}
+footer .ft{flex-basis:100%;display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap}
+.flogo{display:block;width:min(240px,60vw);height:auto}
+footer .fc{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.4}
+footer .fc a{color:var(--cream)}
+footer .fc b{color:var(--gold);font-weight:600}
+footer .fl{flex-basis:100%;font-size:13px;line-height:1.6;opacity:.85;max-width:90ch}
+footer .lg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+footer .lg a{color:var(--cream);opacity:.85}
