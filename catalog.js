@@ -7,7 +7,7 @@
  *
  * Flavours are the real ones. Prices are the selling prices from the team's
  * cost sheet (December 2026), in rupees. Sweetened flavours and Chilli Caramel
- * come in a 150 g tin; the other savoury flavours come in 90 g and 130 g pouches.
+ * come in 150 g pouches; the other savoury flavours come in 90 g and 130 g pouches.
  */
 (function (root) {
   var CATALOG = {
@@ -34,13 +34,13 @@
 
     // Pack sizes. Each flavour's price list below must use these ids.
     sizes: [
-      { id: "tin", label: "Tin · 150 g" },
+      { id: "150g", label: "Pouch · 150 g" },
       { id: "90g", label: "Pouch · 90 g" },
       { id: "130g", label: "Pouch · 130 g" }
     ],
 
     // The 14 flavours, as on the website. Each price list uses the size ids above:
-    // a tin flavour has { "tin": price }, a pouch flavour has { "90g": price, "130g": price }.
+    // a 150 g flavour has { "150g": price }, the others have { "90g": price, "130g": price }.
     // A flavour with no price can't be ordered: the server refuses it.
     products: [
           {
@@ -48,7 +48,7 @@
                 "name": "Crunchy Litchi",
                 "tagline": "Sweet, floral litchi on a crunchy shell.",
                 "description": "Sweet, floral litchi on a crunchy shell.",
-                "prices": {"tin": 269},
+                "prices": {"150g": 269},
                 "colors": [
                       "#F3C3C6",
                       "#F3C3C6"
@@ -62,7 +62,7 @@
                 "name": "Caramel Krisp",
                 "tagline": "Golden caramel coating with a proper crackle.",
                 "description": "Golden caramel coating with a proper crackle.",
-                "prices": {"tin": 229},
+                "prices": {"150g": 229},
                 "colors": [
                       "#E8C08A",
                       "#E8C08A"
@@ -76,7 +76,7 @@
                 "name": "Double Choco Fudge",
                 "tagline": "Chocolate on chocolate. Fudge-level rich.",
                 "description": "Chocolate on chocolate. Fudge-level rich.",
-                "prices": {"tin": 229},
+                "prices": {"150g": 229},
                 "colors": [
                       "#4A2418",
                       "#4A2418"
@@ -90,7 +90,7 @@
                 "name": "Blueberry",
                 "tagline": "Bright, fruity blueberry sweetness.",
                 "description": "Bright, fruity blueberry sweetness.",
-                "prices": {"tin": 279},
+                "prices": {"150g": 279},
                 "colors": [
                       "#CDA9C9",
                       "#CDA9C9"
@@ -104,7 +104,7 @@
                 "name": "Confetti",
                 "tagline": "Every piece a different colour.",
                 "description": "Every piece a different colour.",
-                "prices": {"tin": 299},
+                "prices": {"150g": 299},
                 "colors": [
                       "#1E4A37",
                       "#1E4A37"
@@ -118,7 +118,7 @@
                 "name": "Matcha",
                 "tagline": "Green tea, sweet and a little earthy.",
                 "description": "Green tea, sweet and a little earthy.",
-                "prices": {"tin": 299},
+                "prices": {"150g": 299},
                 "colors": [
                       "#C6D7A0",
                       "#C6D7A0"
@@ -132,7 +132,7 @@
                 "name": "Chilli Caramel",
                 "tagline": "Chilli and caramel. The kick first, then a warm sweetness.",
                 "description": "Chilli and caramel. The kick first, then a warm sweetness.",
-                "prices": {"tin": 219},
+                "prices": {"150g": 219},
                 "colors": [
                       "#7E2A19",
                       "#7E2A19"

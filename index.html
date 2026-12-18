@@ -385,7 +385,7 @@ const by=Object.fromEntries(F.map(f=>[f.s,f]));
 // ---------- prices and pre-orders (prices come from catalog.js, the same file the payment server reads) ----------
 const CAT=window.CATALOG||{products:[]};
 const PRICES=Object.fromEntries(CAT.products.map(p=>[p.id,p.prices||{}]));
-const SIZEL={tin:"150 g tin","90g":"90 g","130g":"130 g"};
+const SIZEL={"150g":"150 g","90g":"90 g","130g":"130 g"};
 const XMAS=new Set(["matcha","confetti"]),LAUNCH=new Date("2026-12-25T00:00:00+05:30");
 const WA="919315922987"; // pre-orders arrive on this WhatsApp number
 const rupee=n=>"₹"+Number(n).toLocaleString("en-IN");
@@ -691,7 +691,7 @@ addEventListener("pointerdown",e=>{if(e.target.closest("#hero,a,button,.drawer")
 // ---------- flavour panels ----------
 function panel(f,big){const el=document.createElement("article");el.className="panel"+(isDark(f)?" dark":"");el.dataset.s=f.s;const ks=sizesOf(f.s),P=PRICES[f.s]||{};
  const sizes=big&&ks.length>1?`<div class="sizes" role="group" aria-label="Pack size">${ks.map((k,i)=>`<button type="button" data-size="${k}" class="${i?"":"on"}">${SIZEL[k]} pouch · ${rupee(P[k])}</button>`).join("")}</div>`:"";
- el.innerHTML=`<div class="copy2"><div class="kind">${f.k=="sweet"?"Sweetened":"Savoury"}${f.x?" · "+f.x:""}</div><${big?"h1":"h2"} class="d jumpy" style="font-size:clamp(56px,9.5vw,150px);margin:12px 0 18px">${f.n.toLowerCase()}</${big?"h1":"h2"}><p>${f.d}</p><div class="price">${priceHTML(f)}</div>${ks.length>1?`<div class="price">Comes in a pouch.</div>`:""}${XMAS.has(f.s)?`<div class="price">Arrives on 25 December.</div>`:""}${sizes}<div class="btnrow"><button class="btn" type="button" data-buy="${f.s}">Pre-order</button>${big?"":`<a class="btn ghost" href="#${f.s}">Details</a>`}</div></div><div class="art"><img alt="${f.n} popcorn" src="img/pile/${f.s}.webp"></div>`;
+ el.innerHTML=`<div class="copy2"><div class="kind">${f.k=="sweet"?"Sweetened":"Savoury"}${f.x?" · "+f.x:""}</div><${big?"h1":"h2"} class="d jumpy" style="font-size:clamp(56px,9.5vw,150px);margin:12px 0 18px">${f.n.toLowerCase()}</${big?"h1":"h2"}><p>${f.d}</p><div class="price">${priceHTML(f)}</div>${ks.length?`<div class="price">Comes in a pouch.</div>`:""}${XMAS.has(f.s)?`<div class="price">Arrives on 25 December.</div>`:""}${sizes}<div class="btnrow"><button class="btn" type="button" data-buy="${f.s}">Pre-order</button>${big?"":`<a class="btn ghost" href="#${f.s}">Details</a>`}</div></div><div class="art"><img alt="${f.n} popcorn" src="img/pile/${f.s}.webp"></div>`;
  return el}
 let panelIO;
 function setTheme(f){document.body.style.setProperty("--bg",f?f.bg:"#EFE3CD");document.body.style.setProperty("--ink",f?f.ink:"#6E1626")}
@@ -718,7 +718,7 @@ function snowFrame(c,w,h,arr){const now=performance.now(),dt=Math.min(50,now-(ar
 
 // ---------- pre-order cart ----------
 const CK="cc_preorder_v1";let cart=[];
-try{const v=JSON.parse(localStorage.getItem(CK)||"[]");if(Array.isArray(v))cart=v}catch(e){}
+try{const v=JSON.parse(localStorage.getItem(CK)||"[]");if(Array.isArray(v))cart=v.map(i=>i&&i.size=="tin"?{...i,size:"150g"}:i)}catch(e){}
 cart=cart.filter(i=>i&&PRICES[i.id]&&PRICES[i.id][i.size]&&i.qty>=1).map(i=>({id:i.id,size:i.size,qty:Math.min(20,Math.floor(i.qty))}));
 const cartCount=()=>cart.reduce((a,i)=>a+i.qty,0),cartTotal=()=>cart.reduce((a,i)=>a+PRICES[i.id][i.size]*i.qty,0);
 function saveCart(){try{localStorage.setItem(CK,JSON.stringify(cart))}catch(e){}$("#cartn").textContent=cartCount()||""}
@@ -728,7 +728,7 @@ function openCart(){$$(".drawer").forEach(d=>d.classList.toggle("cur",d.id=="car
 function showForm(){$("#cdone").hidden=true;renderCart()}
 function renderCart(){const has=cart.length>0;$("#cempty").hidden=has;$("#cfull").hidden=!has;if(!has)return;
  $("#cl").innerHTML=cart.map((i,k)=>{const f=by[i.id],p=PRICES[i.id],u=p[i.size],ks=Object.keys(p);
-  return `<li data-k="${k}"><div><div class="nm">${f.n}</div><div class="meta">${i.size=="tin"?"150 g tin":SIZEL[i.size]+" pouch"}${XMAS.has(i.id)?" · arrives on 25 December":""}</div></div>
+  return `<li data-k="${k}"><div><div class="nm">${f.n}</div><div class="meta">${SIZEL[i.size]} pouch${XMAS.has(i.id)?" · arrives on 25 December":""}</div></div>
   <div class="lt"><b>${rupee(u*i.qty)}</b><s title="MRP">${rupee(u*2*i.qty)}</s></div>
   <div class="ctl">${ks.length>1?`<span class="seg" role="group" aria-label="Pack size">${ks.map(z=>`<button type="button" data-sz="${z}" class="${z==i.size?"on":""}" aria-pressed="${z==i.size}">${SIZEL[z]}</button>`).join("")}</span>`:""}
   <span class="qty"><button type="button" data-q="-1" aria-label="One less ${f.n}">−</button><span>${i.qty}</span><button type="button" data-q="1" aria-label="One more ${f.n}">+</button></span>
@@ -757,7 +757,7 @@ function readForm(){const g=n=>(pf.elements[n].value||"").trim();
  const err=!d.name?"Please add your name.":!/^[6-9]\d{9}$/.test(d.phone)?"Please add a 10-digit mobile number.":d.del=="campus"&&!d.room?"Please add your hostel, block and room.":d.del=="else"&&!d.addr?"Please add your full address.":d.del=="else"&&!/^\d{6}$/.test(d.pin)?"Please add a 6-digit PIN code.":"";
  $("#perr").textContent=err;return err?null:d}
 function waText(d){const t=cartTotal();
- const L=cart.map(i=>{const f=by[i.id],u=PRICES[i.id][i.size];return `• ${i.qty} × ${f.n} (${i.size=="tin"?"150 g tin":SIZEL[i.size]+" pouch"}): ${rupee(u*i.qty)}${XMAS.has(i.id)?", arrives 25 Dec":""}`});
+ const L=cart.map(i=>{const f=by[i.id],u=PRICES[i.id][i.size];return `• ${i.qty} × ${f.n} (${SIZEL[i.size]} pouch): ${rupee(u*i.qty)}${XMAS.has(i.id)?", arrives 25 Dec":""}`});
  return ["Hi Crunch Club! I'd like to pre-order:",...L,`Total: ${rupee(t)} (50% off MRP ${rupee(t*2)})`,"",`Name: ${d.name}`,`Mobile: ${d.phone}`,
   d.del=="campus"?`Delivery: on campus at Masters' Union (${d.room})`:`Delivery: ${d.addr}, PIN ${d.pin}`].concat(d.notes?[`Note: ${d.notes}`]:[]).join("\n")}
 pf.addEventListener("submit",e=>{e.preventDefault();const d=readForm();if(!d)return;
@@ -781,7 +781,7 @@ $("#ppay").addEventListener("click",async()=>{const d=readForm();if(!d)return;co
 saveCart();
 
 // ---------- Christmas launch page ----------
-$("#xg").innerHTML=["matcha","confetti"].map(s=>{const f=by[s];return `<article class="xc${isDark(f)?" dark":""}" style="--c:${f.bg};--i:${f.ink}"><img src="img/tin/${s}.webp" alt="${f.n} tin" loading="lazy"><div><div class="xn d">${f.n.toLowerCase()}</div><p>${f.d}</p><p class="price">${priceHTML(f)}</p><div class="btnrow"><button class="btn" type="button" data-buy="${s}">Pre-order</button><a class="btn ghost" href="#${s}">Details</a></div></div></article>`}).join("");
+$("#xg").innerHTML=["matcha","confetti"].map(s=>{const f=by[s];return `<article class="xc${isDark(f)?" dark":""}" style="--c:${f.bg};--i:${f.ink}"><img src="img/pile/${s}.webp" alt="${f.n} popcorn" loading="lazy"><div><div class="xn d">${f.n.toLowerCase()}</div><p>${f.d}</p><p class="price">${priceHTML(f)}</p><div class="btnrow"><button class="btn" type="button" data-buy="${s}">Pre-order</button><a class="btn ghost" href="#${s}">Details</a></div></div></article>`}).join("");
 let cdTimer=0,xRun=false;
 function cdTick(){if(!$("#christmas").classList.contains("on")){clearInterval(cdTimer);cdTimer=0;return}const ms=LAUNCH-Date.now();
  if(ms<=0){$("#cd").innerHTML='<div class="live">out now</div>';return}const s=Math.floor(ms/1000),p2=n=>String(n).padStart(2,"0");
