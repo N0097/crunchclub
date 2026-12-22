@@ -163,14 +163,15 @@ main>section.on{display:block}
 .qn span{min-width:26px;text-align:center;font-size:18px}
 .act .btn{flex:1;font-size:18px;padding:16px 20px;text-align:center}
 .when{margin-top:14px;font-size:14.5px;line-height:1.45;text-wrap:balance}
+.when>*,.tax>*{display:inline-block}
 .tk{list-style:none;margin:24px 0 0;padding:20px 0 0;border-top:1.5px solid rgba(90,18,32,.14);display:grid;gap:13px}
 .tk li{display:grid;grid-template-columns:26px 1fr;gap:12px;font-size:15px;line-height:1.42}
 .tk svg,.ft4 svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tk b{font-weight:600}.tk span{opacity:.78}
+.tk b{font-weight:600}.tk span{display:block;opacity:.78;text-wrap:balance}
 .ft4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:clamp(34px,5vw,64px) 0 0}
 .ft4 div{padding:20px 18px;border-radius:22px;background:rgba(226,178,96,.17)}
 .ft4 svg{width:32px;height:32px}
-.ft4 b{display:block;margin-top:12px;font-size:17px;font-weight:600;line-height:1.25}
+.ft4 b{display:block;margin-top:12px;font-size:17px;font-weight:600;line-height:1.25;text-wrap:balance}
 .ft4 span{display:block;margin-top:3px;font-size:14px;opacity:.76;line-height:1.35}
 .inf{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(26px,5vw,72px);margin-top:clamp(40px,6vw,76px);align-items:start}
 .inf h2,.mr h2{font-size:clamp(34px,4vw,54px);margin-bottom:16px}
@@ -185,7 +186,7 @@ main>section.on{display:block}
 .inf dl{border-radius:22px;background:rgba(226,178,96,.17);padding:8px 22px}
 .inf dl div{display:grid;grid-template-columns:128px 1fr;gap:14px;padding:13px 0;font-size:15px;line-height:1.4}
 .inf dl div+div{border-top:1px solid rgba(90,18,32,.12)}
-.inf dt{opacity:.68}
+.inf dt{opacity:.68}.inf dd{text-wrap:balance}
 .mr{padding:clamp(50px,7vw,90px) 0 70px}
 .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 16px}
 .card{text-decoration:none;display:block}
@@ -819,11 +820,11 @@ function productHTML(f){const ks=sizesOf(f.s),z=PP.size,months=f.k=="sweet"?4:3,
    <h1 class="d jumpy">${f.n.toLowerCase()}</h1>
    <p class="lead">${f.d}</p>
    <div class="pr" aria-live="polite"><b data-p="price"></b><s data-p="mrp" title="MRP"></s><span class="off">50% off</span></div>
-   <p class="tax" data-p="tax"></p>
+   <p class="tax"><span data-p="tax"></span> <span data-p="save"></span></p>
    <div class="bl" id="szl">Pack size</div>
    <div class="szs" role="radiogroup" aria-labelledby="szl">${ks.map(k=>`<button type="button" role="radio" data-z="${k}" aria-checked="${k==z}" tabindex="${k==z?0:-1}"><b>${SIZEL[k]}</b><span>${SERVE[k]}</span><span>${rupee(PRICES[f.s][k])}</span></button>`).join("")}</div>
    <div class="act"><div class="qn" role="group" aria-label="How many packs"><button type="button" data-n="-1" aria-label="One less">−</button><span data-p="qty" aria-live="polite">1</span><button type="button" data-n="1" aria-label="One more">+</button></div><button class="btn" type="button" data-buy="${f.s}" data-pp>Pre-order</button></div>
-   <p class="when">${XMAS.has(f.s)?"<b>Arrives on 25 December.</b> ":""}You don't pay on this page. We confirm every pre-order on WhatsApp.</p>
+   <p class="when">${XMAS.has(f.s)?"<b>Arrives on 25 December.</b> ":""}<span data-p="how"></span> <span data-p="how2"></span></p>
    <ul class="tk">
     <li>${ico("box")}<div><b>Free on campus</b><br><span>To your hostel or block at Masters' Union, Gurugram.</span></div></li>
     <li>${ico("truck")}<div><b>Anywhere else in India</b><br><span>Usually arrives 4–7 working days after dispatch. We confirm the delivery charge before you pay.</span></div></li>
@@ -835,7 +836,7 @@ function productHTML(f){const ks=sizesOf(f.s),z=PP.size,months=f.k=="sweet"?4:3,
   <div>${ico("corn")}<b>Round popcorn</b><span>Big mushroom-shaped pieces that hold their coating.</span></div>
   <div>${ico("zip")}<b>Zip pouch</b><span>Press it shut and save some for later, if you can.</span></div>
   <div>${ico("bowl")}<b data-p="serv"></b><span>In one <i style="font-style:normal" data-p="sz"></i> pack.</span></div>
-  <div>${ico("cal")}<b>Best before ${months} months</b><span>From the date printed on the pack.</span></div>
+  <div>${ico("cal")}<b>Best before ${months}\u00a0months</b><span>From the date printed on the pack.</span></div>
  </div>
  <div class="inf">
   <div><h2 class="d">about this flavour</h2><p class="ab">${MORE[f.s]}</p>
@@ -851,7 +852,7 @@ function productHTML(f){const ks=sizesOf(f.s),z=PP.size,months=f.k=="sweet"?4:3,
  <div class="mr"><h2 class="d">try these next</h2><div class="cards">${others.map(x=>{const k=sizesOf(x.s)[0],p=PRICES[x.s][k];return `<a class="card" href="#${x.s}" style="--c:${x.bg}"><span class="ct"><img src="img/pack/${x.s}.webp" alt="" loading="lazy"></span><span class="cn">${x.n}</span><span class="price"><b>${rupee(p)}</b> <s title="MRP">${rupee(p*2)}</s></span></a>`}).join("")}</div></div>
  </div>
  <div class="ppb" id="ppb"><div><span class="bn">${f.n} · <i style="font-style:normal" data-p="szn"></i></span><span class="bp"><b data-p="tot"></b><s data-p="totm" title="MRP"></s></span></div><button class="btn" type="button" data-buy="${f.s}" data-pp>Pre-order</button></div>`}
-function ppFill(){const f=PP.f,z=PP.size,u=PRICES[f.s][z],n=PP.qty,T={price:rupee(u),mrp:rupee(u*2),mrpt:`${rupee(u*2)}, inclusive of all taxes`,tax:`MRP ${rupee(u*2)}, inclusive of all taxes. You save ${rupee(u)} on every pack.`,qty:n,serv:SERVE[z],sz:SIZEL[z],szn:SIZEL[z]+(n>1?` × ${n}`:""),tot:rupee(u*n),totm:rupee(u*2*n)};
+function ppFill(){const f=PP.f,z=PP.size,u=PRICES[f.s][z],n=PP.qty,net=!!(CFG&&CFG.razorpayEnabled),T={how:net?"Next, pay by UPI or card, or send it on WhatsApp and pay later.":"You don't pay on this page.",how2:net?"":"We confirm every pre-order on WhatsApp.",price:rupee(u),mrp:rupee(u*2),mrpt:`${rupee(u*2)}, inclusive of all taxes`,tax:`MRP ${rupee(u*2)}, inclusive of all taxes.`,save:`You save ${rupee(u)} on every pack.`,qty:n,serv:SERVE[z],sz:SIZEL[z],szn:SIZEL[z]+(n>1?` × ${n}`:""),tot:rupee(u*n),totm:rupee(u*2*n)};
  $$("#flavour [data-p]").forEach(e=>{e.textContent=T[e.dataset.p]});
  $("#flavour .act .btn").textContent=n>1?`Pre-order ${n} · ${rupee(u*n)}`:`Pre-order · ${rupee(u)}`;
  $$("#flavour [data-z]").forEach(b=>{const on=b.dataset.z==z;b.setAttribute("aria-checked",on);b.tabIndex=on?0:-1})}
@@ -919,7 +920,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(
 
 // ---------- the pre-order form: WhatsApp always works; online payment when Razorpay keys are set ----------
 const pf=$("#pf");let CFG=null,lastWA="";
-fetch("/api/config").then(r=>r.ok?r.json():null).then(c=>{CFG=c;updPay()}).catch(()=>{});
+fetch("/api/config").then(r=>r.ok?r.json():null).then(c=>{CFG=c;updPay();if(PP.f)ppFill()}).catch(()=>{});
 function delVal(){return pf.elements.del.value=="else"?"else":"campus"}
 pf.addEventListener("change",e=>{if(e.target.name=="del"){pf.querySelectorAll("[data-for]").forEach(l=>l.hidden=l.dataset.for!=delVal());updPay()}});
 function updPay(){const on=!!(CFG&&CFG.razorpayEnabled)&&delVal()=="campus"&&cart.length>0,b=$("#ppay");b.hidden=!on;$("#pwa").classList.toggle("ghost",on);
