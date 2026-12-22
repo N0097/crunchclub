@@ -39,7 +39,7 @@
       { id: "130g", label: "Pouch · 130 g" }
     ],
 
-    // The 14 flavours, as on the website. Each price list uses the size ids above:
+    // The 11 flavours, as on the website. Each price list uses the size ids above:
     // a 150 g flavour has { "150g": price }, the others have { "90g": price, "130g": price }.
     // A flavour with no price can't be ordered: the server refuses it.
     products: [
@@ -192,48 +192,6 @@
                 "colors": [
                       "#A3241A",
                       "#A3241A"
-                ],
-                "tags": [
-                      "Savoury"
-                ]
-          },
-          {
-                "id": "peri-peri",
-                "name": "Peri Peri",
-                "tagline": "Bird's eye chilli, garlic and a squeeze of lemon. Hot and bright.",
-                "description": "Bird's eye chilli, garlic and a squeeze of lemon. Hot and bright.",
-                "prices": {"90g": 149, "130g": 179},
-                "colors": [
-                      "#2F5A45",
-                      "#2F5A45"
-                ],
-                "tags": [
-                      "Savoury"
-                ]
-          },
-          {
-                "id": "magic-masala",
-                "name": "Magic Masala",
-                "tagline": "Warm Indian masala on every piece. The desi one.",
-                "description": "Warm Indian masala on every piece. The desi one.",
-                "prices": {"90g": 149, "130g": 179},
-                "colors": [
-                      "#6B3A1E",
-                      "#6B3A1E"
-                ],
-                "tags": [
-                      "Savoury"
-                ]
-          },
-          {
-                "id": "maggie-masala",
-                "name": "Maggie Masala",
-                "tagline": "The noodle-masala taste you grew up on, now on popcorn.",
-                "description": "The noodle-masala taste you grew up on, now on popcorn.",
-                "prices": {"90g": 149, "130g": 179},
-                "colors": [
-                      "#2E3F7A",
-                      "#2E3F7A"
                 ],
                 "tags": [
                       "Savoury"
