@@ -81,7 +81,7 @@ main>section.on{display:block}
 .pk{position:absolute;left:0;top:0;z-index:2;opacity:0;pointer-events:none;transform-origin:50% 55%;will-change:transform}
 .pk img{position:absolute;display:block;max-width:none;height:auto}
 #pkc,#pks{left:0;top:0;width:100%}
-#pko{left:2.56%;top:-4.68%;width:94.89%}
+#pko{left:2.56%;top:-4.78%;width:94.89%}
 #pkc,#pko{filter:drop-shadow(0 22px 20px rgba(30,5,10,.32))}
 #pks{transform-origin:78% 88%;opacity:0}
 .count{position:absolute;right:18px;top:84px;z-index:5;font-size:13px;color:var(--sink);opacity:.8}
@@ -520,7 +520,7 @@ const GRAV=0.42,REST=0.32,MAX=190;
 const ORDER=["crunchy-litchi","caramel-krisp","double-choco-fudge","blueberry","confetti","matcha","chilli-caramel","garlic-cheese","cheddar-cheese","cheesy-sriracha","sriracha-spice"];
 const NS=2+ORDER.length;
 // whole single popcorn pieces from each flavour's real photos: half their size in pixels
-const RAD={"crunchy-litchi":[72.8,74.5,74.5,72.0,74.5,74.2,70.5,70.2],"caramel-krisp":[72.8,74.5,74.5,72.0,74.5,74.2,70.5,70.2],"double-choco-fudge":[74.5,74.0,70.8,72.2,73.5,74.0],"blueberry":[72.8,74.5,74.5,72.0,74.5,74.2,70.5,70.2],"confetti":[72.8,74.5,74.5,72.0,74.5,74.2,70.5,70.2,73.2,74.8],"matcha":[72.8,74.5,74.5,72.0,74.5,74.2,70.5,70.2],"chilli-caramel":[72.8,74.5,74.5,72.0,74.5,74.2,70.5,70.2],"garlic-cheese":[72.8,74.5,74.5,72.0,74.5,74.2,70.5,70.2],"cheddar-cheese":[72.8,74.5,74.5,72.0,74.5,74.2,70.5,70.2],"cheesy-sriracha":[72.8,74.5,74.5,72.0,74.5,74.2,70.5,70.2],"sriracha-spice":[72.8,74.5,74.5,72.0,74.5,74.2,70.5,70.2]};
+const RAD={"crunchy-litchi":[73.2,72.0,71.5,73.5,70.0,74.8,68.8,70.0],"caramel-krisp":[73.2,72.0,71.5,73.5,70.0,74.8,68.8,70.0],"double-choco-fudge":[74.8,74.0,70.8,72.2,73.8,74.0],"blueberry":[73.2,72.0,71.5,73.5,70.0,74.8,68.8,70.0],"confetti":[73.2,72.0,71.5,73.5,70.0,74.8,68.8,70.0,75.0,73.5],"matcha":[73.2,63.2,74.8,69.0,70.5,73.5,74.5,70.0],"chilli-caramel":[73.2,72.0,71.5,73.5,70.0,74.8,68.8,70.0],"garlic-cheese":[73.2,72.0,71.5,73.5,70.0,74.8,68.8,70.0],"cheddar-cheese":[73.2,72.0,71.5,73.5,70.0,74.8,68.8,70.0],"cheesy-sriracha":[73.2,72.0,71.5,73.5,70.0,74.8,68.8,70.0],"sriracha-spice":[73.2,72.0,71.5,73.5,70.0,74.8,68.8,70.0]};
 const SPR={};for(const s of ORDER)SPR[s]={ims:RAD[s].map(()=>new Image()),rad:RAD[s]};
 // floating ingredients behind each flavour, cut out of real photos
 const INGN={"crunchy-litchi":["litchi0","litchi1","litchi2"],"caramel-krisp":["caramel0"],"double-choco-fudge":["choc0","whitechoc","choc1","choc2"],"blueberry":["blueberry0","blueberry1"],"confetti":["confetti0","confetti1","confetti2","confetti3"],"matcha":["leaf0","leaf0","spoon0","leaf0"],
