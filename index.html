@@ -13,15 +13,15 @@
 <meta property="og:url" content="https://crunchclub.in/">
 <meta property="og:title" content="Crunch Club | Gourmet Popcorn in Gurugram · 11 Flavours">
 <meta property="og:description" content="Crunch Club is a gourmet popcorn brand from Masters' Union, Gurugram. 11 flavours, from Crunchy Litchi and Caramel Krisp to Chilli Caramel and Cheesy Sriracha. Pre-orders are open at 50% off, and Matcha and Confetti launch on Christmas.">
-<meta property="og:image" content="https://crunchclub.in/img/og.jpg?v=4">
+<meta property="og:image" content="https://crunchclub.in/img/og.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Crunch Club | Gourmet Popcorn in Gurugram · 11 Flavours">
 <meta name="twitter:description" content="Crunch Club is a gourmet popcorn brand from Masters' Union, Gurugram. 11 flavours, from Crunchy Litchi and Caramel Krisp to Chilli Caramel and Cheesy Sriracha. Pre-orders are open at 50% off, and Matcha and Confetti launch on Christmas.">
-<meta name="twitter:image" content="https://crunchclub.in/img/og.jpg?v=4">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Crunch Club", "alternateName": "Crunch Club Gourmet Popcorn", "url": "https://crunchclub.in/", "logo": "https://crunchclub.in/img/logo.png", "image": "https://crunchclub.in/img/og.jpg?v=4", "description": "Crunch Club is a gourmet popcorn brand from Masters' Union, Gurugram. 11 flavours, from Crunchy Litchi and Caramel Krisp to Chilli Caramel and Cheesy Sriracha. Pre-orders are open at 50% off, and Matcha and Confetti launch on Christmas.", "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressRegion": "Haryana", "addressCountry": "IN"}}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Crunch Club", "alternateName": "Crunch Club Gourmet Popcorn", "url": "https://crunchclub.in/"}]</script>
+<meta name="twitter:image" content="https://crunchclub.in/img/og.jpg?v=5">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Crunch Club", "alternateName": "Crunch Club Gourmet Popcorn", "url": "https://crunchclub.in/", "logo": "https://crunchclub.in/img/logo.png", "image": "https://crunchclub.in/img/og.jpg?v=5", "description": "Crunch Club is a gourmet popcorn brand from Masters' Union, Gurugram. 11 flavours, from Crunchy Litchi and Caramel Krisp to Chilli Caramel and Cheesy Sriracha. Pre-orders are open at 50% off, and Matcha and Confetti launch on Christmas.", "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressRegion": "Haryana", "addressCountry": "IN"}}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Crunch Club", "alternateName": "Crunch Club Gourmet Popcorn", "url": "https://crunchclub.in/"}]</script>
 <link rel="icon" href="/favicon.svg">
 <style>
 @font-face{font-family:"CCDisplay";src:url(font/display-black.woff2) format("woff2");font-weight:900;font-display:swap}
@@ -81,7 +81,7 @@ main>section.on{display:block}
 .pk{position:absolute;left:0;top:0;z-index:2;opacity:0;pointer-events:none;transform-origin:50% 55%;will-change:transform}
 .pk img{position:absolute;display:block;max-width:none;height:auto}
 #pkc,#pks{left:0;top:0;width:100%}
-#pko{left:2.56%;top:-8.29%;width:94.89%}
+#pko{left:2.56%;top:-7.12%;width:94.89%}
 #pkc,#pko{filter:drop-shadow(0 22px 20px rgba(30,5,10,.32))}
 #pks{transform-origin:78% 88%;opacity:0}
 .count{position:absolute;right:18px;top:84px;z-index:5;font-size:13px;color:var(--sink);opacity:.8}
@@ -396,7 +396,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
         <canvas id="world" aria-hidden="true"></canvas>
         <h1 class="sr">Crunch Club: gourmet popcorn from Gurugram</h1><div class="intro"><p class="plain">plain popcorn</p><p class="d nah jumpy" id="nah">nahh not here</p></div>
         <div class="scopy" id="scopy"><div class="kind" id="skind"></div><h2 class="d" id="sname"></h2><p id="sdesc"></p><p class="price" id="sprice"></p><div class="btnrow"><button class="btn" id="sbuy" type="button" data-buy="">Pre-order</button><a class="btn ghost" id="slink" href="#products">Details</a></div></div>
-        <div class="pk" id="pk" aria-hidden="true"><img id="pko" alt=""><img id="pkc" alt=""><img id="pks" alt="" src="img/pack/strip.webp?v=3"></div>
+        <div class="pk" id="pk" aria-hidden="true"><img id="pko" alt=""><img id="pkc" alt=""><img id="pks" alt="" src="img/pack/strip.webp?v=4"></div>
         <canvas id="front" aria-hidden="true"></canvas>
         <span class="count" id="count"></span>
         <button class="tapnote" id="hint" type="button">Scroll down ↓</button>
@@ -612,7 +612,7 @@ const GRAV=0.42,REST=0.32,MAX=190;
 const ORDER=["crunchy-litchi","caramel-krisp","double-choco-fudge","blueberry","confetti","matcha","chilli-caramel","garlic-cheese","cheddar-cheese","cheesy-sriracha","sriracha-spice"];
 const NS=2+ORDER.length;
 // whole single popcorn pieces from each flavour's real photos: half their size in pixels
-const RAD={"crunchy-litchi":[74.5,74.8,71.0,68.0,71.0],"caramel-krisp":[72.5,67.8,69.2,69.5,71.5,74.8,71.5],"double-choco-fudge":[74.0,71.8,70.8,72.5],"blueberry":[74.8,74.2],"confetti":[71.5,74.8,74.8,71.5,69.8,72.5,73.5,74.5,74.0],"matcha":[72.5,67.8,69.2,69.5],"chilli-caramel":[74.0,69.8,73.0,72.2,67.8,69.2,69.2,71.5],"garlic-cheese":[69.0,75.0,68.8,70.0,74.2,71.2,73.2],"cheddar-cheese":[69.0,75.0,68.8,70.0],"cheesy-sriracha":[74.2,71.5,73.2,69.0,75.0,68.8,70.0],"sriracha-spice":[69.0,75.0,68.8,70.0,74.2,71.2,73.2]};
+const RAD={"crunchy-litchi":[74.2,69.0,73.0],"caramel-krisp":[72.2,72.2,70.8,70.2],"double-choco-fudge":[72.2,73.2,72.0,69.0],"blueberry":[71.0,71.8,72.0,71.0],"confetti":[74.5,74.8,70.2,73.2,72.0,74.5,74.8],"matcha":[72.8,64.5,71.2,65.8],"chilli-caramel":[72.5,69.0,74.8,70.8,67.5],"garlic-cheese":[74.0,72.5,71.0],"cheddar-cheese":[72.5,67.8,74.8,71.0],"cheesy-sriracha":[75.0,67.0,71.2,72.8,73.2],"sriracha-spice":[73.2,69.2,68.2]};
 const SPR={};for(const s of ORDER)SPR[s]={ims:RAD[s].map(()=>new Image()),rad:RAD[s]};
 // floating ingredients behind each flavour, cut out of real photos
 const INGN={"crunchy-litchi":["litchi0","litchi1","litchi2"],"caramel-krisp":["caramel0"],"double-choco-fudge":["choc0","whitechoc","choc1","choc2"],"blueberry":["blueberry0","blueberry1"],"confetti":["confetti0","confetti1","confetti2","confetti3"],"matcha":["leaf0","leaf0","spoon0","leaf0"],
@@ -621,12 +621,12 @@ const INGS={chilli0:1.7,chilli1:1.6,spoon0:2.1,leaf0:1.6,caramel0:1.35,garlic0:1
 const INGI={};for(const n of new Set(Object.values(INGN).flat()))INGI[n]=[new Image(),new Image()];
 const PACK={},OPEN={};ORDER.forEach(s=>{PACK[s]=new Image();OPEN[s]=new Image()});
 const AREADY={};
-function bits(s){if(SPR[s].started)return;SPR[s].started=1;SPR[s].ims.forEach((im,i)=>{im.src=`img/pc/${s}/p${i}.webp?v=3`})}
+function bits(s){if(SPR[s].started)return;SPR[s].started=1;SPR[s].ims.forEach((im,i)=>{im.src=`img/pc/${s}/p${i}.webp?v=4`})}
 function assets(s){if(AREADY[s])return AREADY[s];
  bits(s);
- if(!PILE[s].src)PILE[s].src=`img/pile/${s}.webp?v=3`;
- if(!PACK[s].src){PACK[s].src=`img/pack/${s}.webp?v=3`;OPEN[s].src=`img/pack/${s}-open.webp?v=3`}
- for(const n of INGN[s]){const [a,b]=INGI[n];if(!a.src){a.src=`img/ing/${n}.webp?v=3`;b.src=`img/ing/${n}-b.webp?v=3`}}
+ if(!PILE[s].src)PILE[s].src=`img/pile/${s}.webp?v=4`;
+ if(!PACK[s].src){PACK[s].src=`img/pack/${s}.webp?v=4`;OPEN[s].src=`img/pack/${s}-open.webp?v=4`}
+ for(const n of INGN[s]){const [a,b]=INGI[n];if(!a.src){a.src=`img/ing/${n}.webp?v=4`;b.src=`img/ing/${n}-b.webp?v=4`}}
  return AREADY[s]=waitImgs([PILE[s],PACK[s],OPEN[s],...SPR[s].ims])}
 // load the home flavours one after another in the background, once the home story is opened
 let preOn=false;async function preload(){if(preOn)return;preOn=true;for(const s of ORDER)await assets(s)}
@@ -888,7 +888,7 @@ const MORE={
  "cheesy-sriracha":"Orange, cheesy and warm. The cheese comes first and the sriracha builds slowly, so keep the pouch close.",
  "sriracha-spice":"Loud, tangy and hot. If you put chilli on everything, start here."};
 const SERVE={"150g":"5 servings of 30\u00a0g","90g":"3 servings of 30\u00a0g","130g":"About 4 servings of 30\u00a0g"};
-const PV="?v=3"; // raise this number when a product picture changes
+const PV="?v=4"; // raise this number when a product picture changes
 const PP={f:null,size:null,qty:1,io:null};
 const ICO={truck:'<path d="M2 6h12v10H2zM14 9.5h4l3 3.2V16h-7z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',box:'<path d="M12 3l8 4.2v9.4L12 21l-8-4.4V7.2zM4 7.2l8 4.3 8-4.3M12 11.5V21"/>',back:'<path d="M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4"/>',
  corn:'<path d="M7 13a4 4 0 0 1-1-7.6A4.4 4.4 0 0 1 14 4a4 4 0 0 1 4.6 5.6A3.8 3.8 0 0 1 16 16H9a3 3 0 0 1-2-3zM9.5 16l1 4h3.500l1-4"/>',zip:'<path d="M6 3h12v18H6zM6 7.500h12M9 7.500v0M8.500 5.200h7"/>',bowl:'<path d="M3 11h18a9 8 0 0 1-18 0zM7 11a3 3 0 0 1 4-4 3.200 3.200 0 0 1 6 4"/>',cal:'<path d="M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7M9 15l2 2 4-4"/>'};
@@ -995,7 +995,7 @@ function addToCart(id,size,n=1){const ks=sizesOf(id);if(!ks.length)return;if(!ks
 function openCart(){$$(".drawer").forEach(d=>d.classList.toggle("cur",d.id=="cart"));document.body.classList.add("open");renderCart()}
 function renderCart(){const has=cart.length>0;$("#cempty").hidden=has;$("#cfull").hidden=!has;if(!has)return;
  $("#cl").innerHTML=cart.map((i,k)=>{const f=by[i.id],p=PRICES[i.id],u=p[i.size],ks=Object.keys(p);
-  return `<li data-k="${k}"><img class="ci" src="img/pack/${i.id}.webp?v=3" alt=""><div><div class="nm">${f.n}</div><div class="meta">${SIZEL[i.size]} pouch</div></div>
+  return `<li data-k="${k}"><img class="ci" src="img/pack/${i.id}.webp?v=4" alt=""><div><div class="nm">${f.n}</div><div class="meta">${SIZEL[i.size]} pouch</div></div>
   <div class="lt"><b>${rupee(u*i.qty)}</b><s title="MRP">${rupee(u*2*i.qty)}</s></div>
   <div class="ctl">${ks.length>1?`<span class="seg" role="group" aria-label="Pack size">${ks.map(z=>`<button type="button" data-sz="${z}" class="${z==i.size?"on":""}" aria-pressed="${z==i.size}">${SIZEL[z]}</button>`).join("")}</span>`:""}
   <span class="qty"><button type="button" data-q="-1" aria-label="One less ${f.n}">−</button><span>${i.qty}</span><button type="button" data-q="1" aria-label="One more ${f.n}">+</button></span>
@@ -1043,7 +1043,7 @@ function coDraw(){const t=cartTotal(),m=delVal(),fee=feeOf(m,t),has=cart.length>
  $("#coe").hidden=has;$("#cog").hidden=!has;$("#cotest").hidden=!(on&&CFG.testMode);
  cof.querySelectorAll("[data-for]").forEach(b=>b.hidden=b.dataset.for!=m);
  $$("[data-fee]").forEach(e=>{const f=feeOf(e.dataset.fee,t);e.textContent=f?rupee(f):"Free"});
- $("#sl").innerHTML=cart.map(i=>{const p=PRICES[i.id][i.size]*i.qty;return `<li><img src="img/pack/${i.id}.webp?v=3" alt=""><span>${by[i.id].n}<small>${SIZEL[i.size]} × ${i.qty}</small></span><span>${rupee(p)}<s title="MRP">${rupee(p*2)}</s></span></li>`}).join("");
+ $("#sl").innerHTML=cart.map(i=>{const p=PRICES[i.id][i.size]*i.qty;return `<li><img src="img/pack/${i.id}.webp?v=4" alt=""><span>${by[i.id].n}<small>${SIZEL[i.size]} × ${i.qty}</small></span><span>${rupee(p)}<s title="MRP">${rupee(p*2)}</s></span></li>`}).join("");
  $("#sr2").innerHTML=`<div><dt>MRP</dt><dd>${rupee(t*2)}</dd></div><div class="dsc"><dt>Launch offer, 50% off</dt><dd>−${rupee(t)}</dd></div><div><dt>Delivery</dt><dd>${fee?rupee(fee):"Free"}</dd></div><div class="ttl"><dt>Total</dt><dd>${rupee(t+fee)}</dd></div>`;
  $("#nud").textContent=m=="india"&&fee&&ind.freeAbove?`Add ${rupee(ind.freeAbove-t)} more for free delivery.`:"";
  $("#cpon").hidden=!on;$("#cpoff").hidden=on;$("#cwa").hidden=!on;if(!coBusy)$("#cpay").textContent=on?`Pay ${rupee(t+fee)}`:"Send order on WhatsApp"}
