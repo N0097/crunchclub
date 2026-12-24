@@ -30,7 +30,11 @@
     },
 
     // Allow Cash on Delivery? (true / false)
-    codEnabled: true,
+    codEnabled: false,
+
+    // Real online payments on crunchclub.in. Stays false until the team says go:
+    // live Razorpay keys on their own never switch payments on.
+    livePayments: false,
 
     // Pack sizes. Each flavour's price list below must use these ids.
     sizes: [

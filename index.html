@@ -277,7 +277,6 @@ footer .fc a{color:var(--cream)}
 footer .fc b{color:var(--gold);font-weight:600}
 /* pre-order drawer */
 #cart h2{margin-top:30px}
-#cart h3{font-family:"CCDisplay";font-size:38px;text-transform:lowercase;margin-top:34px}
 .sm{font-size:14px;line-height:1.5;opacity:.88;margin-top:10px}
 .cl{list-style:none;margin:20px 0 0;padding:0}
 .cl li{padding:14px 0;border-top:1px solid rgba(246,234,211,.18);display:grid;grid-template-columns:46px 1fr auto;gap:8px 14px;align-items:start}
@@ -295,18 +294,10 @@ footer .fc b{color:var(--gold);font-weight:600}
 .rm{font-size:13px;opacity:.7;text-decoration:underline;color:var(--cream);margin-left:auto}
 .tot{margin-top:4px;padding-top:14px;border-top:1px solid rgba(246,234,211,.18);display:flex;justify-content:space-between;align-items:baseline;font-size:19px}
 .save{font-size:13px;color:var(--gold);margin-top:4px;text-align:right}
-.pf{margin-top:24px;display:grid;gap:12px}
-.pf label,.pf .lbl{display:grid;gap:6px;font-size:13px}
-.pf input:not([type=radio]),.pf textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:0;background:var(--cream);color:#3a0a14;width:100%;resize:vertical}
-.pf .radio{display:flex;gap:8px;flex-wrap:wrap}
-.pf .radio label{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(246,234,211,.4);cursor:pointer;font-size:15px}
-.pf .radio input{accent-color:#E2B260;width:18px;height:18px}
-.err{color:#FFD27A;font-size:14px;min-height:1.2em}
 .cta{display:grid;gap:12px;margin-top:4px}
 .drawer .cta .btn{text-align:center;background:var(--cream);color:var(--maroon);box-shadow:0 5px 0 #C9B48F}
 .drawer .cta .btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 3px rgba(246,234,211,.8)}
 .drawer .cta .btn[disabled]{opacity:.6}
-.alt{font-size:14px;text-decoration:underline;color:var(--cream);opacity:.85;justify-self:center}
 /* Christmas launch */
 #christmas{background:#0E2A1E}
 .xmas{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#24563F 0%,#163C2C 55%,#0E2A1E 100%);color:#F6EAD3}
@@ -334,6 +325,59 @@ footer .fc b{color:var(--gold);font-weight:600}
 #cart h2{font-size:clamp(34px,9.5vw,44px)}
 .scopy .price{max-width:none}
 header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178,96,.85)}
+/* checkout */
+.co{max-width:1140px;margin:0 auto;padding:112px clamp(16px,4vw,40px) 90px}
+.co h1{font-size:clamp(50px,8vw,96px);margin-top:10px}
+.cobk{font-size:15px;text-decoration:none;opacity:.8}.cobk:hover{text-decoration:underline}
+.conote{margin-top:12px;font-size:16px;line-height:1.45;max-width:52ch;opacity:.9}
+.cotest{display:inline-block;margin-top:14px;padding:9px 15px;border-radius:14px;background:#1E4A37;color:#F6EAD3;font-size:14px;line-height:1.4}
+.coe{margin-top:26px;font-size:18px}.coe .btn{margin-top:20px}
+.cog{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,380px);gap:20px 34px;align-items:start;margin-top:28px}
+.cof{display:contents}
+.cb{grid-column:1;min-width:0;background:#FFFBF3;border-radius:26px;padding:26px;box-shadow:inset 0 0 0 1.5px rgba(110,22,38,.13)}
+.cb h2,.cos h2{display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.2;margin-bottom:18px}
+.cb h2 i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--maroon);color:var(--cream);font-size:15px;font-style:normal}
+.fd{min-width:0;margin-top:14px}.cb h2+.fd{margin-top:0}
+.fd label{display:block;font-size:14px;margin-bottom:6px}.fd label em{font-style:normal;opacity:.62}
+.fd input,.fd select{display:block;width:100%;height:52px;padding:0 15px;font:inherit;font-size:16px;color:#3A0A14;background:#fff;border:1.5px solid rgba(110,22,38,.32);border-radius:14px;outline:0;transition:border-color .15s,box-shadow .15s;appearance:none;-webkit-appearance:none}
+.fd select{padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%236E1626' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15px center}
+.fd input:focus,.fd select:focus{border-color:var(--maroon);box-shadow:0 0 0 3px rgba(226,178,96,.6)}
+.fd.bad input,.fd.bad select{border-color:#B3261E;background-color:#FFF4F2}
+.fh{margin-top:6px;font-size:13px;opacity:.72}
+.fe{margin-top:6px;font-size:14px;line-height:1.35;color:#B3261E}.fe:empty{display:none}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.tel{position:relative}.tel span{position:absolute;left:15px;top:0;height:52px;display:grid;place-items:center;font-size:16px;color:#3A0A14;opacity:.75;pointer-events:none}.tel input{padding-left:55px}
+.dl{display:grid;gap:10px}
+.dc{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(110,22,38,.28);cursor:pointer}
+.dc:has(input:checked){box-shadow:inset 0 0 0 2.5px var(--maroon);background:#FFF6E4}
+.dc:has(input:focus-visible){outline:3px solid rgba(226,178,96,.9);outline-offset:2px}
+.dc input{flex:none;width:20px;height:20px;accent-color:#6E1626}
+.dc b{display:block;font-size:16px;font-weight:600}.dc small{display:block;margin-top:2px;font-size:13px;opacity:.75;line-height:1.35}.dc strong{margin-left:auto;text-align:right;font-size:15px;font-weight:600;white-space:nowrap}
+.pm{display:flex;flex-wrap:wrap;gap:8px}.pm span{padding:7px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(110,22,38,.28);font-size:14px}
+.pmt{margin:12px 0 18px;font-size:14px;line-height:1.5;opacity:.85}
+.cb .btn{width:100%;text-align:center;font-size:19px;padding:18px 20px}
+.cb .btn:hover{transform:translateY(-2px)}
+.cb .btn[disabled]{opacity:.6}
+.agree{margin-top:16px;font-size:13px;line-height:1.5;opacity:.8}
+.lnk{display:block;margin:14px auto 0;font-size:15px;text-decoration:underline;opacity:.9}
+.cerr{margin-top:14px;padding:12px 15px;border-radius:14px;background:#FFF0EE;color:#8E1B10;font-size:15px;line-height:1.45}.cerr:empty{display:none}
+.cos{grid-column:2;grid-row:1/span 3;position:sticky;top:92px;background:var(--maroon);color:var(--cream);border-radius:26px;padding:24px}
+.cos h2{justify-content:space-between}.cos h2 button{font-size:14px;text-decoration:underline;opacity:.85}
+.sl{list-style:none;display:grid;gap:14px}
+.sl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;font-size:16px;line-height:1.3}
+.sl img{display:block;width:44px;height:auto}.sl small{display:block;font-size:13px;opacity:.75}.sl span:last-child{text-align:right}.sl s{display:block;font-size:13px;opacity:.55}
+.sr2{margin-top:18px;padding-top:14px;border-top:1px solid rgba(246,234,211,.2);display:grid;gap:8px;font-size:15px}
+.sr2 div{display:flex;justify-content:space-between;gap:14px}.sr2 dd{text-align:right}.sr2 .dsc{color:var(--gold)}
+.sr2 .ttl{margin-top:6px;padding-top:12px;border-top:1px solid rgba(246,234,211,.2);font-size:22px}
+.nud{margin-top:12px;font-size:14px;line-height:1.4;color:var(--gold)}.nud:empty{display:none}
+.cosn{margin-top:12px;font-size:13px;line-height:1.45;opacity:.75}
+@media(max-width:900px){.co{padding-top:96px}.cog{grid-template-columns:minmax(0,1fr);gap:16px}.cos{grid-column:1;grid-row:auto;position:static}.cb.pay{order:3}.cos{order:2}.cb{padding:22px 18px}}
+@media(max-width:560px){.ty dl div{grid-template-columns:88px minmax(0,1fr);gap:10px}.f2{grid-template-columns:minmax(0,1fr)}.f2.keep{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.dc strong{white-space:normal;max-width:9ch}}
+/* thank-you page */
+.ty{max-width:680px}.ty h1{line-height:1}.ty .conote{margin-top:16px}.ty .cb{margin-top:26px}.ty dl{display:grid;gap:12px;font-size:16px;line-height:1.45}.ty dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px}.ty dt{opacity:.7}.ty dd{overflow-wrap:anywhere}
+.sel,.sel *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.ty .btnrow{margin-top:24px}
+.wait{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(40,8,14,.72);color:var(--cream);text-align:center;font-size:20px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -400,6 +444,70 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
     </div>
   </section>
 
+  <section id="checkout">
+    <div class="co">
+      <a class="cobk" href="#products">← Keep shopping</a>
+      <h1 class="d">checkout</h1>
+      <p class="conote">This is a pre-order at 50% off. We'll confirm your delivery date on WhatsApp.</p>
+      <p class="cotest" id="cotest" hidden>Test mode: no real money is taken.</p>
+      <div class="coe" id="coe" hidden><p>Your basket is empty.</p><a class="btn" href="#products">See the popcorns</a></div>
+      <div class="cog" id="cog">
+        <form class="cof" id="cof" novalidate>
+          <div class="cb" role="group" aria-labelledby="ch1">
+            <h2 id="ch1"><i>1</i>Your details</h2>
+            <div class="fd"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" maxlength="80"></div>
+            <div class="f2">
+              <div class="fd"><label for="f-phone">Mobile number</label><div class="tel"><span>+91</span><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16"></div><p class="fh">We'll message you here on WhatsApp.</p></div>
+              <div class="fd"><label for="f-email">Email <em>(optional)</em></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"><p class="fh">For your payment receipt.</p></div>
+            </div>
+          </div>
+          <div class="cb" role="group" aria-labelledby="ch2">
+            <h2 id="ch2"><i>2</i>Delivery</h2>
+            <div class="dl" role="radiogroup" aria-label="Where should we deliver?">
+              <label class="dc"><input type="radio" name="del" value="campus"><span><b>Masters' Union campus</b><small>Your hostel or building in Gurugram</small></span><strong data-fee="campus"></strong></label>
+              <label class="dc"><input type="radio" name="del" value="india"><span><b>Anywhere in India</b><small>By courier to your address</small></span><strong data-fee="india"></strong></label>
+            </div>
+            <div data-for="campus">
+              <div class="f2">
+                <div class="fd"><label for="f-hostel">Hostel or building</label><input id="f-hostel" name="hostel" autocomplete="off" maxlength="80"></div>
+                <div class="fd"><label for="f-room">Floor and room</label><input id="f-room" name="room" autocomplete="off" maxlength="60"></div>
+              </div>
+            </div>
+            <div data-for="india" hidden>
+              <div class="fd"><label for="f-line1">Flat, house number, building</label><input id="f-line1" name="line1" autocomplete="address-line1" maxlength="80"></div>
+              <div class="fd"><label for="f-line2">Area, street, sector</label><input id="f-line2" name="line2" autocomplete="address-line2" maxlength="90"></div>
+              <div class="fd"><label for="f-landmark">Landmark <em>(optional)</em></label><input id="f-landmark" name="landmark" autocomplete="off" maxlength="60"></div>
+              <div class="f2 keep">
+                <div class="fd"><label for="f-pincode">PIN code</label><input id="f-pincode" name="pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6"></div>
+                <div class="fd"><label for="f-city">Town or city</label><input id="f-city" name="city" autocomplete="address-level2" maxlength="60"></div>
+              </div>
+              <div class="fd"><label for="f-state">State</label><select id="f-state" name="state" autocomplete="address-level1"><option value="">Choose your state</option></select></div>
+            </div>
+            <div class="fd"><label for="f-note">Note for us <em>(optional)</em></label><input id="f-note" name="note" autocomplete="off" maxlength="200"></div>
+          </div>
+          <div class="cb pay" role="group" aria-labelledby="ch3">
+            <h2 id="ch3"><i>3</i>Payment</h2>
+            <div id="cpon"><div class="pm"><span>UPI</span><span>Cards</span><span>Net banking</span><span>Wallets</span></div><p class="pmt">Payment opens in a secure Razorpay window. We never see your card or bank details.</p></div>
+            <p class="pmt" id="cpoff" hidden>You don't pay on this page. WhatsApp opens with your order filled in. Send it, and we'll reply to confirm it and tell you how to pay.</p>
+            <button class="btn" type="submit" id="cpay"></button>
+            <p class="cerr" id="cerr" role="alert"></p>
+            <p class="agree">By placing this order you agree to our <a href="/terms.html" target="_blank">terms</a>, <a href="/shipping.html" target="_blank">shipping</a> and <a href="/refund.html" target="_blank">refund</a> policies.</p>
+            <button class="lnk" type="button" id="cwa">Or send the order on WhatsApp</button>
+          </div>
+        </form>
+        <aside class="cos" aria-label="Your order">
+          <h2><span>Your order</span><button type="button" data-open="cart">Change</button></h2>
+          <ul class="sl" id="sl"></ul>
+          <dl class="sr2" id="sr2"></dl>
+          <p class="nud" id="nud"></p>
+          <p class="cosn">Prices include all taxes.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="thanks"><div class="co ty" id="ty"></div></section>
+
   <section id="about">
     <div class="pagehead"><h1 class="d jumpy">we make popcorn loud.</h1>
       <p style="margin-top:22px">Crunch Club is a student-run popcorn brand from Masters' Union, Gurugram. Eleven flavours, sweet to fiery, and not one of them plain.</p>
@@ -426,33 +534,17 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
     <a href="#about">about</a>
   </nav>
 </aside>
-<aside class="drawer" id="cart" aria-label="Pre-order">
+<aside class="drawer" id="cart" aria-label="Your basket">
   <button class="x" data-close aria-label="Close">×</button>
-  <h2>your pre-order</h2>
-  <p class="sm">Launch offer: every flavour is 50% off. We'll confirm your delivery date on WhatsApp.</p>
+  <h2>your basket</h2>
+  <p class="sm">Launch offer: every flavour is 50% off.</p>
   <div id="cempty"><p class="sm">Nothing here yet. Pick a flavour and tap Pre-order.</p><p style="margin-top:22px"><a class="btn" href="#products" style="background:var(--cream);color:var(--maroon);box-shadow:0 5px 0 #C9B48F">See the popcorns</a></p></div>
   <div id="cfull" hidden>
     <ul class="cl" id="cl"></ul>
     <div class="tot"><span>Total</span><span id="ctot"></span></div>
     <div class="save" id="csave"></div>
-    <form class="pf" id="pf" novalidate>
-      <label>Your name<input name="name" autocomplete="name" maxlength="80"></label>
-      <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit number" maxlength="16"></label>
-      <div class="lbl">Delivery</div>
-      <div class="radio"><label><input type="radio" name="del" value="campus" checked> On campus (Masters' Union)</label><label><input type="radio" name="del" value="else"> Somewhere else</label></div>
-      <label data-for="campus">Hostel, block and room<input name="room" maxlength="120"></label>
-      <label data-for="else" hidden>Full address<textarea name="addr" rows="3" maxlength="300"></textarea></label>
-      <label data-for="else" hidden>PIN code<input name="pin" inputmode="numeric" maxlength="6"></label>
-      <label>Anything else? (optional)<input name="notes" maxlength="200"></label>
-      <p class="err" id="perr" role="alert"></p>
-      <div class="cta">
-        <button class="btn" type="button" id="ppay" hidden></button>
-        <button class="btn" type="submit" id="pwa">Send pre-order on WhatsApp</button>
-        <p class="sm" id="pnote"></p>
-      </div>
-    </form>
+    <div class="cta" style="margin-top:22px"><a class="btn" href="#checkout">Checkout</a><p class="sm" style="text-align:center;margin-top:0">Delivery is added at checkout.</p></div>
   </div>
-  <div id="cdone" hidden></div>
 </aside>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -775,7 +867,7 @@ function burstList(s){const S=SPR[s];if(S){bits(s);const l=S.ims.filter(loaded);
 function allPieces(){const l=[];for(const s of ORDER)for(const im of SPR[s].ims)if(loaded(im))l.push(im);return l}
 function fxBurst(x,y,n,list){if(calm||!list||!list.length)return;for(let i=0;i<n;i++){const id=list[Math.floor(Math.random()*list.length)];parts.push({x,y,vx:R(-7,7),vy:R(-16,-8),a:R(0,6),va:R(-.3,.3),r:R(13,22),im:id})}if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
 function fxLoop(){xg.clearRect(0,0,innerWidth,innerHeight);for(const p of parts){p.vy+=.5;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;drawKernel(xg,{...p,fade:1})}parts=parts.filter(p=>p.y<innerHeight+60);if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;xg.clearRect(0,0,innerWidth,innerHeight)}}
-addEventListener("pointerdown",e=>{if(e.target.closest("#hero,a,button,.drawer,.gal,summary"))return;const fl=location.hash.slice(1);fxBurst(e.clientX,e.clientY,5,by[fl]?burstList(fl):allPieces())});
+addEventListener("pointerdown",e=>{if(e.target.closest("#hero,a,button,.drawer,.gal,summary,#checkout,#thanks"))return;const fl=location.hash.slice(1);fxBurst(e.clientX,e.clientY,5,by[fl]?burstList(fl):allPieces())});
 
 // ---------- flavour panels ----------
 function panel(f){const el=document.createElement("article");el.className="panel"+(isDark(f)?" dark":"");el.dataset.s=f.s;
@@ -853,7 +945,7 @@ function productHTML(f){const ks=sizesOf(f.s),z=PP.size,months=f.k=="sweet"?4:3,
  <div class="mr"><h2 class="d">try these next</h2><div class="cards">${others.map(x=>{const k=sizesOf(x.s)[0],p=PRICES[x.s][k];return `<a class="card" href="#${x.s}" style="--c:${x.bg}"><span class="ct"><img src="img/card/${x.s}.webp${PV}" alt="" width="600" height="705" loading="lazy"></span><span class="cn">${x.n}</span><span class="price"><b>${rupee(p)}</b> <s title="MRP">${rupee(p*2)}</s></span></a>`}).join("")}</div></div>
  </div>
  <div class="ppb" id="ppb"><div><span class="bn">${f.n} · <i style="font-style:normal" data-p="szn"></i></span><span class="bp"><b data-p="tot"></b><s data-p="totm" title="MRP"></s></span></div><button class="btn" type="button" data-buy="${f.s}" data-pp>Pre-order</button></div>`}
-function ppFill(){const f=PP.f,z=PP.size,u=PRICES[f.s][z],n=PP.qty,net=!!(CFG&&CFG.razorpayEnabled),T={how:net?"Next, pay by UPI or card, or send it on WhatsApp and pay later.":"You don't pay on this page.",how2:net?"":"We'll confirm your pre-order and delivery date on WhatsApp.",price:rupee(u),mrp:rupee(u*2),mrpt:`${rupee(u*2)}, inclusive of all taxes`,tax:`MRP ${rupee(u*2)}, inclusive of all taxes.`,save:`You save ${rupee(u)} on every pack.`,qty:n,serv:SERVE[z],sz:SIZEL[z],szn:SIZEL[z]+(n>1?` × ${n}`:""),tot:rupee(u*n),totm:rupee(u*2*n)};
+function ppFill(){const f=PP.f,z=PP.size,u=PRICES[f.s][z],n=PP.qty,net=!!(CFG&&CFG.razorpayEnabled),T={how:net?"Next: your address, then pay by UPI, card or net banking.":"Next: your address. You don't pay on this page.",how2:"We'll confirm your delivery date on WhatsApp.",price:rupee(u),mrp:rupee(u*2),mrpt:`${rupee(u*2)}, inclusive of all taxes`,tax:`MRP ${rupee(u*2)}, inclusive of all taxes.`,save:`You save ${rupee(u)} on every pack.`,qty:n,serv:SERVE[z],sz:SIZEL[z],szn:SIZEL[z]+(n>1?` × ${n}`:""),tot:rupee(u*n),totm:rupee(u*2*n)};
  $$("#flavour [data-p]").forEach(e=>{e.textContent=T[e.dataset.p]});
  $("#flavour .act .btn").textContent=n>1?`Pre-order ${n} · ${rupee(u*n)}`:`Pre-order · ${rupee(u)}`;
  $$("#flavour [data-z]").forEach(b=>{const on=b.dataset.z==z;b.setAttribute("aria-checked",on);b.tabIndex=on?0:-1})}
@@ -900,8 +992,7 @@ const cartCount=()=>cart.reduce((a,i)=>a+i.qty,0),cartTotal=()=>cart.reduce((a,i
 function saveCart(){try{localStorage.setItem(CK,JSON.stringify(cart))}catch(e){}$("#cartn").textContent=cartCount()||""}
 function addToCart(id,size,n=1){const ks=sizesOf(id);if(!ks.length)return;if(!ks.includes(size))size=ks[0];
  const it=cart.find(i=>i.id==id&&i.size==size);if(it)it.qty=Math.min(20,it.qty+n);else cart.push({id,size,qty:n});saveCart();openCart()}
-function openCart(){$$(".drawer").forEach(d=>d.classList.toggle("cur",d.id=="cart"));document.body.classList.add("open");showForm()}
-function showForm(){$("#cdone").hidden=true;renderCart()}
+function openCart(){$$(".drawer").forEach(d=>d.classList.toggle("cur",d.id=="cart"));document.body.classList.add("open");renderCart()}
 function renderCart(){const has=cart.length>0;$("#cempty").hidden=has;$("#cfull").hidden=!has;if(!has)return;
  $("#cl").innerHTML=cart.map((i,k)=>{const f=by[i.id],p=PRICES[i.id],u=p[i.size],ks=Object.keys(p);
   return `<li data-k="${k}"><img class="ci" src="img/pack/${i.id}.webp?v=3" alt=""><div><div class="nm">${f.n}</div><div class="meta">${SIZEL[i.size]} pouch</div></div>
@@ -909,50 +1000,90 @@ function renderCart(){const has=cart.length>0;$("#cempty").hidden=has;$("#cfull"
   <div class="ctl">${ks.length>1?`<span class="seg" role="group" aria-label="Pack size">${ks.map(z=>`<button type="button" data-sz="${z}" class="${z==i.size?"on":""}" aria-pressed="${z==i.size}">${SIZEL[z]}</button>`).join("")}</span>`:""}
   <span class="qty"><button type="button" data-q="-1" aria-label="One less ${f.n}">−</button><span>${i.qty}</span><button type="button" data-q="1" aria-label="One more ${f.n}">+</button></span>
   <button type="button" class="rm" data-rm>Remove</button></div></li>`}).join("");
- const t=cartTotal();$("#ctot").innerHTML=`<b>${rupee(t)}</b>`;$("#csave").textContent=`MRP ${rupee(t*2)} · you save ${rupee(t)} (50% off)`;updPay()}
+ const t=cartTotal();$("#ctot").innerHTML=`<b>${rupee(t)}</b>`;$("#csave").textContent=`MRP ${rupee(t*2)} · you save ${rupee(t)} (50% off)`}
 $("#cl").addEventListener("click",e=>{const li=e.target.closest("li");if(!li)return;const k=+li.dataset.k,i=cart[k];if(!i)return;
  const q=e.target.closest("[data-q]"),z=e.target.closest("[data-sz]"),rm=e.target.closest("[data-rm]");
  if(q){i.qty=Math.max(0,Math.min(20,i.qty+Number(q.dataset.q)));if(!i.qty)cart.splice(k,1)}
  else if(z){const o=cart.find((x,j)=>j!=k&&x.id==i.id&&x.size==z.dataset.sz);if(o){o.qty=Math.min(20,o.qty+i.qty);cart.splice(k,1)}else i.size=z.dataset.sz}
  else if(rm)cart.splice(k,1);else return;
- saveCart();renderCart()});
+ saveCart();renderCart();if($("#checkout").classList.contains("on"))coDraw()});
 // any Pre-order button on the site; on a product page it takes the chosen size and number of packs
 document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b||!b.dataset.buy)return;if("pp" in b.dataset)addToCart(b.dataset.buy,PP.size,PP.qty);else addToCart(b.dataset.buy)});
 
-// ---------- the pre-order form: WhatsApp always works; online payment when Razorpay keys are set ----------
-const pf=$("#pf");let CFG=null,lastWA="";
-fetch("/api/config").then(r=>r.ok?r.json():null).then(c=>{CFG=c;updPay();if(PP.f)ppFill()}).catch(()=>{});
-function delVal(){return pf.elements.del.value=="else"?"else":"campus"}
-pf.addEventListener("change",e=>{if(e.target.name=="del"){pf.querySelectorAll("[data-for]").forEach(l=>l.hidden=l.dataset.for!=delVal());updPay()}});
-function updPay(){const on=!!(CFG&&CFG.razorpayEnabled)&&delVal()=="campus"&&cart.length>0,b=$("#ppay");b.hidden=!on;$("#pwa").classList.toggle("ghost",on);
- if(on)b.textContent=`Pay ${rupee(cartTotal())} now${CFG.testMode?" (test mode)":""}`;
- $("#pnote").textContent=delVal()=="else"?"WhatsApp opens with your pre-order filled in. Send it, and we'll confirm the delivery charge and how to pay.":on?"Pay now by UPI or card, or send it on WhatsApp and pay later.":"WhatsApp opens with your pre-order filled in. Send it, and we'll reply to confirm and tell you how to pay."}
-function readForm(){const g=n=>(pf.elements[n].value||"").trim();
- const d={name:g("name"),phone:g("phone").replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,""),del:delVal(),room:g("room"),addr:g("addr"),pin:g("pin"),notes:g("notes")};
- const err=!d.name?"Please add your name.":!/^[6-9]\d{9}$/.test(d.phone)?"Please add a 10-digit mobile number.":d.del=="campus"&&!d.room?"Please add your hostel, block and room.":d.del=="else"&&!d.addr?"Please add your full address.":d.del=="else"&&!/^\d{6}$/.test(d.pin)?"Please add a 6-digit PIN code.":"";
- $("#perr").textContent=err;return err?null:d}
-function waText(d){const t=cartTotal();
- const L=cart.map(i=>{const f=by[i.id],u=PRICES[i.id][i.size];return `• ${i.qty} × ${f.n} (${SIZEL[i.size]} pouch): ${rupee(u*i.qty)}`});
- return ["Hi Crunch Club! I'd like to pre-order:",...L,`Total: ${rupee(t)} (50% off MRP ${rupee(t*2)})`,"",`Name: ${d.name}`,`Mobile: ${d.phone}`,
-  d.del=="campus"?`Delivery: on campus at Masters' Union (${d.room})`:`Delivery: ${d.addr}, PIN ${d.pin}`].concat(d.notes?[`Note: ${d.notes}`]:[]).join("\n")}
-pf.addEventListener("submit",e=>{e.preventDefault();const d=readForm();if(!d)return;
- lastWA=`https://wa.me/${WA}?text=${encodeURIComponent(waText(d))}`;const w=window.open(lastWA,"_blank");if(w)w.opener=null;else location.href=lastWA;done("wa",d)});
-function done(kind,d,oid){$("#cfull").hidden=true;$("#cempty").hidden=true;const el=$("#cdone");el.hidden=false;
- el.innerHTML=kind=="wa"?`<h3>almost done</h3><p class="sm">WhatsApp has opened with your pre-order filled in. Tap send there, and we'll reply to confirm it and tell you how to pay.</p><div class="cta" style="margin-top:22px"><a class="btn" href="${esc(lastWA)}" target="_blank" rel="noopener">Open WhatsApp again</a><button type="button" class="alt" data-back>Change something</button><button type="button" class="alt" data-new>Start a new pre-order</button></div>`
- :`<h3>you're in.</h3><p class="sm">Thanks, ${esc(d.name)}! Your payment went through and your pre-order is confirmed.</p><p class="sm">Order number: <b>${esc(oid)}</b>. We'll message you on ${esc(d.phone)} before delivery.</p><div class="cta" style="margin-top:22px"><a class="btn" href="#products">Back to the popcorns</a></div>`}
-$("#cdone").addEventListener("click",e=>{if(e.target.closest("[data-back]"))showForm();if(e.target.closest("[data-new]")){cart=[];saveCart();showForm()}});
-function loadRzp(){return window.Razorpay?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://checkout.razorpay.com/v1/checkout.js";sc.onload=res;sc.onerror=()=>rej(new Error("The payment window didn't load. Please send the pre-order on WhatsApp instead."));document.head.appendChild(sc)})}
-$("#ppay").addEventListener("click",async()=>{const d=readForm();if(!d)return;const b=$("#ppay");b.disabled=true;$("#perr").textContent="";
- try{const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(({id,size,qty})=>({id,size,qty})),
-   customer:{name:d.name,phone:d.phone,email:"",address:"Masters' Union campus: "+d.room,city:"Gurugram",state:"Haryana",pincode:"",notes:("Pre-order. "+d.notes).trim()},delivery:"campus",payment:"online"})});
-  const o=await r.json().catch(()=>({}));if(!r.ok)throw new Error(o.error||"Couldn't start the payment. Please try again.");
-  await loadRzp();
-  const rz=new window.Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,order_id:o.order_id,name:"Crunch Club",description:"Pre-order "+o.orderId,prefill:{name:d.name,contact:"+91"+d.phone},theme:{color:"#6E1626"},
-   handler:async p=>{try{const v=await fetch("/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...p,orderId:o.orderId})});const j=await v.json().catch(()=>({}));if(!v.ok)throw new Error(j.error);cart=[];saveCart();done("paid",d,j.orderId||o.orderId)}
-    catch(x){$("#perr").textContent="We couldn't confirm the payment. If money left your account, message us with order "+o.orderId+".";b.disabled=false}},
-   modal:{ondismiss:()=>{b.disabled=false}}});
-  rz.on("payment.failed",()=>{$("#perr").textContent="The payment didn't go through. Try again, or send the pre-order on WhatsApp.";b.disabled=false});
-  rz.open()}catch(x){$("#perr").textContent=x.message;b.disabled=false}});
+// ---------- checkout: address and order details here, payment in Razorpay's window, WhatsApp as the other way ----------
+const cof=$("#cof"),fe=n=>cof.elements[n],DLV=CAT.delivery||{};let CFG=null,coBusy=false,PAGE=null;
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null};
+const KEEP="cc_checkout_v1",PENDK="cc_pending_v1",LASTK="cc_last_order_v1",nap=ms=>new Promise(r=>setTimeout(r,ms));
+fetch("/api/config").then(r=>r.ok?r.json():null).then(c=>{CFG=c;coDraw();if(PP.f)ppFill();checkPending()}).catch(()=>{});
+const payOn=()=>!!(CFG&&CFG.razorpayEnabled),delVal=()=>fe("del").value=="india"?"india":"campus";
+function feeOf(m,t){const d=DLV[m]||{};return d.freeAbove&&t>=d.freeAbove?0:d.fee||0}
+const STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
+fe("state").insertAdjacentHTML("beforeend",STATES.map(s=>`<option>${s}</option>`).join(""));
+// the first digits of a PIN code tell the state; where a PIN area crosses a border the customer picks it
+const PIN2={11:"Delhi",12:"Haryana",13:"Haryana",14:"Punjab",15:"Punjab",17:"Himachal Pradesh",18:"Jammu and Kashmir",19:"Jammu and Kashmir",20:"Uttar Pradesh",21:"Uttar Pradesh",22:"Uttar Pradesh",23:"Uttar Pradesh",25:"Uttar Pradesh",27:"Uttar Pradesh",28:"Uttar Pradesh",30:"Rajasthan",31:"Rajasthan",32:"Rajasthan",33:"Rajasthan",34:"Rajasthan",36:"Gujarat",37:"Gujarat",38:"Gujarat",39:"Gujarat",40:"Maharashtra",41:"Maharashtra",42:"Maharashtra",43:"Maharashtra",44:"Maharashtra",45:"Madhya Pradesh",46:"Madhya Pradesh",47:"Madhya Pradesh",48:"Madhya Pradesh",49:"Chhattisgarh",50:"Telangana",51:"Andhra Pradesh",52:"Andhra Pradesh",53:"Andhra Pradesh",56:"Karnataka",57:"Karnataka",58:"Karnataka",59:"Karnataka",60:"Tamil Nadu",61:"Tamil Nadu",62:"Tamil Nadu",63:"Tamil Nadu",64:"Tamil Nadu",67:"Kerala",68:"Kerala",69:"Kerala",70:"West Bengal",71:"West Bengal",72:"West Bengal",73:"West Bengal",74:"West Bengal",75:"Odisha",76:"Odisha",77:"Odisha",78:"Assam",80:"Bihar",83:"Jharkhand",84:"Bihar",85:"Bihar"},
+ PIN3={194:"Ladakh",248:"Uttarakhand",249:"Uttarakhand",263:"Uttarakhand",362:"",396:"",403:"Goa",533:"",605:"",673:"",682:"",737:"Sikkim",744:"Andaman and Nicobar Islands",790:"Arunachal Pradesh",791:"Arunachal Pradesh",792:"Arunachal Pradesh",793:"Meghalaya",794:"Meghalaya",795:"Manipur",796:"Mizoram",797:"Nagaland",798:"Nagaland",799:"Tripura"};
+const stateOf=p=>{const a=p.slice(0,3);return a in PIN3?PIN3[a]:PIN2[p.slice(0,2)]||""};let stateByHand=false;
+// what was typed stays while this tab is open, so a refresh or a failed payment never loses it
+function coSave(){const o={};for(const e of cof.elements)if(e.name&&(e.type!="radio"||e.checked))o[e.name]=e.value;try{sessionStorage.setItem(KEEP,JSON.stringify(o))}catch(x){}}
+function coLoad(){let o={};try{o=JSON.parse(sessionStorage.getItem(KEEP)||"{}")||{}}catch(x){}for(const k in o)if(fe(k))fe(k).value=o[k];if(!fe("del").value)fe("del").value="campus";stateByHand=!!fe("state").value}
+coLoad();
+function coErr(n,t){const e=fe(n);if(!e||!e.closest)return;const b=e.closest(".fd");b.classList.toggle("bad",!!t);t?e.setAttribute("aria-invalid","true"):e.removeAttribute("aria-invalid");let p=b.querySelector(".fe");if(!p&&t){p=document.createElement("p");p.className="fe";p.id="err-"+n;b.appendChild(p);e.setAttribute("aria-describedby",p.id)}if(p)p.textContent=t||""}
+cof.addEventListener("input",e=>{const n=e.target.name;if(!n)return;if(n=="state")stateByHand=!!e.target.value;coErr(n,"");$("#cerr").textContent="";
+ if(n=="pincode"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);if(e.target.value.length==6&&!stateByHand){fe("state").value=stateOf(e.target.value);if(fe("state").value)coErr("state","")}}
+ if(n=="del")coDraw();coSave()});
+function coRead(){const g=n=>(fe(n).value||"").replace(/\s+/g," ").trim(),del=delVal(),E=[],bad=(c,n,t)=>{coErr(n,c?t:"");if(c)E.push(n)};
+ const d={del,name:g("name"),phone:g("phone").replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,""),email:g("email"),note:g("note")};
+ bad(d.name.length<2,"name","Please add your full name.");bad(!/^[6-9]\d{9}$/.test(d.phone),"phone","Please add a 10-digit mobile number.");bad(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email),"email","That email doesn't look right.");
+ if(del=="campus"){d.line1=g("hostel");d.line2=g("room");bad(d.line1.length<2,"hostel","Please add your hostel or building.");bad(!d.line2,"room","Please add your floor and room.")}
+ else{for(const n of ["line1","line2","landmark","pincode","city","state"])d[n]=g(n);bad(d.line1.length<2,"line1","Please add your flat, house number or building.");bad(d.line2.length<2,"line2","Please add your area or street.");bad(!/^[1-9]\d{5}$/.test(d.pincode),"pincode","Please add a 6-digit PIN code.");bad(d.city.length<2,"city","Please add your town or city.");bad(!d.state,"state","Please choose your state.")}
+ if(!E.length)return d;const f=fe(E[0]);f.focus({preventScroll:true});f.closest(".fd").scrollIntoView({block:"center",behavior:calm?"auto":"smooth"});$("#cerr").textContent=E.length>1?`Please check the ${E.length} boxes marked in red.`:"Please check the box marked in red.";return null}
+const placeText=d=>d.del=="campus"?`${d.line1}, ${d.line2}, Masters' Union campus, Gurugram`:[d.line1,d.line2,d.landmark&&"near "+d.landmark,d.city,`${d.state} ${d.pincode}`].filter(Boolean).join(", ");
+const orderLines=c=>c.map(i=>({n:by[i.id].n,z:SIZEL[i.size],q:i.qty,t:PRICES[i.id][i.size]*i.qty}));
+function coDraw(){const t=cartTotal(),m=delVal(),fee=feeOf(m,t),has=cart.length>0,on=payOn(),ind=DLV.india||{};
+ $("#coe").hidden=has;$("#cog").hidden=!has;$("#cotest").hidden=!(on&&CFG.testMode);
+ cof.querySelectorAll("[data-for]").forEach(b=>b.hidden=b.dataset.for!=m);
+ $$("[data-fee]").forEach(e=>{const f=feeOf(e.dataset.fee,t);e.textContent=f?rupee(f):"Free"});
+ $("#sl").innerHTML=cart.map(i=>{const p=PRICES[i.id][i.size]*i.qty;return `<li><img src="img/pack/${i.id}.webp?v=3" alt=""><span>${by[i.id].n}<small>${SIZEL[i.size]} × ${i.qty}</small></span><span>${rupee(p)}<s title="MRP">${rupee(p*2)}</s></span></li>`}).join("");
+ $("#sr2").innerHTML=`<div><dt>MRP</dt><dd>${rupee(t*2)}</dd></div><div class="dsc"><dt>Launch offer, 50% off</dt><dd>−${rupee(t)}</dd></div><div><dt>Delivery</dt><dd>${fee?rupee(fee):"Free"}</dd></div><div class="ttl"><dt>Total</dt><dd>${rupee(t+fee)}</dd></div>`;
+ $("#nud").textContent=m=="india"&&fee&&ind.freeAbove?`Add ${rupee(ind.freeAbove-t)} more for free delivery.`:"";
+ $("#cpon").hidden=!on;$("#cpoff").hidden=on;$("#cwa").hidden=!on;if(!coBusy)$("#cpay").textContent=on?`Pay ${rupee(t+fee)}`:"Send order on WhatsApp"}
+function coBtn(t){coBusy=!!t;const b=$("#cpay");b.disabled=!!t;if(t)b.textContent=t;else coDraw()}
+function loadRzp(){return window.Razorpay?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://checkout.razorpay.com/v1/checkout.js";sc.onload=res;sc.onerror=()=>{sc.remove();rej(new Error("The payment window didn't load. Check your internet and try again."))};document.head.appendChild(sc)})}
+function wait(t){let w=$("#wait");if(!t){w&&w.remove();return}if(!w){w=document.createElement("div");w.id="wait";w.className="wait";w.setAttribute("role","status");document.body.appendChild(w)}w.textContent=t}
+cof.addEventListener("submit",e=>{e.preventDefault();payOn()?payNow():sendWA()});
+$("#cwa").addEventListener("click",()=>sendWA());
+function snapshot(d,o){const t=cartTotal(),fee=o?o.shipping:feeOf(d.del,t);return {lines:orderLines(cart),sub:o?o.subtotal:t,fee,total:o?o.total:t+fee,name:d.name,phone:d.phone,place:placeText(d),note:d.note}}
+async function payNow(){if(coBusy||!cart.length)return;const d=coRead();if(!d)return;$("#cerr").textContent="";coBtn("Opening payment…");
+ try{const sig=JSON.stringify([cart,d]);let P=store(PENDK);
+  // same basket and address again: use the same Razorpay order, so nobody can pay twice for it
+  if(!(P&&P.sig==sig&&Date.now()-P.at<9e5)){const {del,...c}=d;
+   const r=await fetch("/api/create-order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(({id,size,qty})=>({id,size,qty})),delivery:del,customer:c})}).catch(()=>{throw new Error("No internet right now. Please try again.")});
+   const o=await r.json().catch(()=>({}));if(!r.ok){const f=del=="campus"?{line1:"hostel",line2:"room"}[o.field]||o.field:o.field;if(f)coErr(f,o.error);throw new Error(o.error||"We couldn't start the payment. Please try again.")}
+   P={sig,at:Date.now(),o,s:snapshot(d,o)};store(PENDK,P)}
+  await loadRzp();const o=P.o;let finished=false;
+  const rz=new window.Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,order_id:o.order_id,name:"Crunch Club",description:"Order "+o.orderId,image:"https://www.crunchclub.in/img/logo.png",prefill:{name:d.name,contact:"+91"+d.phone,...(d.email?{email:d.email}:{})},notes:o.notes,theme:{color:"#6E1626"},
+   handler:p=>{finished=true;confirmPay(P,p)},
+   modal:{confirm_close:true,ondismiss:async()=>{if(finished)return;const paid=await isPaid(P);if(paid)return paidDone(P,"");coBtn("");$("#cerr").textContent="Payment not finished. Your order is still here, so you can try again."}}});
+  rz.on("payment.failed",r=>{$("#cerr").textContent=(r&&r.error&&r.error.description)||"That payment didn't go through. You can try again or use another way to pay."});
+  rz.open()}catch(x){coBtn("");$("#cerr").textContent=x.message}}
+async function isPaid(P){try{const r=await fetch(`/api/order-status?id=${encodeURIComponent(P.o.order_id)}&ref=${encodeURIComponent(P.o.orderId)}`);return r.ok&&(await r.json()).paid===true}catch(e){return false}}
+async function confirmPay(P,p){wait("Confirming your payment…");
+ for(let i=0;i<5;i++){let r=null,j={};try{r=await fetch("/api/verify-payment",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});j=await r.json().catch(()=>({}))}catch(e){}
+  if(r&&r.ok&&(j.paid||i>2))return paidDone(P,p.razorpay_payment_id);if(r&&r.status==400)break;await nap(900*(i+1))}
+ if(await isPaid(P))return paidDone(P,p.razorpay_payment_id);
+ wait("");coBtn("");$("#cerr").textContent=`We couldn't confirm the payment yet. If money left your account, don't pay again: message us with order ${P.o.orderId}.`}
+function paidDone(P,pid){wait("");store(PENDK,null);store(LASTK,{kind:"paid",id:P.o.orderId,pid,test:!!P.o.testMode,at:Date.now(),...P.s});cart=[];saveCart();coBtn("");location.hash="thanks"}
+// coming back from a UPI app can reload the page: if that order was paid, show it as paid
+async function checkPending(){const P=store(PENDK);if(!P||!P.o||!payOn())return;if(Date.now()-P.at>864e5){store(PENDK,null);return}if(await isPaid(P))paidDone(P,"")}
+function waText(d,s){return ["Hi Crunch Club! I'd like to pre-order:",...s.lines.map(l=>`• ${l.q} × ${l.n} (${l.z}): ${rupee(l.t)}`),`Delivery: ${s.fee?rupee(s.fee):"free"}`,`Total: ${rupee(s.total)}`,"",`Name: ${d.name}`,`Mobile: ${d.phone}`].concat(d.email?[`Email: ${d.email}`]:[],[`Address: ${s.place}`],d.note?[`Note: ${d.note}`]:[]).join("\n")}
+function sendWA(){if(!cart.length)return;const d=coRead();if(!d)return;const s=snapshot(d),u=wa(waText(d,s));store(LASTK,{kind:"wa",url:u,at:Date.now(),...s});const w=window.open(u,"_blank");if(w)w.opener=null;else location.href=u;location.hash="thanks"}
+function thanks(){const L=store(LASTK),el=$("#ty");if(!L){location.replace("#products");return}const paid=L.kind=="paid";
+ const rows=[paid&&["Order",`<b class="sel">${esc(L.id)}</b>`],["Popcorn",L.lines.map(l=>`${l.q} × ${esc(l.n)}, ${esc(l.z)}`).join("<br>")],["Delivery to",esc(L.name)+"<br>"+esc(L.place)],["Mobile",esc(L.phone)],L.note&&["Note",esc(L.note)],[paid?"Paid":"Total",`${rupee(L.total)}${L.fee?` (with ${rupee(L.fee)} delivery)`:" (free delivery)"}`],paid&&L.pid&&["Payment",`<span class="sel">${esc(L.pid)}</span>`]].filter(Boolean);
+ el.innerHTML=`<h1 class="d">${paid?"you're in.":"almost done."}</h1><p class="conote">${paid?`Thanks, ${esc(L.name.split(" ")[0])}! Your payment went through. We'll message you on WhatsApp to confirm your delivery date.`:"WhatsApp has opened with your order filled in. Tap send there, and we'll reply to confirm it and tell you how to pay."}</p>${L.test?'<p class="cotest">Test mode: no real money was taken.</p>':""}
+ <div class="cb"><dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl></div>
+ <div class="btnrow">${paid?`<a class="btn" href="#products">Back to the popcorns</a><a class="btn ghost" href="${esc(wa(`Hi! This is about my order ${L.id}.`))}" target="_blank" rel="noopener">Message us</a>`:`<a class="btn" href="${esc(L.url)}" target="_blank" rel="noopener">Open WhatsApp again</a><a class="btn ghost" href="#checkout">Change something</a><button class="btn ghost" type="button" data-new>I've sent it</button>`}</div>`}
+$("#ty").addEventListener("click",e=>{if(e.target.closest("[data-new]")){cart=[];saveCart();store(LASTK,null);location.hash="products"}});
+function checkoutOn(){coDraw();if(payOn())loadRzp().catch(()=>{})}
 saveCart();
 
 // ---------- Christmas launch page ----------
@@ -970,13 +1101,13 @@ function xmasOn(){cdTick();if(!cdTimer)cdTimer=setInterval(cdTick,1000);if(!xRun
 const TITLE=document.title;
 function route(){const h=location.hash.slice(1)||"home";let id=h;
  if(by[h]){id="flavour";product(by[h])}
- else if(!["home","products","sweetened","savoury","about","christmas"].includes(h))id="home";
+ else if(!["home","products","sweetened","savoury","about","christmas","checkout","thanks"].includes(h))id="home";
  document.body.classList.remove("open");
  $$("main>section").forEach(s=>s.classList.toggle("on",s.id==id));syncLock();
  jumpTop();
- document.documentElement.classList.toggle("shop",id=="flavour");document.title=id=="flavour"?`${by[h].n} popcorn | Crunch Club`:TITLE;
- setTheme(id=="flavour"?{bg:"#F9F1E2",ink:"#5A1220"}:id=="christmas"?{bg:"#163C2C",ink:"#F6EAD3"}:null);
- if(id=="christmas")xmasOn();
+ document.documentElement.classList.toggle("shop",id=="flavour");document.title=id=="flavour"?`${by[h].n} popcorn | Crunch Club`:id=="checkout"?"Checkout | Crunch Club":id=="thanks"?"Your order | Crunch Club":TITLE;
+ setTheme(["flavour","checkout","thanks"].includes(id)?{bg:"#F9F1E2",ink:"#5A1220"}:id=="christmas"?{bg:"#163C2C",ink:"#F6EAD3"}:null);
+ if(id=="christmas")xmasOn();if(id=="checkout")checkoutOn();if(id=="thanks")thanks();
  if(["products","sweetened","savoury"].includes(id))watchPanels($("#"+id));
  $$(`#${id} .pagehead .jumpy`).forEach(el=>{el.classList.remove("hop");void el.offsetWidth;el.classList.add("hop")});
   if(id=="home"){preload();requestAnimationFrame(()=>{layout();scene=-1;setScene(0);wake()})}
