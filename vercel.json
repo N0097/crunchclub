@@ -4,5 +4,8 @@
     { "source": "/products/sweetened", "destination": "/#sweetened", "permanent": false },
     { "source": "/products/savoury", "destination": "/#savoury", "permanent": false },
     { "source": "/about", "destination": "/#about", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/pack", "destination": "/api/pack" }
   ]
 }
