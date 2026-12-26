@@ -911,13 +911,16 @@ const minScene=()=>scene>=2?2:scene;
 const wants=d=>homeOn()&&atTop()&&(d>0?scene<NS-1:scene>minScene());
 function stepScene(d){const n=Math.max(minScene(),Math.min(NS-1,scene+d));if(n===scene)return false;setScene(n);return true}
 let acc=0,lastW=0,lastM=0,low=0,peak=0,ups=0,fresh=true,glide=false,wheelTop=false;
+// a pause means a new swipe, but not when the page itself was stuck for a moment: the heartbeat (only while you swipe) knows how long it was
+let alive=0,stuck=0,beat=0,seenW=0;const slow=g=>g>70?g:0,pulse=()=>{const t=performance.now();stuck+=slow(t-alive);alive=t;beat=t-seenW<700?requestAnimationFrame(pulse):0};
+function frozen(){const t=performance.now(),f=beat?stuck+slow(t-alive):0;stuck=0;alive=seenW=t;if(!beat)beat=requestAnimationFrame(pulse);return f}
 const hush=()=>{acc=0;fresh=false;glide=true;peak=low=lastM=1e4;lastW=performance.now()}; // just landed: what is left of the swipe moves nothing
 addEventListener("wheel",e=>{if(!homeOn()||document.body.classList.contains("open")||e.ctrlKey)return;const px=e.deltaY*(e.deltaMode==1?18:e.deltaMode==2?innerHeight:1),d=Math.sign(px);if(!d)return;
  const now=e.timeStamp||performance.now(),gap=now-lastW,m=Math.abs(px);
  if(scene===0){e.preventDefault();lastW=now;SPC.push(Math.max(-.08,Math.min(.08,px/1500)));return}
  // a new swipe: after a pause, in the other direction, or a fresh push while the old one is still gliding out.
  // A mouse wheel sends equal, big steps: each one is a flavour. Fingers that keep moving speed up now and then, a glide only slows down
- const notch=m>=50&&(m===lastM||gap>200&&m>=90),start=gap>200||(acc&&Math.sign(acc)!==d)||(low<peak*.8&&m>=low*2+14&&m>lastM&&now-stepAt>90);
+ const notch=m>=50&&(m===lastM||gap>200&&m>=90),start=gap-frozen()>200||gap>1200||(acc&&Math.sign(acc)!==d)||(low<peak*.8&&m>=low*2+14&&m>lastM&&now-stepAt>90);
  ups=start?0:m>lastM+.5?ups+1:ups*.93;lastW=now;lastM=m;
  if(start){acc=0;peak=low=m;fresh=true;glide=false;wheelTop=atTop()}else if(m>peak)peak=low=m;else low=Math.min(low,m); // low: how far the swipe has slowed down since its fastest moment
  if(!wants(d)){if(glide&&homeOn()&&atTop())e.preventDefault();return} // the end of a swipe never throws you past the last flavour
