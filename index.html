@@ -30,7 +30,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 .nw{white-space:nowrap}
 [hidden]{display:none!important} /* hidden must win over any display rule (form fields, buttons) */
-html{scroll-behavior:smooth;scrollbar-gutter:stable}
+html{scrollbar-gutter:stable}
 /* while the flavour story runs, the page itself cannot scroll: a hard fling moves one flavour, never to the bottom */
 html.lockscroll,html.lockscroll body{overflow:hidden;overscroll-behavior:none}
 /* before the last flavour the end section and footer are not on the page, so there is nothing to scroll to */
@@ -40,16 +40,16 @@ body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}
 img{-webkit-user-drag:none;user-drag:none}
 body ::selection{background:transparent}
-body{background:var(--bg) url(img/ui/grain.webp?v=2);color:var(--ink);font-family:"CCText",system-ui,sans-serif;font-weight:600;transition:background-color .7s ease,color .7s ease;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg) url(img/ui/grain.webp?v=2);color:var(--ink);font-family:"CCText",system-ui,sans-serif;font-weight:600;transition:background-color .25s ease,color .25s ease;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .d{font-family:"CCDisplay",system-ui,sans-serif;font-weight:900;letter-spacing:-.035em;line-height:.9;text-transform:lowercase}
 /* header */
 header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:14px;padding:12px clamp(14px,3vw,36px);pointer-events:none;transition:transform .32s cubic-bezier(.4,0,.2,1)}
 header>*{pointer-events:auto}
-.logo img{display:block;height:68px;width:auto;filter:drop-shadow(0 4px 10px rgba(60,10,20,.18));transition:height .28s cubic-bezier(.3,1.3,.5,1)}
+.logo img{display:block;height:68px;width:auto;border-radius:99px;box-shadow:0 4px 12px rgba(60,10,20,.18);transform-origin:0 0;transition:transform .2s cubic-bezier(.3,1.2,.5,1)}
 /* scrolling down: the logo shrinks and the links step aside, the tub and the menu stay in reach */
-header.small .logo img{height:38px}
+header.small .logo img{transform:scale(.56)}
 /* whatever slides under the bar fades into the page colour, so nothing clashes with the logo and buttons */
 header::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:calc(100% + 24px);background:linear-gradient(var(--bg) 56%,transparent);opacity:0;transition:opacity .25s;pointer-events:none}
 header.veil::before{opacity:1}
@@ -79,21 +79,27 @@ header nav a:hover{transform:translateY(-2px) rotate(-2deg)}
 .burger{flex:none;width:52px;height:52px;display:grid;place-items:center;filter:drop-shadow(0 4px 7px rgba(60,10,20,.28));transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .burger img{display:block;width:50px;height:auto}
 @media(hover:hover){.burger:hover{transform:rotate(-14deg) scale(1.08)}}
-@media(max-width:700px){header nav{display:none}.logo img{height:56px}header.small .logo img{height:34px}header{gap:6px}.tubb{margin-left:auto}.toast{top:78px}.toast::before{right:78px}}
+@media(max-width:700px){header nav{display:none}.logo img{height:56px}header.small .logo img{transform:scale(.6)}header{gap:6px}.tubb{margin-left:auto}.toast{top:78px}.toast::before{right:78px}}
 /* views */
 main>section{display:none}
 main>section.on{display:block}
 /* home story */
 .story{position:relative}
 .tapnote{cursor:pointer;border:0;font:inherit;color:var(--maroon)}
-.stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#0B0B0B url(img/ui/grain.webp?v=2);transition:background-color .3s cubic-bezier(.45,0,.55,1);--sink:#F6EAD3}
-#ing,#world,#front{position:absolute;inset:0;width:100%;height:100%}
-#ing{z-index:0}#world{z-index:1}
-#front{pointer-events:none;z-index:6}
+.stage{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:#060205;--sink:#F6EAD3}
+#paper,#ing,#beds,#world,#pks,#fly{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#paper{z-index:0;isolation:isolate}#paper i{position:absolute;inset:0}#paper::after{content:"";position:absolute;inset:0;z-index:2;background:url(img/ui/grain.webp?v=2)}
+#ing,#beds{z-index:0}#world{z-index:1}#pks{z-index:2}#fly{z-index:6;overflow:hidden}#fly img{position:absolute;height:auto;will-change:transform,opacity}
+/* every flavour has its own layers; a scroll only switches them, and the graphics chip does the moving */
+.bed{position:absolute;left:0;bottom:-16px;width:100%;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .11s linear,transform .11s,visibility 0s .11s}
+.bed.on{opacity:1;visibility:visible;transform:none;transition:opacity .09s linear,transform .2s cubic-bezier(.2,.9,.3,1)}
+.ig{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .11s linear,visibility 0s .11s}.ig.on{opacity:1;visibility:visible;transition:opacity .22s linear}
+.ig img{position:absolute;width:var(--z);height:var(--z);object-fit:contain;margin:calc(var(--z)/-2) 0 0 calc(var(--z)/-2);opacity:var(--o);transform:rotate(var(--a))}.ig.on img{animation:drift var(--t) ease-in-out infinite alternate}
+@keyframes drift{from{transform:rotate(var(--a))}to{transform:translate(var(--dx),var(--dy)) rotate(calc(var(--a) + var(--da)))}}
 /* the opening: far out in space, every scroll brings you closer to the packet */
-.space{position:absolute;inset:0;z-index:7;overflow:hidden;color:#F6EAD3;background:radial-gradient(90% 60% at 50% 46%,#3A0F22 0%,#16060F 46%,#060205 100%);transition:opacity .5s ease,visibility .5s;touch-action:none}
+.space{position:absolute;inset:0;z-index:7;overflow:hidden;color:#F6EAD3;background:radial-gradient(90% 60% at 50% 46%,#3A0F22 0%,#16060F 46%,#060205 100%);transition:opacity .22s ease,visibility .22s;touch-action:none}
 .stage[data-s="f"] .space{opacity:0;visibility:hidden}
-#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}#skyb{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
 .cap{position:absolute;left:0;right:0;top:17%;padding:0 22px;text-align:center;opacity:0;pointer-events:none;will-change:opacity,transform}
 .cap .d{font-size:clamp(50px,min(13.6vw,16vh),128px);line-height:.92;text-wrap:balance}
 #c5{top:34%}#c5 .d{font-size:clamp(66px,19vw,190px);text-shadow:0 8px 40px rgba(20,4,10,.75)}#c5 p{margin-top:14px;font-size:18px;text-shadow:0 2px 14px rgba(20,4,10,.95)}
@@ -102,30 +108,39 @@ main>section.on{display:block}
 .skip{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;min-height:44px;padding:0 18px;font-size:15px;color:#F6EAD3;opacity:.8;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .stage[data-s="f"] .skip{display:none}.skip{transition:opacity .3s,visibility .3s}.skip.away{opacity:0;visibility:hidden}
 @media(min-aspect-ratio:21/20){#c4 .d{font-size:min(6.6vw,11vh)}#c4{top:15%}.far{left:clamp(18px,3vw,38px);right:auto;bottom:34px;text-align:left}.skip{left:auto;right:clamp(14px,2.6vw,34px);transform:none;bottom:24px}}
-.scopy{position:absolute;left:clamp(18px,6vw,90px);top:19%;max-width:min(46vw,640px);z-index:3;color:var(--sink);opacity:0;transform:translateY(30px);transition:opacity .3s cubic-bezier(.45,0,.55,1),transform .3s cubic-bezier(.25,1,.5,1)}
-.scopy.in{opacity:1;transform:none}
+.scopy{position:absolute;left:clamp(18px,6vw,90px);top:19%;max-width:min(46vw,640px);z-index:3;color:var(--sink);opacity:0}
+.scopy.in{opacity:1;animation:say .17s cubic-bezier(.2,.8,.3,1)}.quick .scopy.in{animation-duration:.09s}
+@keyframes say{from{opacity:0;transform:translateY(14px)}}
 .scopy .kind{font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
 .scopy h2{font-size:clamp(52px,8.5vw,140px);margin:10px 0 max(16px,.2em)}
 .scopy p{font-size:clamp(16px,1.7vw,20px);max-width:42ch;line-height:1.4;text-wrap:balance}
 .scopy .price{margin:12px 0 20px;font-size:16px}
-.pk{position:absolute;left:0;top:0;z-index:2;opacity:0;pointer-events:none;transform-origin:50% 55%;will-change:transform}
+.pk{position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);opacity:0;visibility:hidden;transform-origin:50% 60%;transform:translateY(-22%) rotate(-9deg) scale(.94);transition:opacity .1s linear,transform .12s ease-in,visibility 0s .12s}
+.pk.on{opacity:1;visibility:visible;transform:rotate(-2.6deg);transition:opacity .04s linear}
 .pk img{position:absolute;display:block;max-width:none;height:auto}
-#pkc,#pks{left:0;top:0;width:100%}
-#pko{left:2.56%;top:-7.12%;width:94.89%}
-#pkc,#pko{filter:drop-shadow(0 22px 20px rgba(30,5,10,.32))}
-#pks{transform-origin:78% 88%;opacity:0}
+.pk::before{content:"";position:absolute;left:4%;right:4%;bottom:-5%;height:16%;background:radial-gradient(closest-side,rgba(30,5,10,.42),transparent)}
+.bob,.br{position:absolute;inset:0;transform-origin:50% 100%}
+.pc,.ps{left:0;top:0;width:100%}.po{left:2.56%;top:-7.12%;width:94.89%}
+.ps{transform-origin:78% 88%;opacity:0}.pc{opacity:0}
+/* it drops in, lands, tears open and stands there breathing */
+.pk.on .bob{animation:land .34s both}.pk.on .br{animation:breathe 4.6s .5s ease-in-out infinite alternate}
+.pk.on .pc{animation:shut .13s steps(1,end) both}.pk.on .po{animation:open .13s steps(1,end) both}.pk.on .ps{animation:tear .36s .13s cubic-bezier(.3,.2,.7,.5) both}
+.quick .pk.on .bob{animation:pop .13s both}.quick .pk.on .pc,.quick .pk.on .ps{animation:none;opacity:0}.quick .pk.on .po{animation:none}
+@keyframes land{0%{transform:translateY(-58%) rotate(7deg)}38%{transform:none;animation-timing-function:ease-out}50%{transform:scale(1.06,.91)}74%{transform:scale(.975,1.035)}100%{transform:none}}
+@keyframes pop{0%{transform:translateY(6%) scale(.95,.9)}60%{transform:scale(1.015,1.03)}100%{transform:none}}
+@keyframes breathe{to{transform:translateY(-5px) rotate(.8deg)}}
+@keyframes shut{from,99%{opacity:1}to{opacity:0}}@keyframes open{from,99%{opacity:0}to{opacity:1}}
+@keyframes tear{0%{opacity:1;transform:none}60%{opacity:1}100%{opacity:0;transform:translate(34%,-105%) rotate(140deg)}}
 /* one popcorn for every flavour: it lights up when its turn comes */
 .count{position:absolute;right:clamp(14px,3vw,38px);top:88px;z-index:5;display:flex;gap:3px;transition:opacity .3s}
 .stage[data-s="0"] .count{opacity:0}
-.count i{width:19px;height:19px;background:center/contain no-repeat;filter:grayscale(1) brightness(.9);opacity:.38;transition:filter .3s,opacity .3s}
-.count i.lit{filter:none;opacity:1}.count i.now{animation:lit .5s cubic-bezier(.3,1.7,.5,1)}
+.count i{width:19px;height:19px;background:center/contain no-repeat;opacity:.26;transition:opacity .12s}
+.count i.lit{opacity:1}.count i.now{animation:lit .26s cubic-bezier(.3,1.7,.5,1)}
 @keyframes lit{0%{transform:scale(.4)}55%{transform:scale(1.7) rotate(18deg)}100%{transform:none}}
 @media(max-width:700px){.count{top:80px;left:14px;right:14px;justify-content:center;gap:5px}}
 /* round stickers on the packets */
-.sti{position:absolute;z-index:2;display:grid;place-items:center;width:var(--k,64px);height:var(--k,64px);border-radius:50%;background:var(--gold);color:#4A0D19;font:900 calc(var(--k,64px)*.27)/.9 "CCDisplay",system-ui,sans-serif;letter-spacing:-.03em;text-align:center;rotate:-12deg;box-shadow:0 .2em .6em rgba(40,5,10,.3);animation:wig 2.6s ease-in-out infinite;pointer-events:none}
-.sti.new{background:var(--maroon);color:var(--cream);box-shadow:0 0 0 .1em rgba(246,234,211,.9),0 .2em .6em rgba(40,5,10,.3);rotate:10deg;animation-delay:-1.1s;font-size:calc(var(--k,64px)*.31)}
-@keyframes wig{50%{rotate:-3deg;scale:1.05}}
-.sti.new{animation-name:wig2}@keyframes wig2{50%{rotate:3deg;scale:1.05}}
+.sti{position:absolute;z-index:2;display:grid;place-items:center;width:var(--k,64px);height:var(--k,64px);border-radius:50%;background:var(--gold);color:#4A0D19;font:900 calc(var(--k,64px)*.27)/.9 "CCDisplay",system-ui,sans-serif;letter-spacing:-.03em;text-align:center;rotate:-12deg;box-shadow:0 .2em .6em rgba(40,5,10,.3);pointer-events:none}
+.sti.new{background:var(--maroon);color:var(--cream);box-shadow:0 0 0 .1em rgba(246,234,211,.9),0 .2em .6em rgba(40,5,10,.3);rotate:10deg;font-size:calc(var(--k,64px)*.31)}
 .pk .sti{left:74%;top:3%}.pk .sti.new{left:-13%;top:37%}
 .stage[data-s="0"] .tapnote{z-index:8;background:#F6EAD3;color:#6E1626;font-size:18px;padding:15px 26px;bottom:calc(72px + env(safe-area-inset-bottom,0px));box-shadow:0 5px 0 rgba(0,0,0,.4);animation:nudge 1.7s ease-in-out infinite;transition:opacity .3s,visibility .3s}
 .stage[data-s="0"] .tapnote.away{opacity:0;visibility:hidden}
@@ -147,7 +162,7 @@ main>section.on{display:block}
 .jumpy:hover .j,.jumpy.hop .j{animation:hop .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*35ms)}
 @keyframes hop{0%{transform:translateY(var(--y,0)) rotate(var(--r,0))}40%{transform:translateY(calc(var(--y,0) - .28em)) rotate(calc(var(--r,0) * -2))}100%{transform:translateY(var(--y,0)) rotate(var(--r,0))}}
 /* a flavour's name: every letter pops open like popcorn */
-.jumpy.popl .j{animation:kpop .5s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i)*34ms)}
+.jumpy.popl .j{animation:kpop .24s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i)*9ms)}
 @keyframes kpop{0%{transform:scale(0) rotate(-50deg)}55%{transform:scale(1.5) rotate(14deg)}100%{transform:translateY(var(--y,0)) rotate(var(--r,0))}}
 /* from page to page: a popcorn rolls across and wipes the old page away */
 #roll{--s:min(46vh,64vw);position:fixed;left:0;top:0;width:var(--s);height:var(--s);object-fit:contain;display:none;pointer-events:none;z-index:70}
@@ -155,10 +170,10 @@ html.rolling #roll{display:block;view-transition-name:roll}
 html.rolling body{transition:none}
 header{view-transition-name:bar}
 ::view-transition-old(root){animation:none;mix-blend-mode:normal}
-::view-transition-new(root){animation:wipe .72s cubic-bezier(.45,.05,.35,1) both;mix-blend-mode:normal}
+::view-transition-new(root){animation:wipe .4s cubic-bezier(.45,.05,.35,1) both;mix-blend-mode:normal}
 ::view-transition-old(bar){animation:none;opacity:0}::view-transition-new(bar){animation:none;mix-blend-mode:normal}
-::view-transition-group(roll){animation:across .72s cubic-bezier(.45,.05,.35,1) both}
-::view-transition-new(roll),::view-transition-old(roll){animation:spin .72s cubic-bezier(.45,.05,.35,1) both;mix-blend-mode:normal}
+::view-transition-group(roll){animation:across .4s cubic-bezier(.45,.05,.35,1) both}
+::view-transition-new(roll),::view-transition-old(roll){animation:spin .4s cubic-bezier(.45,.05,.35,1) both;mix-blend-mode:normal}
 @keyframes wipe{from{clip-path:inset(0 calc(100% + min(23vh,32vw)) 0 0)}to{clip-path:inset(0 calc(-1*min(23vh,32vw)) 0 0)}}
 @keyframes across{from{transform:translate(calc(-1*min(46vh,64vw)),calc(50vh - min(23vh,32vw)))}to{transform:translate(100vw,calc(50vh - min(23vh,32vw)))}}
 @keyframes spin{from{transform:rotate(-200deg)}to{transform:rotate(320deg)}}
@@ -178,7 +193,7 @@ header{view-transition-name:bar}
 .tabs a.cur{background:var(--ink);color:var(--bg)}
 /* two side by side, each in its own colour, each with a bite taken out */
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.7vw,24px);max-width:1560px;margin:0 auto;padding:4px clamp(10px,4vw,64px) clamp(56px,8vw,110px)}
-.bite{--b:22px;-webkit-mask:radial-gradient(circle var(--b) at 100% 0,transparent 97%,#000) intersect,radial-gradient(circle calc(var(--b)*.65) at calc(100% - var(--b)*1.35) calc(var(--b)*.12),transparent 96%,#000) intersect,radial-gradient(circle calc(var(--b)*.65) at calc(100% - var(--b)*.12) calc(var(--b)*1.35),transparent 96%,#000);mask:radial-gradient(circle var(--b) at 100% 0,transparent 97%,#000) intersect,radial-gradient(circle calc(var(--b)*.65) at calc(100% - var(--b)*1.35) calc(var(--b)*.12),transparent 96%,#000) intersect,radial-gradient(circle calc(var(--b)*.65) at calc(100% - var(--b)*.12) calc(var(--b)*1.35),transparent 96%,#000)}
+.bite{--b:22px;position:relative;border-top-right-radius:0!important}.bite::after{content:"";position:absolute;z-index:3;right:0;top:0;width:calc(var(--b)*2.2);height:calc(var(--b)*2.2);pointer-events:none;background:radial-gradient(circle var(--b) at 100% 0,var(--pg,var(--bg)) 97%,transparent),radial-gradient(circle calc(var(--b)*.65) at calc(100% - var(--b)*1.35) calc(var(--b)*.12),var(--pg,var(--bg)) 96%,transparent),radial-gradient(circle calc(var(--b)*.65) at calc(100% - var(--b)*.12) calc(var(--b)*1.35),var(--pg,var(--bg)) 96%,transparent)}
 .tile{--b:clamp(22px,3vw,40px);display:grid;grid-template-columns:52% minmax(0,1fr);min-height:clamp(340px,31vw,470px);border-radius:28px;background:var(--c);color:var(--i);overflow:hidden;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
 .tp{position:relative;display:block;overflow:hidden;--k:clamp(54px,6.4vw,92px)}
 .tp img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
@@ -341,8 +356,8 @@ body.open .cur .x.pop img{animation:kout .4s .1s both}body.open .cur .x.pop span
 .drawer .sub a:hover{color:var(--gold)}
 .drawer h2{font-family:"CCDisplay";font-size:44px;text-transform:lowercase;margin-top:44px}
 .drawer p{margin-top:16px;line-height:1.5;opacity:.9}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:61}
-@media(prefers-reduced-motion:reduce){.sti,.squad img,.gw img,.three img,.tub i.in,.stage .tapnote{animation:none!important}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:61;display:none}
+@media(prefers-reduced-motion:reduce){.squad img,.gw img,.three img,.tub i.in,.stage .tapnote,.pk *,.ig img,.scopy{animation:none!important}.pk.on .po{opacity:1}}
 /* launch offer: every price is half the MRP */
 .price b{font-weight:600}
 .price s{opacity:.55;margin:0 2px}
@@ -367,8 +382,9 @@ footer .fc b{color:var(--gold);font-weight:600}
 /* the name, as big as the screen, with popcorns peeking over it */
 .giant{flex:0 0 calc(100% + 2*clamp(18px,6vw,80px));margin:14px calc(-1*clamp(18px,6vw,80px)) 0;padding-bottom:max(6px,1.2vw);overflow:hidden}
 .gw{position:relative;width:93%;margin:0 auto;aspect-ratio:100/22.6}
-.gw img{position:absolute;height:auto;transform-origin:50% 100%;transform:rotate(var(--r,0deg));filter:drop-shadow(0 .22vw .3vw rgba(40,4,12,.5));animation:hopup 9s ease-in-out infinite;animation-delay:calc(var(--n)*-3.7s)}
-.gw .nm{left:0;bottom:0;width:100%;transform:none;filter:none;animation:none}
+.gw img{position:absolute;height:auto;transform-origin:50% 100%;transform:rotate(var(--r,0deg));}
+.gw.go img{animation:hopup 9s ease-in-out infinite;animation-delay:calc(var(--n)*-3.7s)}
+.gw .nm,.gw.go .nm{left:0;bottom:0;width:100%;transform:none;animation:none}
 @keyframes hopup{0%,84%,100%{transform:rotate(var(--r))}87%{transform:rotate(var(--r)) scale(1.1,.86)}92%{transform:translateY(-30%) rotate(calc(var(--r)*-1.6)) scale(.96,1.06)}96.5%{transform:rotate(var(--r)) scale(1.08,.9)}}
 /* asleep: what an empty tub looks like */
 .nap{text-align:center;margin-top:46px}.nap img{display:block;width:min(270px,78%);height:auto;margin:0 auto}
@@ -487,7 +503,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
 </head>
 <body>
 <header>
-  <a class="logo" href="#home" aria-label="Crunch Club home"><img id="logo" src="img/logo.png?v=2" alt="crunch club, gourmet popcorn"></a>
+  <a class="logo" href="#home" aria-label="Crunch Club home"><img id="logo" src="img/logo-s.webp" width="590" height="204" alt="crunch club, gourmet popcorn"></a>
   <nav><a href="#christmas" class="xm" data-xt="Christmas|New">Christmas</a><a href="#products">Popcorns</a><a href="#about">About</a></nav>
   <button class="tubb" type="button" data-open="cart" id="tubb" aria-label="Your tub"><span class="tub" aria-hidden="true"><span id="tubk"></span><svg viewBox="0 0 62 52" aria-hidden="true"><path d="M3 4h56l-7 46H10z" fill="#F6EAD3"/><path d="M13 4h9l2 46h-7zM31 4h9l-2 46h-6zM50 4h9l-7 46h-7z" fill="#A92A40"/><path d="M3 4h56l-7 46H10z" fill="none" stroke="#6E1626" stroke-width="3.5" stroke-linejoin="round"/></svg></span><span class="n" id="cartn" aria-hidden="true"></span></button>
   <button class="burger" type="button" data-open="menu" aria-label="Open menu"><img src="img/ui/sriracha-spice.webp" alt="" width="96" height="92"></button>
@@ -497,15 +513,14 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
   <section id="home">
     <div class="story" id="story">
       <div class="hero stage" id="hero" data-s="0">
-        <canvas id="ing" aria-hidden="true"></canvas>
+        <div id="paper" aria-hidden="true"><i></i><i></i></div><div id="ing" aria-hidden="true"></div><div id="beds" aria-hidden="true"></div>
         <canvas id="world" aria-hidden="true"></canvas>
         <h1 class="sr">Crunch Club: gourmet popcorn from Gurugram</h1>
-        <div class="space" id="space"><canvas id="sky" aria-hidden="true"></canvas>
+        <div class="space" id="space"><canvas id="skyb" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
           <div class="cap" id="c1"><div class="d">you're too far away.</div></div><div class="cap" id="c2"><div class="d">this is not a planet.</div></div><div class="cap" id="c3"><div class="d">neither is this.</div></div><div class="cap" id="c4"><div class="d">there are 11. they all live in here.</div></div><div class="cap" id="c5"><div class="d">crunch.</div><p>Now you're close enough.</p></div>
           <div class="far" id="far"><b></b><span>to the crunch</span></div></div>
         <div class="scopy" id="scopy"><div class="kind" id="skind"></div><h2 class="d" id="sname"></h2><p id="sdesc"></p><p class="price" id="sprice"></p><div class="btnrow"><button class="btn" id="sbuy" type="button" data-buy="">Gimme</button><a class="btn ghost" id="slink" href="#products">Details</a></div></div>
-        <div class="pk" id="pk" aria-hidden="true"><img id="pko" alt=""><img id="pkc" alt=""><img id="pks" alt="" src="img/pack/strip.webp?v=4"><span class="sti">50%<br>off</span><span class="sti new" id="snew">new</span></div>
-        <canvas id="front" aria-hidden="true"></canvas>
+        <div id="pks" aria-hidden="true"></div><div id="fly" aria-hidden="true"></div>
         <span class="count" id="count" aria-hidden="true"></span>
         <button class="tapnote" id="hint" type="button">come closer ↓</button><button class="skip" id="skip" type="button">skip the trip</button>
       </div>
@@ -701,7 +716,6 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=(a,b)=>a+Math.random()*(b-a);
 
 // ---------- images ----------
-const PILE={};F.forEach(f=>{PILE[f.s]=new Image()});
 const loaded=im=>im.complete&&im.naturalWidth>0;
 const settle=im=>new Promise(r=>{if(im.complete&&(im.naturalWidth>0||im.dataset.retried)){r();return}
  const done=()=>{im.removeEventListener("load",done);im.removeEventListener("error",fail);r()};
@@ -722,322 +736,220 @@ $$(".jumpy").forEach(jumpy);
 const hopIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("hop");void e.target.offsetWidth;e.target.classList.add("hop")}}),{threshold:.6});
 $$(".jumpy").forEach(el=>hopIO.observe(el));
 
-// ---------- the home story: black intro, then one scene per flavour ----------
-const hero=$("#hero"),story=$("#story"),cv=$("#world"),fc=$("#front"),ic=$("#ing");let g,fg,ig,W=0,H=0,DPR=1;
-const FADE=300,IN=300,TEX=150,ez=p=>p<=0?0:p>=1?1:p*p*(3-2*p);let bodies=[],bed=null,oldBed=null,heightMap=null,head=null,KR=20,running=false,lastT=0,pointer=null,idleT=0;
-const GRAV=0.42,REST=0.32,MAX=190;
+// ---------- the home story: the trip through space, then one scene per flavour ----------
+// Built to be quick. Every scene is made ready ahead of time (packet, heap, ingredients), so a scroll only switches layers
+// and the graphics chip moves them. Popcorn is drawn only while it moves: once it has landed, nothing runs.
+const hero=$("#hero"),cv=$("#world");let g=null,W=0,H=0,DPR=1,KR=20,bodies=[],running=false,lastT=0,pointer=null,CUR=null,scene=-1,stepAt=0,restT=0,pourN=0,floor=null;
+const ez=p=>p<=0?0:p>=1?1:p*p*(3-2*p),GRAV=.5,REST=.3,ST4=4;
 const ORDER=["confetti","crunchy-litchi","caramel-krisp","double-choco-fudge","blueberry","matcha","chilli-caramel","garlic-cheese","cheddar-cheese","cheesy-sriracha","sriracha-spice"];
 const NS=2+ORDER.length;
-// whole single popcorn pieces from each flavour's real photos: half their size in pixels
+// loose popcorn: one picture per flavour with its pieces side by side. RAD = half their size, CUT = where each one sits [x, width, height]
 const RAD={"crunchy-litchi":[74.2,69.0,73.0],"caramel-krisp":[72.2,72.2,70.8,70.2],"double-choco-fudge":[72.2,73.2,72.0,69.0],"blueberry":[71.0,71.8,72.0,71.0],"confetti":[74.5,74.8,70.2,73.2,72.0,74.5,74.8],"matcha":[72.8,64.5,71.2,65.8],"chilli-caramel":[72.5,69.0,74.8,70.8,67.5],"garlic-cheese":[74.0,72.5,71.0],"cheddar-cheese":[72.5,67.8,74.8,71.0],"cheesy-sriracha":[75.0,67.0,71.2,72.8,73.2],"sriracha-spice":[73.2,69.2,68.2]};
-const SPR={};for(const s of ORDER)SPR[s]={ims:RAD[s].map(()=>new Image()),rad:RAD[s]};
-// floating ingredients behind each flavour, cut out of real photos
+const CUT={"crunchy-litchi":[[0,150,147],[154,150,126],[308,150,142]],"caramel-krisp":[[0,150,139],[154,150,139],[308,150,133],[462,150,131]],"double-choco-fudge":[[0,150,139],[154,143,150],[301,150,138],[455,150,126]],"blueberry":[[0,150,134],[154,150,137],[308,150,138],[462,150,134]],"confetti":[[0,150,148],[154,149,150],[307,150,131],[461,143,150],[608,150,138],[762,150,148],[916,149,150]],"matcha":[[0,150,141],[154,150,108],[308,135,150],[447,150,113]],"chilli-caramel":[[0,150,140],[154,150,126],[308,150,149],[462,150,133],[616,150,120]],"garlic-cheese":[[0,150,146],[154,150,140],[308,150,134]],"cheddar-cheese":[[0,150,140],[154,150,121],[308,150,149],[462,150,134]],"cheesy-sriracha":[[0,150,150],[154,150,118],[308,150,135],[462,150,141],[616,150,143]],"sriracha-spice":[[0,150,143],[154,150,127],[308,150,123]]};
+const TOP={"crunchy-litchi":[80,71,59,57,52,45,40,36,32,26,23,23,21,18,15,14,14,15,14,9,2,1,0,1,3,8,11,11,11,14,16,14,14,15,18,21,23,23,26,32,36,40,45,51,57,59,71,79],"caramel-krisp":[75,69,64,57,48,42,40,36,30,26,25,21,15,14,15,16,23,20,18,15,12,11,4,2,0,0,3,9,13,14,18,24,16,15,14,15,21,25,26,30,35,40,42,47,57,64,68,75],"double-choco-fudge":[75,67,63,54,48,41,37,35,30,26,21,20,17,15,14,15,15,19,14,10,6,2,1,0,1,2,6,6,9,16,19,16,15,14,15,17,20,21,24,30,35,37,41,48,53,63,67,74],"blueberry":[78,72,61,59,51,43,41,39,27,24,23,20,17,14,15,18,20,21,11,10,11,6,4,1,0,1,4,10,10,12,15,20,18,15,14,17,20,23,24,27,39,41,43,51,59,61,72,77],"confetti":[81,70,62,54,50,50,42,39,32,29,29,26,18,15,14,15,20,20,14,12,11,8,2,0,1,2,8,14,18,18,21,21,15,14,15,17,26,29,29,32,38,42,50,50,53,62,70,80],"matcha":[77,62,57,50,46,41,34,31,25,24,21,18,17,18,15,15,16,17,17,10,5,2,0,1,5,3,4,5,8,10,12,16,15,15,18,17,18,21,24,25,31,33,41,46,49,57,62,76],"chilli-caramel":[78,73,67,59,48,43,40,38,31,31,25,21,19,15,14,14,15,15,15,13,7,1,0,0,0,3,7,12,14,19,19,15,14,14,14,19,21,25,31,31,38,40,43,47,59,67,72,77],"garlic-cheese":[74,66,60,55,45,42,38,33,32,27,22,20,17,14,14,17,18,20,13,11,11,5,4,1,0,1,3,9,9,17,20,19,17,15,14,17,20,22,26,32,33,38,42,45,55,60,66,73],"cheddar-cheese":[75,65,55,53,42,41,41,32,27,26,26,21,19,15,14,14,17,17,17,12,9,5,1,0,0,3,7,13,14,14,15,17,14,14,15,19,21,27,26,27,31,39,41,42,53,55,64,74],"cheesy-sriracha":[80,69,65,52,50,40,39,37,30,27,26,19,15,14,14,17,17,20,13,11,10,5,3,2,0,0,4,12,13,15,18,18,17,14,14,15,19,26,27,30,37,39,40,48,52,65,68,79],"sriracha-spice":[80,68,65,58,50,45,38,35,29,26,24,22,16,14,15,17,18,16,11,9,9,5,3,2,0,0,4,10,12,15,18,18,17,15,14,16,22,24,26,29,35,38,45,50,57,65,68,80]}; // the outline of each heap picture: how far down the popcorn starts, in %, at 48 places
+const SPR={};for(const s of ORDER)SPR[s]={im:new Image(),rad:RAD[s],cut:CUT[s]};
+// ingredients floating behind each flavour, cut out of real photos
 const INGN={"crunchy-litchi":["litchi0","litchi1","litchi2"],"caramel-krisp":["caramel0"],"double-choco-fudge":["choc0","whitechoc","choc1","choc2"],"blueberry":["blueberry0","blueberry1"],"confetti":["confetti0","confetti1","confetti2","confetti3"],"matcha":["leaf0","leaf0","spoon0","leaf0"],
  "chilli-caramel":["chilli0","caramel0","chilli1"],"garlic-cheese":["garlic0","cheese1","garlic1","garlic2","cheese2"],"cheddar-cheese":["cheese0","cheese1","cheese2"],"cheesy-sriracha":["cheese1","chilli0","cheese2","chilli1"],"sriracha-spice":["chilli0","chilli1"]};
 const INGS={chilli0:1.7,chilli1:1.6,spoon0:2.1,leaf0:1.6,caramel0:1.35,garlic0:1.2,cheese0:1.2}; // long shapes need more room to look the same size
-const INGI={};for(const n of new Set(Object.values(INGN).flat()))INGI[n]=[new Image(),new Image()];
-const PACK={},OPEN={};ORDER.forEach(s=>{PACK[s]=new Image();OPEN[s]=new Image()});
-const AREADY={};
-function bits(s){if(SPR[s].started)return;SPR[s].started=1;SPR[s].ims.forEach((im,i)=>{im.src=`img/pc/${s}/p${i}.webp?v=4`})}
-function assets(s){if(AREADY[s])return AREADY[s];
- bits(s);
- if(!PILE[s].src)PILE[s].src=`img/pile/${s}.webp?v=4`;
- if(!PACK[s].src){PACK[s].src=`img/pack/${s}.webp?v=4`;OPEN[s].src=`img/pack/${s}-open.webp?v=4`}
- for(const n of INGN[s]){const [a,b]=INGI[n];if(!a.src){a.src=`img/ing/${n}.webp?v=4`;b.src=`img/ing/${n}-b.webp?v=4`}}
- return AREADY[s]=waitImgs([PILE[s],PACK[s],OPEN[s],...SPR[s].ims])}
-// load the home flavours one after another in the background, once the home story is opened
-let preOn=false;async function preload(){if(preOn)return;preOn=true;for(const s of ORDER)await assets(s)}
-const pkw=$("#pk"),pkc=$("#pkc"),pko=$("#pko"),pks=$("#pks");
-let CUR=null,scene=-1,BS=.6,ings=[],fps=[],pk={vis:false,t0:0,ex:0,x:0,y:0,w:200,h:260,slug:null,burst:false};
-const BLURC=new Map();function blurOf(im){let c=BLURC.get(im);if(c)return c;if(!loaded(im))return im;c=document.createElement("canvas");const p=20;c.width=im.naturalWidth+p*2;c.height=im.naturalHeight+p*2;const x=c.getContext("2d");x.filter="blur(8px)";x.drawImage(im,p,p);BLURC.set(im,c);return c}
-const narrow=()=>W<760;
-function layout(){
- DPR=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;
- for(const c of [cv,fc,ic]){c.width=W*DPR;c.height=H*DPR}
- g=cv.getContext("2d");g.setTransform(DPR,0,0,DPR,0,0);fg=fc.getContext("2d");fg.setTransform(DPR,0,0,DPR,0,0);ig=ic.getContext("2d");ig.setTransform(DPR,0,0,DPR,0,0);
- // the packet: right of the words on a laptop, under them on a phone
- const bh=bedH();pk.h=narrow()?Math.min(H*.36,W*.8):Math.min(H*.64,W*.4);pk.w=pk.h/PKR;
- pk.x=narrow()?W*.5:W*.7;pk.y=H-bh*(narrow()?.42:.36)-pk.h*.5;
- pkw.style.width=pk.w+"px";pkw.style.height=pk.h+"px";pkw.style.setProperty("--k",Math.round(pk.w*.33)+"px");
- if(CUR){setFlavourScale(CUR);buildBed(CUR)}else heightMap=null;
-}
+// where they float, clear of the words: [x %, y %, size, near or far]
+const SPOTW=[[30,7,.09,1],[41,13,.06,0],[50,13,.12,1],[59,31,.07,0],[90,22,.13,1],[97,49,.09,1],[86,63,.06,0],[52,58,.10,1],[45,72,.06,0],[1,52,.08,0],[73,9,.08,0],[47,40,.05,0]];
+const SPOTN=[[4,15,.10,0],[93,12,.13,1],[99,36,.10,0],[1,44,.09,0],[14,53,.14,1],[88,51,.12,1],[96,67,.09,0],[6,70,.12,1],[60,49,.07,0]];
+const narrow=()=>W<760,bedH=()=>Math.max(90,Math.min(H*.2,190));
 const PKR=1.5032; // height of a packet for each unit of width
-const bedH=()=>Math.max(90,Math.min(H*.2,190));
-function setFlavourScale(s){const r=SPR[s].rad,m=r.reduce((a,b)=>a+b,0)/r.length;KR=bedH()*.2;BS=KR/m}
-const SHADE={};function pileShade(s){if(SHADE[s])return SHADE[s];const im=PILE[s],t=document.createElement("canvas");t.width=t.height=24;const x=t.getContext("2d");x.drawImage(im,0,0,24,24);let r=0,g=0,bl=0,n=0;try{const q=x.getImageData(0,0,24,24).data;for(let i=0;i<q.length;i+=4)if(q[i+3]>200){r+=q[i];g+=q[i+1];bl+=q[i+2];n++}}catch(e){}
- if(!n)return "rgba(40,20,15,1)";return SHADE[s]=`rgb(${Math.round(r/n*.42)},${Math.round(g/n*.42)},${Math.round(bl/n*.42)})`}
-function buildBed(s){if(!loaded(PILE[s])){bed=null;heightMap=null;return}
- // a real heap made from this flavour's photo, packed edge to edge with overlap
- const bh=bedH();
- const c=document.createElement("canvas");c.width=Math.ceil(W*DPR);c.height=Math.ceil((bh+30)*DPR);const b=c.getContext("2d");b.setTransform(DPR,0,0,DPR,0,0);
- let x=-bh*.6,i=0;const items=[],im=PILE[s];
- while(x<W+bh*.3){i++;const h=bh*R(.85,1),w=im.naturalWidth/im.naturalHeight*h;items.push([im,x,bh+30-h,w,h,i%3==1]);x+=w*.62}
- const put=(im,x,y,w,h,fl)=>{const sw=im.naturalWidth,sh=im.naturalHeight;if(fl){b.save();b.translate(x+w,0);b.scale(-1,1);b.drawImage(im,0,0,sw,sh,0,y,w,h);b.restore()}else b.drawImage(im,0,0,sw,sh,x,y,w,h)};
- b.filter="brightness(.68) saturate(.9)";items.forEach(([im,x,y,w,h,fl],k)=>{if(k%2)put(im,x-w*.31,y,w,h,!fl)});
- b.filter="brightness(.8) saturate(.9)";items.forEach(([im,x,y,w,h,fl],k)=>{if(k%2)put(im,x,y-bh*.18,w,h,fl)});
- b.filter="none";items.forEach(([im,x,y,w,h,fl],k)=>{if(!(k%2))put(im,x,y,w,h,fl)});
- bed={c,y:H-(bh+30)+14,h:bh+30,t0:performance.now(),pat:null,col:pileShade(s)};
- const d=b.getImageData(0,0,c.width,c.height).data;heightMap=new Float32Array(Math.ceil(W)+2);const tops=new Float32Array(heightMap.length);
- for(let X=0;X<heightMap.length;X++){const px=Math.min(c.width-1,Math.round(X*DPR));let top=c.height;for(let Y=0;Y<c.height;Y+=2){if(d[(Y*c.width+px)*4+3]>150){top=Y;break}}tops[X]=top/DPR;heightMap[X]=bed.y+top/DPR}
- let pat=null;{const pc=document.createElement("canvas"),ph=Math.round(bh*.9),pw=Math.round(im.naturalWidth/im.naturalHeight*ph);pc.width=pw;pc.height=ph;const px=pc.getContext("2d");px.fillStyle=pileShade(s);px.fillRect(0,0,pw,ph);px.filter="brightness(.72) saturate(.92)";px.drawImage(im,im.naturalWidth*.12,im.naturalHeight*.42,im.naturalWidth*.76,im.naturalHeight*.5,0,0,pw,ph);try{pat=g.createPattern(pc,"repeat")}catch(e){}bed.pat=pat}
- // fill every gap under the heap's outline with deeper popcorn, and bridge the dips between mounds, so the background never shows between pieces
- {const n=tops.length,lo=(arr,k,f)=>{const o=new Float32Array(arr.length);for(let X=0;X<arr.length;X++){let m=f>0?-1e9:1e9;for(let j=Math.max(0,X-k);j<=Math.min(arr.length-1,X+k);j++)m=f>0?Math.max(m,arr[j]):Math.min(m,arr[j]);o[X]=m}return o};
-  const k=Math.round(bh*.4),closed=lo(lo(tops,k,-1),k,1),inner=lo(tops,8,1);
-  b.save();b.globalCompositeOperation="destination-over";
-  b.fillStyle=pileShade(s);b.beginPath();b.moveTo(0,bh+30);for(let X=0;X<n;X++)b.lineTo(X,Math.min(bh+30,inner[X]+5));b.lineTo(n,bh+30);b.closePath();b.fill();
-  b.fillStyle=pat||pileShade(s);b.beginPath();b.moveTo(0,bh+30);for(let X=0;X<n;X++)b.lineTo(X,Math.min(bh+30,Math.max(closed[X]+bh*.05,tops[X]-0)));b.lineTo(n,bh+30);b.closePath();b.fill();b.restore()}
- for(let p=0;p<3;p++)for(let X=1;X<heightMap.length-1;X++)heightMap[X]=(heightMap[X-1]+heightMap[X]*2+heightMap[X+1])/4;
-}
-const floorAt=x=>heightMap?heightMap[Math.max(0,Math.min(heightMap.length-1,Math.round(x)))]:H+400;
-function spawn(x,y,vx,vy,sc=1){
- if(!CUR)return;const S=SPR[CUR],i=Math.floor(Math.random()*S.ims.length),im=S.ims[i],k=R(.92,1.08)*sc,ds=BS*k;
- const r=S.rad[i]*ds*.95;
- bodies.push({x,y,vx,vy,a:R(0,6.28),va:R(-.25,.25),r,ds,im,i,still:0,sleep:false,born:performance.now(),fade:1});
- if(bodies.length>MAX){let k=bodies.findIndex(b=>b.sleep&&b.fade===1);if(k<0)k=bodies.findIndex(b=>b.fade===1);if(k>=0)bodies[k].fade=.999}
-}
-const burstCount=()=>{const old=Math.max(13,Math.min(27,W/46));return Math.max(narrow()?10:30,Math.round(Math.max(55,Math.min(135,W*H/9500))*(old/KR)**2*.8))};
-function pour(){
- // popcorn shoots up out of the open packet and lands on the heap
- const n=burstCount(),mx=pk.x,my=pk.y-pk.h*.4,sx=W/1440+.45;let made=0;
- const tick=()=>{if(!CUR||pk.slug!==CUR)return;for(let k=0;k<3&&made<n;k++,made++)spawn(mx+R(-pk.w*.3,pk.w*.3),my,R(-10,6)*sx,-R(13,21)*(H/800+.3));if(made<n)setTimeout(tick,32)};tick();
- // and a handful fly straight at you
- const im=SPR[CUR].ims,m=narrow()?7:11,t=performance.now();
- for(let k=0;k<m;k++)fps.push({x0:mx+R(-20,20),y0:my,tx:W*R(.05,.95),ty:H*R(.05,.8),t0:t+k*55,dur:R(800,1150),im:im[k%im.length],a:R(0,6),va:R(-2,2),s:KR*2.2})
-}
-function settleInstantly(){const n=burstCount();for(let i=0;i<n;i++){const x=W*R(.05,.95);spawn(x,R(-H,0),0,0)}for(let s=0;s<900;s++)step();bodies.forEach(b=>{b.sleep=true;b.vx=b.vy=b.va=0})}
-function wakeNear(x,y,rad,f){for(const b of bodies){if(b.drop)continue;const dx=b.x-x,dy=b.y-y,d=Math.hypot(dx,dy);if(d<rad){b.sleep=false;b.still=0;const k=(1-d/rad)*f;b.vx+=dx/(d||1)*k;b.vy+=dy/(d||1)*k-k*.3;b.va+=R(-.03,.03)}}}
-function wake(){if(!running&&!calm){running=true;lastT=performance.now();requestAnimationFrame(loop)}}
-function step(){
- const n=bodies.length;
- for(const b of bodies){if(b.sleep)continue;b.vy+=GRAV;b.vx*=.996;b.vy*=.999;b.x+=b.vx;b.y+=b.vy;b.a+=b.va;b.va*=.95;b.sup=0}
- // circle-circle contacts (uniform grid)
- const cell=KR*2.6,grid=new Map();
- for(let i=0;i<n;i++){const b=bodies[i];const k=((b.x/cell)|0)+","+((b.y/cell)|0);(grid.get(k)||grid.set(k,[]).get(k)).push(i)}
- for(let it=0;it<2;it++)for(let i=0;i<n;i++){const a=bodies[i];const cx=(a.x/cell)|0,cy=(a.y/cell)|0;
-  for(let gx=cx-1;gx<=cx+1;gx++)for(let gy=cy-1;gy<=cy+1;gy++){const L=grid.get(gx+","+gy);if(!L)continue;
-   for(const j of L){if(j<=i)continue;const b=bodies[j];if(a.sleep&&b.sleep||a.drop||b.drop)continue;
-    const dx=b.x-a.x,dy=b.y-a.y,rr=(a.r+b.r)*.86,d2=dx*dx+dy*dy;if(d2>=rr*rr||d2===0)continue;
-    const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,ov=rr-d;
-    const wa=a.sleep?0:1,wb=b.sleep?0:1,ws=wa+wb||1;
-    a.x-=nx*ov*wa/ws;a.y-=ny*ov*wa/ws;b.x+=nx*ov*wb/ws;b.y+=ny*ov*wb/ws;
-    if(ny>.35)a.sup++;else if(ny<-.35)b.sup++;
-    const rvx=b.vx-a.vx,rvy=b.vy-a.vy,vn=rvx*nx+rvy*ny;
-    if(vn<0){const j2=-(1+REST)*vn/ws;a.vx-=j2*nx*wa;a.vy-=j2*ny*wa;b.vx+=j2*nx*wb;b.vy+=j2*ny*wb;
-     const tx=-ny,ty=nx,vt=rvx*tx+rvy*ty,f=vt*.35/ws;a.vx+=f*tx*wa;a.vy+=f*ty*wa;b.vx-=f*tx*wb;b.vy-=f*ty*wb;
-     a.va+=vt*.003*wa;b.va-=vt*.003*wb;
-     if(Math.abs(vn)>3.5){if(b.sleep){b.sleep=false;b.still=0}if(a.sleep){a.sleep=false;a.still=0}}}
-   }}}
- for(const b of bodies){if(b.sleep)continue;
-  // heap surface
-  const fy=floorAt(b.x)-b.r*.55;
-  if(!b.drop&&b.y>fy){b.y=fy;const sl=(floorAt(b.x+6)-floorAt(b.x-6))/12;
-   if(b.vy>0)b.vy=-b.vy*REST*(Math.abs(b.vy)>2.5?1:0);b.vx=b.vx*.85+sl*.4;b.va=b.va*.5+b.vx/b.r*.2;b.sup++}
-  // the headline: popcorn can land on the words
-  if(head){const qx=Math.max(head.x,Math.min(b.x,head.x+head.w)),qy=Math.max(head.y,Math.min(b.y,head.y+head.h));const dx=b.x-qx,dy=b.y-qy,d=Math.hypot(dx,dy),rr=b.r*.8;
-   if(d<rr){if(d===0){b.y=head.y-rr;b.vy=-Math.abs(b.vy)*REST}else{const nx=dx/d,ny=dy/d;b.x+=nx*(rr-d);b.y+=ny*(rr-d);const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=(1+REST)*vn*nx;b.vy-=(1+REST)*vn*ny;b.vx*=.9;b.va=b.va*.7+b.vx/b.r*.4}}}}
-  if(b.x<b.r*.5){b.x=b.r*.5;b.vx=Math.abs(b.vx)*.5}if(b.x>W-b.r*.5){b.x=W-b.r*.5;b.vx=-Math.abs(b.vx)*.5}
-  // resting on something: popcorn is lumpy, it grips instead of rolling
-  if(b.sup){b.vx*=.95;b.va*=.75}b.va=Math.max(-.08,Math.min(.08,b.va));
-  const sp=Math.abs(b.vx)+Math.abs(b.vy);
-  if(sp<(b.sup?.6:.22)&&Math.abs(b.va)<.03){if(++b.still>(b.sup?16:45)){b.sleep=true;b.vx=b.vy=b.va=0}}else b.still=0}
- const nowF=performance.now(),cap=H-bedH()-30-KR*3.5;for(const b of bodies){if(!b.drop&&!b.out&&b.sleep&&heightMap&&b.y<cap)b.out=nowF}
- for(const b of bodies){if(b.out){b.fade=Math.min(b.fade,1-ez((nowF-b.out)/FADE));b.y+=.08}else if(b.fade<1)b.fade-=.04}
- bodies=bodies.filter(b=>b.fade>0&&b.y<H+200);
-}
-
-function drawKernel(c,b){const im=b.im;if(!loaded(im))return;const s=b.ds||b.r*2.45/Math.max(im.naturalWidth,im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;c.save();c.translate(b.x,b.y);c.rotate(b.a);c.globalAlpha=Math.min(1,b.fade);if(b.depth!=null){c.filter=`brightness(${b.depth.toFixed(2)})`;c.shadowColor='rgba(60,20,10,.28)';c.shadowBlur=b.r*.35;c.shadowOffsetY=b.r*.18}c.drawImage(im,-w/2,-h/2,w,h);c.restore()}
-
-// ingredients drift very slowly behind the popcorn
-function fillIngs(s){const now=performance.now();ings.forEach(o=>{o.out=o.out||now});if(!s||!INGN[s]||!INGN[s].length)return;const names=INGN[s],n=narrow()?9:16,base=Math.min(W,H);
- for(let k=0;k<n;k++){const far=k<n*.45,n1=names[k%names.length],sz=base*(far?R(.05,.09):R(.09,.16))*(INGS[n1]||1);ings.push({n:n1,x:R(0,W),y:R(0,H),sz,far,vx:R(-6,6),vy:-R(3,10),a:R(0,6.28),va:R(-.08,.08),t0:now,out:0})}}
-// an ingredient drifting behind the words fades almost out, so the text always reads cleanly
-let CR=[],crT=0;
-function copyRects(now){if(now-crT<300)return CR;crT=now;CR=[];const sc=$("#scopy");if(!sc.classList.contains("in"))return CR;const hr=hero.getBoundingClientRect();
- for(const el of sc.querySelectorAll(".kind,h2,p,.btn")){let L;if(el.classList.contains("btn"))L=[el.getBoundingClientRect()];else{const rg=document.createRange();rg.selectNodeContents(el);L=[...rg.getClientRects()]}
-  for(const r of L)if(r.width&&r.height)CR.push({l:r.left-hr.left-8,t:r.top-hr.top-6,r:r.right-hr.left+8,b:r.bottom-hr.top+6})}return CR}
-function clearOfCopy(o,now){let m=1;for(const r of copyRects(now)){const dx=Math.max(r.l-o.x,0,o.x-r.r),dy=Math.max(r.t-o.y,0,o.y-r.b),d=Math.hypot(dx,dy)-o.sz*.4;m=Math.min(m,Math.max(0,Math.min(1,d/36)));if(!m)break}return .12+.88*m}
-function drawIngs(t,dt){ig.clearRect(0,0,W,H);const now=performance.now();
- ings=ings.filter(o=>!o.out||now-o.out<FADE);
- for(const o of ings.slice().sort((a,b)=>a.sz-b.sz)){const [sh,bl]=INGI[o.n];if(!loaded(sh))continue;
-  o.x+=o.vx*dt/1000;o.y+=o.vy*dt/1000;o.a+=o.va*dt/1000;const m=o.sz;if(o.y<-m)o.y=H+m;if(o.x<-m)o.x=W+m;if(o.x>W+m)o.x=-m;
-  let al=ez((now-o.t0)/IN);if(o.out)al*=1-ez((now-o.out)/FADE);if(al<=0)continue;al*=clearOfCopy(o,now);
-  const im=o.far&&loaded(bl)?bl:sh,sc=o.sz/Math.max(sh.naturalWidth,sh.naturalHeight),w=im.width*sc,h=im.height*sc;
-  ig.save();ig.translate(o.x,o.y);ig.rotate(o.a);ig.globalAlpha=al*(o.far?.6:.95);ig.drawImage(im,-w/2,-h/2,w,h);ig.restore()}}
-// fill the space between resting popcorn with deeper popcorn, so the background never shows through the pile
-function backfill(){const st=4,n=Math.ceil(W/st)+2,top=new Float32Array(n).fill(1e9);let any=false;
- for(const b of bodies){if(b.drop||b.out||b.fade<.9||!b.sleep||b.y<H*.35||!heightMap||b.y<floorAt(b.x)-KR*4)continue;
-  const R1=b.r*1.05,i0=Math.max(0,Math.floor((b.x-R1)/st)),i1=Math.min(n-1,Math.ceil((b.x+R1)/st));
-  for(let i=i0;i<=i1;i++){const dx=(i*st-b.x)/b.r,ty=b.y-b.r*.12+dx*dx*b.r*.8;if(ty<top[i]){top[i]=ty;any=true}}}
- if(!any)return;
- let last=-1;for(let i=0;i<n;i++){if(top[i]<H*.3)top[i]=H*.3;if(top[i]<1e9){if(last>=0&&i-last>1&&(i-last)*st<KR*2.6){const y=Math.max(top[last],top[i]);for(let j=last+1;j<i;j++)top[j]=y}last=i}}
- g.save();g.fillStyle=bed.pat||bed.col;g.beginPath();g.moveTo(0,H+20);let open=false;
- for(let i=0;i<n;i++){const x=i*st,y=top[i];if(y<1e9){if(!open){g.lineTo(x,H+20);open=true}g.lineTo(x,y)}else if(open){g.lineTo(x,H+20);open=false}}
- g.lineTo(W+20,H+20);g.closePath();g.fill();g.restore()}
-function draw(t=performance.now()){
- g.clearRect(0,0,W,H);const now=performance.now();
- const slide=(b,dir)=>{const p=Math.min(1,(now-b.t0)/900),e=dir>0?1-Math.pow(1-p,3):p*p;return dir>0?(1-e)*b.h:e*b.h};
- if(oldBed){const p=Math.min(1,(now-oldBed.t0)/FADE),e=ez(p);g.globalAlpha=1-e;g.drawImage(oldBed.c,0,oldBed.y+e*16,W,oldBed.h);g.globalAlpha=1;if(p>=1)oldBed=null}
- if(bed){const p=Math.min(1,(now-bed.t0)/IN),e=ez(p);g.globalAlpha=e;backfill();g.drawImage(bed.c,0,bed.y+(1-e)*16,W,bed.h);g.globalAlpha=1}
- for(const b of bodies){if(b.drop)continue;const fy=floorAt(b.x),gap=Math.max(0,fy-b.y-b.r*.4),o=Math.max(0,.55-gap/260);if(o>0){g.globalAlpha=o;g.drawImage(SH,b.x-b.r*1.2+b.r*.15,Math.min(fy,b.y+b.r*.9)-b.r*.35,b.r*2.4,b.r*.9)}
-   g.globalAlpha=.32;g.drawImage(SH,b.x-b.r*.9+b.r*.2,b.y+b.r*.3,b.r*1.9,b.r*1.1)}
- g.globalAlpha=1;
- const sorted=bodies.slice().sort((a,b)=>a.y-b.y);for(const b of sorted)drawKernel(g,b);
- // popcorn flying out of the screen at you
- fg.clearRect(0,0,W,H);
- if(CUR&&XM&&XMAS.has(CUR))snowFrame(fg,W,H,STORYSNOW);
- fps=fps.filter(p=>now-p.t0<p.dur);
- for(const p of fps){const q=(now-p.t0)/p.dur;if(q<0||!loaded(p.im))continue;const z=Math.pow(q,1.7),e=1-Math.pow(1-q,2);
-  const x=p.x0+(p.tx-p.x0)*e,y=p.y0+(p.ty-p.y0)*e-Math.sin(q*Math.PI)*H*.08,s=p.s*(1+z*9),im=p.im,bl=blurOf(im),sc=s/Math.max(im.naturalWidth,im.naturalHeight);
-  const al=q>.8?(1-q)/.2:1;fg.save();fg.translate(x,y);fg.rotate(p.a+p.va*q);
-  fg.globalAlpha=al*(1-z);fg.drawImage(im,-im.naturalWidth*sc/2,-im.naturalHeight*sc/2,im.naturalWidth*sc,im.naturalHeight*sc);
-  fg.globalAlpha=al*z;fg.drawImage(bl,-bl.width*sc/2,-bl.height*sc/2,bl.width*sc,bl.height*sc);fg.restore()}
-}
-// the packet lands, its top tears off, popcorn jumps out
-function packFrame(){const now=performance.now();let x=pk.x,y=pk.y,r=-.045,s=1,o=1,tear=0,sq=0;
- if(pk.ex){const p=Math.min(1,(now-pk.ex)/TEX),e=ez(p);y=pk.y-H*.05*e;r=-.045-e*.16;s=1-e*.12;o=1-e;tear=1;if(p>=1){pk.ex=0;pk.vis=false;if(pk.next)pk.next()}}
- else if(pk.vis){const t=now-pk.t0,FALL=290,UP=310; // it drops in, bounces once, and bursts open when it lands again
-  if(t<FALL){const p=Math.max(0,t/FALL);y=pk.y-(pk.y+pk.h)*(1-p*p);r=-.045+(1-p)*.16}
-  else if(t<FALL+UP){const p=(t-FALL)/UP;y=pk.y-pk.h*.17*4*p*(1-p);sq=.13*Math.max(0,1-(t-FALL)/110);r=-.045-Math.sin(p*3.14)*.05}
-  else sq=.09*Math.max(0,1-(t-FALL-UP)/150);
-  y+=pk.h*.45*sq;
-  tear=Math.max(0,Math.min(1,(t-FALL-UP)/440));if(tear>.05&&!pk.burst){pk.burst=true;pour()}
-  if(tear>=1){y+=Math.sin(now/700)*3;r+=Math.sin(now/900)*.012}}
- else o=0;
- pkw.style.opacity=o;pkw.style.transform=`translate(${x-pk.w/2}px,${y-pk.h/2}px) rotate(${r}rad) scale(${s*(1+sq)},${s*(1-sq)})`;
- pkc.style.opacity=tear>0?0:1;pko.style.opacity=tear>0?1:0;
- // the strip peels up from one side, then flies away
- const q=tear,up=q*q;pks.style.opacity=q>0&&q<1?Math.min(1,(1-q)*2.4):0;pks.style.transform=`translate(${W*.10*q}px,${-H*.62*up-24*q}px) rotate(${.35*Math.min(1,q*4)+2.4*up}rad)`}
-function loop(t){
- if(!$("#home").classList.contains("on")){running=false;return}
- const dt=Math.min(50,t-lastT);lastT=t;const steps=dt>24?2:1;
- for(let s=0;s<steps;s++)step();
- idleT+=dt;if(idleT>R(5000,8000)){idleT=0;const tops=bodies.filter(b=>b.sleep&&!b.drop).sort((a,b)=>a.y-b.y).slice(0,12);const b=tops[Math.floor(Math.random()*tops.length)];if(b){b.sleep=false;b.still=0;b.vx=R(-.8,.8);b.vy=-R(.4,1.1);b.va=0}}
- if(scene===0)SPC.frame(t,dt);else{packFrame();drawIngs(t,dt);draw(t)}
- requestAnimationFrame(loop);
-}
-function retext(el,t,how="hop"){el.textContent=t;delete el.dataset.j;jumpy(el);el.classList.remove("hop","popl");void el.offsetWidth;el.classList.add(how)}
+const pk={x:0,y:0,w:0,h:0};
+function bits(s){const S=SPR[s];if(!S.im.src)S.im.src=`img/pc/${s}.webp?v=5`}
+// ---- one flavour's layers, made once and kept ----
+const LAY={};
+function make(s){if(LAY[s])return LAY[s];const f=by[s],L=LAY[s]={bed:null,key:""};bits(s);
+ const p=L.pk=document.createElement("div");p.className="pk";p.dataset.s=s;p.innerHTML=`<div class="bob"><div class="br"><img class="po" alt="" src="img/pack/${s}-open.webp?v=5"><img class="pc" alt="" src="img/pack/${s}.webp?v=5"><img class="ps" alt="" src="img/pack/strip.webp?v=4">${STK(f)}</div></div>`;$("#pks").append(p);
+ const n=INGN[s],b=L.ig=document.createElement("div");b.className="ig";b.innerHTML=(narrow()?SPOTN.slice(0,7):SPOTW.slice(0,9)).map(([x,y,z,near],i)=>{const k=n[i%n.length],q=(i*37)%11/11;return `<img alt="" src="img/ing/${k}${near?"":"-b"}.webp?v=4" style="left:${x}%;top:${y}%;--z:${(z*(INGS[k]||1)*100).toFixed(1)}vmin;--a:${Math.round(q*360)}deg;--da:${i%2?-26:30}deg;--dx:${Math.round((q-.5)*60)}px;--dy:${i%3?-34:28}px;--t:${(9+q*8).toFixed(1)}s;--o:${near?.95:.55}">`}).join("");$("#ing").append(b);
+ L.pile=new Image();L.pile.src=`img/pile/${s}.webp?v=4`;L.ready=waitImgs([L.pile,SPR[s].im]).then(()=>{L.ok=true;if(CUR===s)showBed(s)});
+ return L}
+// the heap: this flavour's photo, laid three deep, with loose popcorn on top. Painted once, never measured
+function bedOf(s){const L=make(s),key=W+"x"+H+"@"+DPR;if(L.bed&&L.key===key)return L;if(!L.ok)return null;
+ const im=L.pile,S=SPR[s],T=TOP[s],bh=bedH(),kr=bh*.2,up=kr*4.2,hh=bh+30+up,D=Math.min(DPR,1.5),c=L.bed||document.createElement("canvas"),n=Math.ceil(W/ST4)+2,hm=new Float32Array(n).fill(hh);
+ c.className="bed";c.width=Math.ceil(W*D);c.height=Math.ceil(hh*D);c.style.height=hh+"px";const b=c.getContext("2d"),asp=im.naturalWidth/im.naturalHeight,ph=Math.ceil(bh*D),pw=Math.ceil(ph*asp);
+ const tone=a=>{const t=document.createElement("canvas");t.width=pw;t.height=ph;const x=t.getContext("2d");x.drawImage(im,0,0,pw,ph);if(a){x.globalCompositeOperation="source-atop";x.fillStyle=`rgba(26,8,6,${a})`;x.fillRect(0,0,pw,ph)}return t},deep=tone(.46),mid=tone(.24),top=tone(0);
+ b.setTransform(D,0,0,D,0,0);const put=(t,x,y,w,h,fl)=>{if(fl){b.save();b.translate(x+w,0);b.scale(-1,1);b.drawImage(t,0,y,w,h);b.restore()}else b.drawImage(t,x,y,w,h);const i0=Math.max(0,Math.ceil(x/ST4)),i1=Math.min(n-1,Math.floor((x+w)/ST4));for(let i=i0;i<=i1;i++){let q=(i*ST4-x)/w;if(fl)q=1-q;const v=y+T[Math.max(0,Math.min(47,Math.floor(q*48)))]/100*h;if(v<hm[i])hm[i]=v}};
+ const it=[];for(let x=-bh*.6,i=0;x<W+bh*.3;i++){const h=bh*R(.86,1),w=asp*h;it.push([x,hh-h,w,h,i%3==1]);x+=w*.62}
+ // no gaps: the deepest popcorn fills everything under the outline
+ for(let x=-20;x<W;x+=pw/D*.7)b.drawImage(deep,0,ph*.42,pw,ph*.58,x,hh-bh*.62,pw/D,bh*.62);
+ it.forEach(([x,y,w,h,f],i)=>put(deep,x-w*.31,y-bh*(i%2?.17:.08),w,h,!f));it.forEach(([x,y,w,h,f],i)=>i%2&&put(mid,x,y-bh*.09,w,h,f));it.forEach(([x,y,w,h,f],i)=>put(top,x+(i%2?w*.04:0),y+(i%2?bh*.1:0),w,h,f));
+ // loose popcorn that is already lying there. Each piece rolls to the lowest of a few places, so it lies like a heap and not like a tower
+ const m=S.rad.reduce((a,b)=>a+b,0)/S.rad.length,bs=kr/m,free=narrow()?11:Math.round(Math.max(22,Math.min(44,W/34))),lie=[],rest=(x,r)=>{let v=1e9;for(let j=Math.max(0,Math.floor((x-r*.7)/ST4));j<=Math.min(n-1,Math.ceil((x+r*.7)/ST4));j++){const d=(j*ST4-x)/r;v=Math.min(v,hm[j]-Math.sqrt(1-d*d*.98)*r*.72+r*.2)}return v};
+ for(let k=0;k<free;k++){const i=k%S.cut.length,r=S.rad[i]*bs*.95;let x=0,y=-1;for(let q=0;q<(narrow()?5:3);q++){const u=k%5<2?pk.x+(Math.random()+Math.random()-1)*W*.36:W*Math.random(),v=rest(u,r);if(v>y){x=u;y=v}}if(!narrow()&&x<W*.5&&y<hh-bh-kr*.2)continue;y=Math.max(r,y);lie.push({x,y,r,i,a:R(0,6.28)});for(let j=Math.max(0,Math.floor((x-r)/ST4));j<=Math.min(n-1,Math.ceil((x+r)/ST4));j++){const d=(j*ST4-x)/r,v=y-Math.sqrt(Math.max(0,1-d*d))*r*.72;if(v<hm[j])hm[j]=v}}
+ // between the loose pieces you see more popcorn, never the background
+ {b.save();b.beginPath();b.moveTo(0,hh);for(let i=0;i<n;i++)b.lineTo(i*ST4,Math.min(hh,hm[i]+kr*.62));b.lineTo(W+8,hh);b.closePath();b.clip();b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation="destination-over";for(let y=c.height-ph*.5;y>-ph*.6;y-=ph*.46)for(let x=-pw*(((y/ph*7)|0)%2?.2:.6);x<c.width;x+=pw*.7)b.drawImage(deep,0,ph*.45,pw,ph*.5,x,y,pw,ph*.5);b.restore()}
+ lie.sort((p,q)=>p.y-q.y);for(const o of lie){b.globalAlpha=.42;b.drawImage(SH,o.x-o.r*1.05,o.y-o.r*.2,o.r*2.2,o.r*1.4);b.globalAlpha=1;piece(b,S,o.i,o.x,o.y,o.a,bs)}
+ for(let q=0;q<3;q++)for(let i=1;i<n-1;i++)hm[i]=(hm[i-1]+hm[i]*2+hm[i+1])/4;
+ L.bed=c;L.key=key;L.hm=hm;L.y=H-hh+16;L.kr=kr;L.bs=bs;L.sp=null;if(!c.parentNode)$("#beds").append(c);return L}
+function piece(c,S,i,x,y,a,k){const [sx,sw,sh]=S.cut[i];c.save();c.translate(x,y);c.rotate(a);c.drawImage(S.im,sx,0,sw,sh,-sw*k/2,-sh*k/2,sw*k,sh*k);c.restore()}
+function showBed(s){const L=bedOf(s);if(!L)return;$$("#beds .on").forEach(e=>e!==L.bed&&e.classList.remove("on"));void L.bed.offsetWidth;L.bed.classList.add("on");floor=L;KR=L.kr}
+const floorAt=x=>floor?floor.y+floor.hm[Math.max(0,Math.min(floor.hm.length-1,Math.round(x/ST4)))]:H+400;
+function layout(){const w=hero.clientWidth,h=hero.clientHeight,d=Math.min(devicePixelRatio||1,w>900?1.5:2);if(!w||w===W&&h===H&&d===DPR&&g)return;W=w;H=h;DPR=d;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);g=cv.getContext("2d");
+ // the packet: right of the words on a laptop, under them on a phone
+ pk.h=narrow()?Math.min(H*.36,W*.8):Math.min(H*.64,W*.4);pk.w=pk.h/PKR;pk.x=narrow()?W*.5:W*.7;pk.y=H-bedH()*(narrow()?.42:.36)-pk.h*.5;
+ for(const [k,v] of [["--pw",pk.w],["--ph",pk.h],["--px",pk.x-pk.w/2],["--py",pk.y-pk.h/2],["--k",Math.round(pk.w*.33)]])hero.style.setProperty(k,v+"px");if(CUR)showBed(CUR)}
+// ---- the popcorn that flies ----
+const burst=()=>narrow()?9:Math.round(Math.max(18,Math.min(28,W/52)));
+function spawn(x,y,vx,vy){const L=floor;if(!CUR||!L||LAY[CUR]!==L)return;const S=SPR[CUR],i=Math.floor(Math.random()*S.cut.length);
+ // each piece is drawn once at its final size, so moving it costs almost nothing
+ if(!L.sp)L.sp=S.cut.map(([sx,w,h])=>{const k=L.bs*DPR,c=document.createElement("canvas");c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);c.getContext("2d").drawImage(S.im,sx,0,w,h,0,0,c.width,c.height);return c});
+ bodies.push({x,y,vx,vy,a:R(0,6.28),va:R(-.24,.24),r:S.rad[i]*L.bs*.95,c:L.sp[i],still:0,z:false,out:0,t:performance.now()})}
+function step(){const n=bodies.length,now0=performance.now()-1500;for(const b of bodies){if(b.z)continue;b.vy+=GRAV;b.vx*=.995;b.x+=b.vx;b.y+=b.vy;b.a+=b.va;b.va*=.95;b.s=0}
+ for(let q=0;q<2;q++)for(let i=0;i<n;i++){const a=bodies[i];if(a.out)continue;for(let j=i+1;j<n;j++){const b=bodies[j];if(a.z&&b.z||b.out)continue;const rr=(a.r+b.r)*.86,dx=b.x-a.x;if(dx>rr||dx<-rr)continue;const dy=b.y-a.y;if(dy>rr||dy<-rr)continue;const d2=dx*dx+dy*dy;if(d2>=rr*rr||!d2)continue;
+  const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,ov=rr-d,wa=a.z?0:1,wb=b.z?0:1,ws=wa+wb;a.x-=nx*ov*wa/ws;a.y-=ny*ov*wa/ws;b.x+=nx*ov*wb/ws;b.y+=ny*ov*wb/ws;if(ny>.35)a.s++;else if(ny<-.35)b.s++;
+  const rx=b.vx-a.vx,ry=b.vy-a.vy,vn=rx*nx+ry*ny;if(vn<0){const J=-(1+REST)*vn/ws,vt=ry*nx-rx*ny,f=vt*.35/ws;a.vx-=J*nx*wa+f*ny*wa;a.vy-=J*ny*wa-f*nx*wa;b.vx+=J*nx*wb+f*ny*wb;b.vy+=J*ny*wb-f*nx*wb;a.va+=vt*.003*wa;b.va-=vt*.003*wb;if(vn<-4.5){if(b.z){b.z=false;b.still=0;b.t=now0}if(a.z){a.z=false;a.still=0;a.t=now0}}}}}
+ const now=performance.now();for(const b of bodies){if(b.z)continue;const age=now-b.t;if(age>2300&&b.s)b.vx*=.7;if(age>3400&&b.s||age>6000){b.z=true;b.vx=b.vy=b.va=0;continue}const fy=floorAt(b.x)-b.r*.5;if(b.y>fy){b.y=fy;const sl=(floorAt(b.x+6)-floorAt(b.x-6))/12;b.vy=b.vy>2.5?-b.vy*REST:0;b.vx=b.vx*.82+sl*.4;b.va=b.va*.5+b.vx/b.r*.2;b.s++}
+  if(b.x<b.r*.5){b.x=b.r*.5;b.vx=Math.abs(b.vx)*.5}if(b.x>W-b.r*.5){b.x=W-b.r*.5;b.vx=-Math.abs(b.vx)*.5}if(b.s){b.vx*=.965;b.va*=.8}b.va=Math.max(-.3,Math.min(.3,b.va));
+  if(Math.abs(b.vx)+Math.abs(b.vy)<(b.s?.62:.22)&&Math.abs(b.va)<.04){if(++b.still>(b.s?14:40)){b.z=true;b.vx=b.vy=b.va=0}}else b.still=0}}
+function draw(){const now=performance.now();g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);if(!bodies.length)return;bodies.sort((a,b)=>a.y-b.y);
+ for(const b of bodies){const o=b.out?1-(now-b.out)/110:1;if(o<=0){b.dead=1;continue}const near=1-Math.min(1,Math.max(0,floorAt(b.x)-b.y-b.r)/220);if(near>0){g.globalAlpha=.42*near*o;g.drawImage(SH,b.x-b.r*1.05,b.y-b.r*.2,b.r*2.2,b.r*1.4)}
+  g.globalAlpha=o;const c=Math.cos(b.a)*DPR,s=Math.sin(b.a)*DPR;g.setTransform(c,s,-s,c,b.x*DPR,b.y*DPR);g.drawImage(b.c,-b.c.width/DPR/2,-b.c.height/DPR/2,b.c.width/DPR,b.c.height/DPR);g.setTransform(DPR,0,0,DPR,0,0)}g.globalAlpha=1;bodies=bodies.filter(b=>!b.dead&&b.y<H+200)}
+function wakeNear(x,y,rad,f){let any=false;for(const b of bodies){if(b.out)continue;const dx=b.x-x,dy=b.y-y,d=Math.hypot(dx,dy);if(d<rad){b.z=false;b.still=0;b.t=performance.now();const k=(1-d/rad)*f;b.vx+=dx/(d||1)*k;b.vy+=dy/(d||1)*k-k*.3;b.va+=R(-.03,.03);any=true}}if(any)wake()}
+let restF=0; // while you rest in space, a few pictures a second are enough; the first move brings the full speed back at once
+function wake(){if(restF){clearTimeout(restF);restF=0;lastT=performance.now();requestAnimationFrame(loop)}else if(!running&&!calm){running=true;lastT=performance.now();requestAnimationFrame(loop)}}
+function loop(t){if(!homeOn()){running=false;return}const dt=Math.min(50,Math.max(0,t-lastT));lastT=t;
+ if(scene===0){const rest=SPC.frame(t,dt);if(rest)restF=setTimeout(()=>{restF=0;requestAnimationFrame(loop)},90);else requestAnimationFrame(loop);return}
+ if(pourN>0){const sx=W/1440+.45;for(let k=0;k<4&&pourN>0;k++,pourN--)spawn(pk.x+R(-pk.w*.3,pk.w*.3),pk.y-pk.h*.42,R(-10,7)*sx,-R(12,20)*(H/800+.25))}
+ for(let n=dt>26?2:1;n>0;n--)step();draw();
+ if(pourN>0||bodies.some(b=>!b.z||b.out))requestAnimationFrame(loop);else running=false}
+// a handful flies straight at you
+function flyAt(s){if(!Element.prototype.animate)return;const box=$("#fly");for(let k=0;k<(narrow()?4:6);k++){const i=new Image();i.alt="";i.src=`img/ui/${s}-big.webp`;const w=KR*2.2;i.style.cssText=`left:${pk.x-w/2}px;top:${pk.y-pk.h*.5}px;width:${w}px`;box.append(i);const tx=W*R(-.62,.36),ty=H*R(-.42,.34),z=R(3.4,6),r=R(-160,160);
+  i.animate([{transform:"scale(.5)",opacity:0},{transform:`translate(${tx*.22}px,${-H*.16}px) scale(1) rotate(${r*.3}deg)`,opacity:1,offset:.25},{transform:`translate(${tx*.7}px,${ty*.55}px) scale(${z*.55}) rotate(${r*.7}deg)`,opacity:.9,offset:.7},{transform:`translate(${tx}px,${ty}px) scale(${z}) rotate(${r}deg)`,opacity:0}],{duration:R(520,760),delay:k*36,easing:"cubic-bezier(.4,.1,.8,.6)",fill:"both"}).onfinish=()=>i.remove()}}
+function settled(){const n=burst();for(let i=0;i<n;i++)spawn(W*R(.05,.95),R(-H,0),0,0);for(let s=0;s<700;s++)step();bodies.forEach(b=>{b.z=true;b.vx=b.vy=b.va=0});draw()}
+function retext(el,t,how="hop"){el.textContent=t;delete el.dataset.j;jumpy(el);el.classList.remove("hop","popl");if(how){void el.offsetWidth;el.classList.add(how)}}
 // ---------- the opening: far out in space ----------
 // One long flight: scrolling, swiping or the arrow keys move it, "come closer" flies it by itself, "skip the trip" jumps to the popcorn.
-const SPC=(()=>{const cv=$("#sky"),x=cv.getContext("2d"),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,END=66;
- let p=0,t=0,vel=0,ride=false,cam0=0,held=0,still=0,seen=false,w=0,h=0,SKY=null,pack=null,inside=null,WORLD=[];
+const SPC=(()=>{const cv=$("#sky"),x=cv.getContext("2d"),bk=$("#skyb"),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,END=66;
+ let p=0,t=0,vel=0,ride=false,cam0=0,held=0,still=0,seen=false,w=0,h=0,skyD=0,pack=null,inside=null,WORLD=[],far="";const CAPS={};
  const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let a=Math.imul(s^s>>>15,1|s);a=a+Math.imul(a^a>>>7,61|a)^a;return((a^a>>>14)>>>0)/4294967296},r=rnd(4),pic=u=>{const i=new Image();i.src=u;return i};
- const stars=Array.from({length:520},()=>({x:(r()-.5)*9,y:(r()-.5)*9,z:r()*74,s:.4+r()*1.5,c:r()<.18?"#FFD79A":r()<.3?"#FFB7A8":"#FFF6E8"}));
+ // stars in three colours, drawn one colour at a time
+ const TINT=["#FFF6E8","#FFD79A","#FFB7A8"],stars=TINT.map((_,k)=>Array.from({length:[190,50,34][k]},()=>({x:(r()-.5)*9,y:(r()-.5)*9,z:r()*74})));
  // popcorn, lit like planets: the sun is on the upper left, the other side is night
  const LIST=[["caramel-krisp",.02,.62,28.6,2.35,"255,176,84"],["matcha",-.42,.40,47.6,2.2,"176,214,120"],["crunchy-litchi",-1,-.55,33,1.3,"255,140,124"],["blueberry",1.05,-.35,36,1.25,"232,176,206"],["sriracha-spice",-1,.75,39.5,1.3,"255,104,50"],["confetti",.95,.8,42.5,1.25,"255,120,96"],["cheddar-cheese",1.05,-.3,51,1.15,"255,214,80"],["double-choco-fudge",-1.1,-.2,53.4,1.15,"255,226,180"],["chilli-caramel",.9,.9,55.6,1.05,"255,170,90"],["garlic-cheese",-.9,-.9,57.6,1.05,"255,168,60"],["cheesy-sriracha",.9,-.9,59.4,1.05,"255,170,96"]];
  function load(){if(pack)return;pack=pic("img/space/packet.webp");inside=pic("img/space/inside.webp");WORLD=LIST.map(([k,X,Y,z,s,gl],i)=>({k,x:X,y:Y,z,s,gl,a:i*.7,t:null,im:pic(k=="caramel-krisp"?"img/space/caramel.webp":k=="matcha"?"img/space/matcha.webp":`img/ui/${k}-big.webp`)})).sort((a,b)=>b.z-a.z);if(calm)for(const i of [pack,...WORLD.map(o=>o.im)])i.onload=()=>scene===0&&draw(performance.now())}
- function ball(o){if(o.t||!loaded(o.im))return o.t;const n=460,c=document.createElement("canvas");c.width=c.height=n;const g=c.getContext("2d"),k=n/Math.max(o.im.naturalWidth,o.im.naturalHeight),W=o.im.naturalWidth*k,H=o.im.naturalHeight*k;g.drawImage(o.im,(n-W)/2,(n-H)/2,W,H);g.globalCompositeOperation="source-atop";const q=g.createRadialGradient(n*.28,n*.22,n*.05,n*.42,n*.40,n*.66);q.addColorStop(0,"rgba(255,240,214,.20)");q.addColorStop(.34,"rgba(20,4,10,.10)");q.addColorStop(.66,"rgba(14,3,9,.72)");q.addColorStop(1,"rgba(6,1,5,.97)");g.fillStyle=q;g.fillRect(0,0,n,n);return o.t=c}
- // the sky itself: a dusty band of stars, painted once
- function sky(){const D=Math.round(Math.hypot(w,h)*1.1);if(SKY&&SKY.width==D)return SKY;SKY=document.createElement("canvas");SKY.width=SKY.height=D;const g=SKY.getContext("2d"),q=rnd(21),n=()=>(q()+q()+q()-1.5)/1.5,cl=[[255,120,96,.10],[255,176,96,.10],[190,60,110,.13],[110,40,120,.12]];g.translate(D/2,D/2);g.rotate(-.62);
-  for(let i=0;i<70;i++){const a=n()*D*.52,b=n()*D*.13,rr=D*(.05+q()*.13),c=cl[i%4],e=g.createRadialGradient(a,b,0,a,b,rr);e.addColorStop(0,`rgba(${c[0]},${c[1]},${c[2]},${c[3]*.55})`);e.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=e;g.fillRect(a-rr,b-rr,2*rr,2*rr)}
-  for(let i=0;i<2600;i++){const band=i<1900,a=(q()-.5)*D*1.05,b=band?n()*D*.17:(q()-.5)*D*1.05,z=q()<.05?1.5:q()<.3?.95:.55;g.fillStyle=`rgba(${q()<.3?"255,206,160":"255,244,232"},${.25+q()*.7})`;g.fillRect(a,b,z,z)}
-  for(let i=0;i<60;i++){const a=n()*D*.5,b=n()*D*.045+Math.sin(a/D*9)*D*.02,rr=D*(.015+q()*.05),e=g.createRadialGradient(a,b,0,a,b,rr);e.addColorStop(0,"rgba(10,2,8,.20)");e.addColorStop(1,"rgba(10,2,8,0)");g.fillStyle=e;g.fillRect(a-rr,b-rr,2*rr,2*rr)}return SKY}
+ // each planet with its light, its night side and its glow is painted once
+ function ball(o){if(o.t||!loaded(o.im))return o.t;const n=o.s>2?420:240,G=n*1.8,c=document.createElement("canvas"),d=document.createElement("canvas");d.width=d.height=n;const g=d.getContext("2d"),k=n/Math.max(o.im.naturalWidth,o.im.naturalHeight),W=o.im.naturalWidth*k,H=o.im.naturalHeight*k;g.drawImage(o.im,(n-W)/2,(n-H)/2,W,H);g.globalCompositeOperation="source-atop";const q=g.createRadialGradient(n*.28,n*.22,n*.05,n*.42,n*.40,n*.66);q.addColorStop(0,"rgba(255,240,214,.20)");q.addColorStop(.34,"rgba(20,4,10,.10)");q.addColorStop(.66,"rgba(14,3,9,.72)");q.addColorStop(1,"rgba(6,1,5,.97)");g.fillStyle=q;g.fillRect(0,0,n,n);
+  c.width=c.height=G;const e=c.getContext("2d"),gl=e.createRadialGradient(G/2-n*.12,G/2-n*.12,n*.3,G/2-n*.08,G/2-n*.08,n*.72);gl.addColorStop(0,`rgba(${o.gl},.55)`);gl.addColorStop(1,`rgba(${o.gl},0)`);e.fillStyle=gl;e.fillRect(0,0,G,G);e.drawImage(d,(G-n)/2,(G-n)/2);return o.t=c}
+ // the sky itself: a dusty band of stars, painted once on its own layer
+ function sky(){const D=Math.round(Math.hypot(w,h)*1.1);if(skyD===D)return;skyD=D;bk.width=bk.height=D;bk.style.width=bk.style.height=D+"px";const g=bk.getContext("2d"),q=rnd(21),n=()=>(q()+q()+q()-1.5)/1.5,cl=[[255,120,96,.10],[255,176,96,.10],[190,60,110,.13],[110,40,120,.12]];g.translate(D/2,D/2);g.rotate(-.62);
+  for(let i=0;i<46;i++){const a=n()*D*.52,b=n()*D*.13,rr=D*(.06+q()*.14),c=cl[i%4],e=g.createRadialGradient(a,b,0,a,b,rr);e.addColorStop(0,`rgba(${c[0]},${c[1]},${c[2]},${c[3]*.75})`);e.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=e;g.fillRect(a-rr,b-rr,2*rr,2*rr)}
+  for(let i=0;i<2000;i++){const band=i<1450,a=(q()-.5)*D*1.05,b=band?n()*D*.17:(q()-.5)*D*1.05,z=q()<.05?1.5:q()<.3?.95:.55;g.fillStyle=`rgba(${q()<.3?"255,206,160":"255,244,232"},${.25+q()*.7})`;g.fillRect(a,b,z,z)}
+  for(let i=0;i<36;i++){const a=n()*D*.5,b=n()*D*.045+Math.sin(a/D*9)*D*.02,rr=D*(.02+q()*.05),e=g.createRadialGradient(a,b,0,a,b,rr);e.addColorStop(0,"rgba(10,2,8,.24)");e.addColorStop(1,"rgba(10,2,8,0)");g.fillStyle=e;g.fillRect(a-rr,b-rr,2*rr,2*rr)}}
  const dist=v=>{const m=4.2e12*Math.pow(10,-14.1*Math.pow(v,1.12));return m>2000?Math.round(m/1000).toLocaleString("en-IN")+" km":m>1?Math.round(m).toLocaleString("en-IN")+" m":Math.max(0,Math.round(m*100))+" cm"};
- // words that come and go: from, full, still full, gone
- function cap(sel,a,b,c,d){const e=$(sel),o=p<b?seg(p,a,b):1-seg(p,c,d);e.style.opacity=o;e.style.transform=`translateY(${(p<b?1-ez(seg(p,a,b)):-ez(seg(p,c,d)))*26}px)`}
- function draw(now,dt=16.7){w=hero.clientWidth;h=hero.clientHeight;const d=Math.min(2,devicePixelRatio||1);if(cv.width!=Math.round(w*d)||cv.height!=Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}x.setTransform(d,0,0,d,0,0);
+ // words that come and go: from, full, still full, gone. The page is only touched when something changes
+ function cap(id,a,b,c,d){const o=p<b?seg(p,a,b):1-seg(p,c,d),k=Math.round(o*50);if(CAPS[id]===k)return;CAPS[id]=k;const e=$(id);e.style.opacity=o;e.style.transform=`translateY(${(p<b?1-ez(seg(p,a,b)):-ez(seg(p,c,d)))*26}px)`}
+ function draw(now,dt=16.7){const d=DPR;if(cv.width!=Math.round(w*d)||cv.height!=Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}sky();x.setTransform(d,0,0,d,0,0);
   const f=Math.min(w,h*.75)*1.12,zp=seg(p,0,.8),cam=zp<1?mix(0,END-1.02,1-Math.pow(1-zp,1.75)):END-1.02,sp=Math.min(.5,Math.abs(cam-cam0)/Math.max(4,dt)*28),wide=w>h;cam0=cam;x.clearRect(0,0,w,h);const sway=calm?0:Math.sin(now/2600)*.03,cy=h*(w>h*1.05?.56:.5);
-  {const S=sky(),k=mix(1,1.7,zp),D=S.width*k;x.globalAlpha=1-seg(p,.7,.84)*.6;x.drawImage(S,w/2-D/2+sway*60,cy-D/2,D,D);x.globalAlpha=1}
-  x.lineCap="round";for(const s of stars){let z=s.z-cam;while(z<.2)z+=74;const k=f/z,sx=w/2+(s.x+sway)*k*.55,sy=cy+s.y*k*.55;if(sx<-60||sx>w+60||sy<-60||sy>h+60)continue;x.globalAlpha=clamp((74-z)/22)*(.45+.55*Math.abs(Math.sin(now/900+s.x*9)));const k2=f/(z+sp*2.6+.02);x.strokeStyle=s.c;x.lineWidth=clamp(s.s*2.2/Math.sqrt(z),.7,3.4);x.beginPath();x.moveTo(sx,sy);x.lineTo(w/2+(s.x+sway)*k2*.55+.01,cy+s.y*k2*.55);x.stroke()}x.globalAlpha=1;
+  bk.style.transform=`translate(${(w-skyD)/2+sway*60}px,${cy-skyD/2}px) scale(${mix(1,1.7,zp).toFixed(4)})`;bk.style.opacity=1-seg(p,.7,.84)*.6;
+  x.lineCap="round";const ax=w/2,kx=f*.55;stars.forEach((L,k)=>{x.strokeStyle=TINT[k];for(const near of [0,1]){x.beginPath();let any=0;for(const s of L){let z=s.z-cam;while(z<.2)z+=74;if((z<16)!=near)continue;const q=kx/z,sx=ax+(s.x+sway)*q,sy=cy+s.y*q;if(sx<-60||sx>w+60||sy<-60||sy>h+60)continue;const q2=kx/(z+sp*2.6+.02);x.moveTo(sx,sy);x.lineTo(ax+(s.x+sway)*q2+.01,cy+s.y*q2);any=1}if(any){x.lineWidth=near?2.1:1;x.globalAlpha=near?.9:.55+.2*Math.sin(now/700+k*2);x.stroke()}}});x.globalAlpha=1;
   const near=END-cam,packet=()=>{if(!loaded(pack))return null;const k=f/near*1.02,ph=k*1.02,pw=ph*pack.naturalWidth/pack.naturalHeight,px=w/2-pw/2+sway*k*.4,py=cy-ph*.56,tw=.6+.4*Math.sin(now/260);
-   if(near>8){const g=x.createRadialGradient(w/2,cy,0,w/2,cy,18+ph*1.6);g.addColorStop(0,`rgba(255,214,150,${.75*tw*seg(near,8,30)+.2})`);g.addColorStop(1,"rgba(255,190,110,0)");x.fillStyle=g;x.fillRect(w/2-300,cy-300,600,600)}
+   if(near>8){const g=x.createRadialGradient(w/2,cy,0,w/2,cy,18+ph*1.6);g.addColorStop(0,`rgba(255,214,150,${.75*tw*seg(near,8,30)+.2})`);g.addColorStop(1,"rgba(255,190,110,0)");x.fillStyle=g;const e=Math.min(300,18+ph*1.6);x.fillRect(w/2-e,cy-e,e*2,e*2)}
    x.save();x.translate(px+pw/2,py+ph/2);x.rotate(calm?0:Math.sin(now/1700)*.05*seg(near,1.4,6));x.drawImage(pack,-pw/2,-ph/2,pw,ph);x.restore();return{px,py,pw,ph}};
-  let box=null,done=false;for(const b of WORLD){if(!done&&b.z<END){box=packet();done=true}const z=b.z-cam;if(z<.42||z>46)continue;const im=ball(b);if(!im)continue;const k=f/z,dd=b.s*k*.62,sx=w/2+(b.x*(wide?1.5:1)+sway)*k*.62,sy=cy+b.y*k*.62;if(sx+dd<0||sx-dd>w||sy+dd<0||sy-dd>h)continue;
-   x.globalAlpha=clamp((46-z)/14)*clamp((z-.42)/.5);const gl=x.createRadialGradient(sx-dd*.12,sy-dd*.12,dd*.3,sx-dd*.08,sy-dd*.08,dd*.72);gl.addColorStop(0,`rgba(${b.gl},.55)`);gl.addColorStop(1,`rgba(${b.gl},0)`);x.fillStyle=gl;x.fillRect(sx-dd,sy-dd,dd*2,dd*2);x.save();x.translate(sx,sy);x.rotate(calm?0:Math.sin(b.a+now/6000)*.12);x.drawImage(im,-dd/2,-dd/2,dd,dd);x.restore();x.globalAlpha=1}
+  let box=null,done=false;for(const b of WORLD){if(!done&&b.z<END){box=packet();done=true}const z=b.z-cam;if(z<.42||z>46)continue;const im=ball(b);if(!im)continue;const k=f/z,dd=b.s*k*.62,sx=w/2+(b.x*(wide?1.5:1)+sway)*k*.62,sy=cy+b.y*k*.62,e=dd*.9;if(sx+e<0||sx-e>w||sy+e<0||sy-e>h)continue;
+   x.globalAlpha=clamp((46-z)/14)*clamp((z-.42)/.5);x.save();x.translate(sx,sy);x.rotate(calm?0:Math.sin(b.a+now/6000)*.12);x.drawImage(im,-e,-e,e*2,e*2);x.restore();x.globalAlpha=1}
   if(!done)box=packet();
   // through the window and into the popcorn
   const q=ez(seg(p,.80,.94));if(q>0&&box&&loaded(inside)){const a={x:box.px+box.pw*.108,y:box.py+box.ph*.503,w:box.pw*.78,h:box.ph*.166},mx=a.x+a.w/2,my=a.y+a.h/2,Zm=Math.max(w/a.w,h/a.h)*1.02,Z=Math.pow(Zm,q),ox=mix(mx,w/2,q),oy=mix(my,h/2,q);x.fillStyle="#0B0406";x.globalAlpha=seg(q,0,.2);x.fillRect(0,0,w,h);x.globalAlpha=1;x.save();x.translate(ox,oy);x.scale(Z,Z);x.drawImage(pack,box.px-mx,box.py-my,box.pw,box.ph);x.restore();
    const Wd=a.w*Z,Hd=a.h*Z,S=Math.max(w,h)*mix(.62,1.16,ez(q))*mix(1,1.05,seg(p,.94,1));x.save();x.beginPath();x.rect(ox-Wd/2,oy-Hd/2,Wd,Hd);x.clip();x.globalAlpha=seg(q,.04,.34);x.drawImage(inside,w/2-S/2,h/2-S/2,S,S);x.fillStyle=`rgba(24,6,10,${mix(0,.42,q)})`;x.fillRect(0,0,w,h);x.restore()}
-  $("#far").style.opacity=1-seg(p,.80,.86);$("#far b").textContent=dist(zp);
+  const o=1-seg(p,.80,.86),k=dist(zp);if(CAPS.o!==o)$("#far").style.opacity=CAPS.o=o;if(k!==far)$("#far b").textContent=far=k;
   cap("#c1",-1,-.5,.03,.08);cap("#c2",.135,.175,.215,.245);cap("#c3",.345,.385,.425,.455);cap("#c4",.545,.585,.655,.69);cap("#c5",.89,.94,2,3)}
- const leave=()=>{if(scene!==0)return;seen=true;ride=false;vel=0;ty0=null;lockT=performance.now()+700;setScene(2)};
+ const leave=()=>{if(scene!==0)return;seen=true;ride=false;vel=0;ty0=null;hush();setScene(2)};
  return{get seen(){return seen},leave,
-  reset(){p=t=vel=held=still=0;ride=false;load();$("#hint").classList.remove("away");draw(performance.now())},
+  reset(){p=t=vel=held=still=0;ride=false;w=hero.clientWidth;h=hero.clientHeight;load();$("#hint").classList.remove("away");draw(performance.now())},
+  size(){w=hero.clientWidth;h=hero.clientHeight;draw(performance.now())},
   // d is a share of the whole trip: 1 = all the way
-  push(d){if(calm){if(d>0)leave();return}if(p>.93&&d>0&&held>250){leave();return}if(d<0){ride=false}t=clamp(t+d);still=0},
-  fling(v){if(!calm)vel=clamp(v,-.0022,.0022)},
-  fly(){if(calm){leave();return}ride=true;t=Math.max(t,p+.01)},
-  frame(now,dt){const b=p;if(ride)t=Math.min(1,t+dt/8300);if(vel){t=clamp(t+vel*dt);vel*=Math.exp(-dt/300);if(Math.abs(vel)<1e-5)vel=0}p+=(t-p)*(1-Math.exp(-dt/120));if(Math.abs(t-p)<.0004)p=t;
-   still=Math.abs(p-b)>.0004||ride?0:still+dt;const n=$("#hint");n.classList.toggle("away",p>.84||(p>.02&&still<1300));if(p>.02&&still>1300)n.textContent="keep going ↓";else if(p<=.02)n.textContent="come closer ↓";
-   $("#skip").classList.toggle("away",p>.78);draw(now,dt);if(p>.985){held+=dt;if(held>1150)leave()}else held=0}}})();
+  push(d){if(calm){if(d>0)leave();return}if(p>.93&&d>0&&held>120){leave();return}if(d<0){ride=false}t=clamp(t+d);still=0;wake()},
+  fling(v){if(calm)return;vel=clamp(v,-.004,.004);if(v)wake()},
+  fly(){if(calm){leave();return}ride=true;t=Math.max(t,p+.01);still=0;wake()},
+  frame(now,dt){const b=p;if(ride)t=Math.min(1,t+dt/5600);if(vel){t=clamp(t+vel*dt);vel*=Math.exp(-dt/300);if(Math.abs(vel)<1e-5)vel=0}p+=(t-p)*(1-Math.exp(-dt/85));if(Math.abs(t-p)<.0004)p=t;
+   still=Math.abs(p-b)>.0004||ride?0:still+dt;const n=$("#hint"),aw=p>.84||(p>.02&&still<900),tx=p>.02?still>900?"keep going ↓":"":"come closer ↓";if(n.classList.contains("away")!==aw)n.classList.toggle("away",aw);if(tx&&n.textContent!==tx)n.textContent=tx;const sk=$("#skip"),s2=p>.78;if(sk.classList.contains("away")!==s2)sk.classList.toggle("away",s2);
+   draw(now,dt);if(p>.985){held+=dt;if(held>420)leave()}else held=0;return still>250&&p<.98&&!vel}}})();
 
-$("#count").innerHTML=ORDER.map(s=>`<i style="background-image:url(img/ui/${s}.webp)"></i>`).join("");
+$("#count").innerHTML=ORDER.map(s=>`<i style="background-image:url(img/ui/${s}.webp)"></i>`).join("");const DOTS=$$("#count i");
+// the paper colour behind a scene: the new colour fades in over the old one
+const PAP=$$("#paper i");let pap=0,papC="#060205";
+function paper(c){if(c===papC)return;const a=PAP[pap^=1],b=PAP[pap^1];b.style.cssText=`background:${papC};opacity:1;z-index:0`;a.style.cssText=`background:${c};opacity:0;z-index:1`;void a.offsetWidth;a.style.transition="opacity .13s linear";a.style.opacity=1;papC=c}
+const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:700}):setTimeout(f,60);
+// get the flavours ready one after another in the background, once the home story is opened
+let preOn=false;async function preload(){if(preOn)return;preOn=true;for(const s of ORDER){const L=make(s);await L.ready;await new Promise(r=>idle(()=>{if(W&&homeOn())bedOf(s);r()}));L.pk.querySelectorAll("img").forEach(i=>i.decode&&i.decode().catch(()=>{}))}}
 function setScene(i){
- if(i===scene)return;const prev=scene;scene=i;const f=i>=2?by[ORDER[i-2]]:null;
- if(!f)hero.classList.remove("dark");
- hero.dataset.s=i<2?0:"f";hero.style.backgroundColor=document.documentElement.style.backgroundColor=f?f.bg:"#060205";if(!f)hero.style.setProperty("--sink","#F6EAD3");
- $$("#count i").forEach((e,k)=>{e.classList.toggle("lit",!!f&&k<=i-2);e.classList.toggle("now",!!f&&k==i-2)});
- $("#hint").classList.remove("away");$("#hint").textContent=i<2?"come closer ↓":i<NS-1?"Next one ↓":`That was all ${ORDER.length} ↓`;
- // the old popcorn and heap fade away where they are while the colour changes
- bodies.forEach(b=>{b.drop=true;b.sleep=true;b.out=b.out||performance.now()});
- if(bed){oldBed={...bed,t0:performance.now()};bed=null}
- CUR=f?f.s:null;heightMap=null;fillIngs(null);
- const sc=$("#scopy");sc.classList.remove("in");
- const go=()=>{if(!f||CUR!==f.s)return;if(!AREADY[f.s]||!AREADY[f.s].done){assets(f.s).then(()=>{AREADY[f.s].done=1;go()});return}hero.style.setProperty("--sink",f.ink);fillIngs(f.s);setFlavourScale(f.s);buildBed(f.s);pkc.src=PACK[f.s].src;pko.src=OPEN[f.s].src;pk.slug=f.s;pk.vis=true;pk.burst=false;pk.t0=performance.now();
-  $("#skind").textContent=f.k=="sweet"?"Sweetened":"Savoury";retext($("#sname"),f.n.toLowerCase(),"popl");$("#snew").hidden=!f.x;$("#sdesc").textContent=f.d;const a=$("#slink");a.href="#"+f.s;a.setAttribute("aria-label",f.n+" details");const sb=$("#sbuy");sb.dataset.buy=f.s;sb.setAttribute("aria-label","Gimme "+f.n+", put it in my tub");$("#sprice").innerHTML=priceHTML(f);hero.classList.toggle("dark",isDark(f));crT=0;
-  requestAnimationFrame(()=>sc.classList.add("in"));
-  if(calm){pk.t0-=5000;pk.burst=true;settleInstantly();packFrame();draw()}}
- // between two flavours, hold an empty beat while the colour changes before the next packet arrives
- const hold=(prev>=2&&i>=2&&!calm)?HOLD:0,later=()=>hold?setTimeout(go,hold):go();
- if(pk.vis&&!calm){pk.ex=performance.now();pk.next=later}else{pk.vis=false;pk.ex=0;later()}
- if(i<2)SPC.reset();
+ if(i===scene)return;const prev=scene;scene=i;const f=i>=2?by[ORDER[i-2]]:null,now=performance.now(),quick=!!f&&prev>=2&&now-stepAt<330;stepAt=now;clearTimeout(restT);
+ paper(f?f.bg:"#060205");hero.dataset.s=f?"f":0;hero.classList.toggle("dark",!!f&&isDark(f));hero.classList.toggle("quick",quick);hero.style.setProperty("--sink",f?f.ink:"#F6EAD3");
+ DOTS.forEach((e,k)=>{e.classList.toggle("lit",!!f&&k<=i-2);e.classList.toggle("now",!!f&&k==i-2)});
+ const n=$("#hint");n.classList.remove("away");n.textContent=i<2?"come closer ↓":i<NS-1?"Next one ↓":`That was all ${ORDER.length} ↓`;
+ // the old scene leaves while the new one is already arriving
+ bodies.forEach(b=>{b.out=b.out||now});pourN=0;$$("#pks .on,#ing .on").forEach(e=>e.classList.remove("on"));CUR=f?f.s:null;floor=null;
+ if(f){const L=make(f.s);L.pk.classList.add("on");L.ig.classList.add("on");if(L.ok)showBed(f.s);
+  $("#skind").textContent=f.k=="sweet"?"Sweetened":"Savoury";retext($("#sname"),f.n.toLowerCase(),quick?"":"popl");$("#sdesc").textContent=f.d;const a=$("#slink");a.href="#"+f.s;a.setAttribute("aria-label",f.n+" details");const sb=$("#sbuy");sb.dataset.buy=f.s;sb.setAttribute("aria-label","Gimme "+f.n+", put it in my tub");$("#sprice").innerHTML=priceHTML(f);
+  const sc=$("#scopy");sc.classList.remove("in");void sc.offsetWidth;sc.classList.add("in");
+  for(const k of [i-1,i,i-3])if(ORDER[k])make(ORDER[k]);const nx=ORDER[i-1];if(nx)idle(()=>{if(W&&homeOn()&&LAY[nx].ok)bedOf(nx)});
+  // the moment it lands it bursts open; when you scroll on before that, nothing is wasted
+  if(calm){L.ready.then(()=>{if(CUR===f.s){bodies=[];settled()}})}
+  else restT=setTimeout(()=>{if(CUR!==f.s)return;pourN=burst();wake();if(!quick)flyAt(f.s);document.documentElement.style.backgroundColor=f.bg},quick?90:130)}
+ else{document.documentElement.style.backgroundColor="#060205";$$("#beds .on").forEach(e=>e.classList.remove("on"));SPC.reset()}
  syncLock();wake();
 }
-// one scroll, swipe or key press moves one scene; after the last flavour the page scrolls on as normal
 const homeOn=()=>$("#home").classList.contains("on");
 const isField=el=>el&&el.closest&&el.closest("input,textarea,select,[contenteditable]");
 document.addEventListener("selectstart",e=>{if(!isField(e.target))e.preventDefault()});
 document.addEventListener("copy",e=>{if(!isField(document.activeElement))e.preventDefault()});
 document.addEventListener("selectionchange",()=>{const sel=getSelection();if(sel&&sel.rangeCount&&!sel.isCollapsed&&!isField(document.activeElement))sel.removeAllRanges()});
-// jump to the very top without the page's smooth scrolling (works in every Safari)
-function jumpTop(){const r=document.documentElement;r.style.scrollBehavior="auto";scrollTo(0,0);r.style.scrollBehavior=""}
-function syncLock(){const on=homeOn()&&scene<NS-1,r=document.documentElement;r.classList.toggle("lockscroll",on);r.classList.toggle("instory",on)}
+function jumpTop(){scrollTo(0,0)}
+function syncLock(){const on=homeOn()&&scene<NS-1,r=document.documentElement;if(r.classList.contains("lockscroll")!==on){r.classList.toggle("lockscroll",on);r.classList.toggle("instory",on)}}
 addEventListener("scroll",()=>{if(homeOn()&&scene<NS-1&&scrollY>0)jumpTop()},{passive:true});
-const HOLD=0;let lockT=0,acc=0,lastW=0,heldW=false;
-function stepScene(d){const now=performance.now();if(now<lockT){acc=0;return true}const n=Math.max(minScene(),Math.min(NS-1,scene+d));if(n===scene)return false;lockT=now+(scene>=2&&n>=2&&!calm?650:500);acc=0;setScene(n);return true}
+// ---- scrolling through the flavours: one swipe is one flavour, at once, and nothing waits for an animation.
+// Swipe again and the next one is there. Only a very hard swipe, or fingers that keep moving, go on by themselves, one after one.
+// It always stops at the last flavour.
 const atTop=()=>scrollY<4;
 // the trip through space is one way: once you have landed, scrolling up stops at the first flavour
 const minScene=()=>scene>=2?2:scene;
 const wants=d=>homeOn()&&atTop()&&(d>0?scene<NS-1:scene>minScene());
-let lastAny=0,streamTop=false;
-addEventListener("wheel",e=>{if(!homeOn()||document.body.classList.contains("open"))return;const d=Math.sign(e.deltaY);if(!d)return;const now=performance.now();
- if(scene===0){e.preventDefault();lockT=now+450;const px=e.deltaY*(e.deltaMode==1?18:e.deltaMode==2?innerHeight:1);SPC.push(Math.max(-.05,Math.min(.05,px/2900)));return}
- if(now-lastAny>=160)streamTop=atTop();lastAny=now; // a new scroll gesture: did it start at the top of the page?
- if(!wants(d))return;
- if(d<0&&scene===NS-1&&!streamTop){e.preventDefault();return} // scrolling up from the end section stops on the last flavour; a fresh scroll goes back further
- e.preventDefault();const gap=now-lastW;lastW=now;
- if(now<lockT){acc=0;heldW=true;return}
- if(heldW&&gap<160){acc=0;return}heldW=false; // a trackpad's leftover glide never skips a flavour
- acc+=e.deltaY;if(Math.abs(acc)>80)stepScene(d)},{passive:false});
-let ty0=null,sy=0,sv=0,sT=0; // in space: last finger position, its speed and when
-let touchTop=false;const canStep=d=>wants(d)&&!(d<0&&scene===NS-1&&!touchTop);
-addEventListener("touchstart",e=>{if(document.body.classList.contains("open")){ty0=null;return}ty0=sy=e.touches[0].clientY;sv=0;sT=performance.now();touchTop=atTop();if(scene===0)SPC.fling(0)},{passive:true});
-addEventListener("touchmove",e=>{if(ty0==null)return;if(homeOn()&&scene===0){e.preventDefault();const y=e.touches[0].clientY,n=performance.now(),k=(sy-y)/(innerHeight*2.5);sv=sv*.6+k/Math.max(8,n-sT)*.4;sy=y;sT=n;SPC.push(k);return}const dy=ty0-e.touches[0].clientY,d=Math.sign(dy);if(homeOn()&&d&&canStep(d))e.preventDefault()},{passive:false});
-addEventListener("touchend",e=>{if(ty0==null)return;const dy=ty0-e.changedTouches[0].clientY;ty0=null;if(homeOn()&&scene===0){if(performance.now()-sT<90)SPC.fling(sv);return}if(homeOn()&&Math.abs(dy)>60&&canStep(Math.sign(dy)))stepScene(Math.sign(dy))});
-addEventListener("keydown",e=>{if(!homeOn()||document.body.classList.contains("open")||isField(e.target))return;const d=["ArrowDown","PageDown"," "].includes(e.key)?1:["ArrowUp","PageUp"].includes(e.key)?-1:0;if(d&&homeOn()&&scene===0){e.preventDefault();SPC.push(d*.09);return}if(d&&wants(d)){e.preventDefault();stepScene(d)}});
+function stepScene(d){const n=Math.max(minScene(),Math.min(NS-1,scene+d));if(n===scene)return false;setScene(n);return true}
+let acc=0,lastW=0,lastM=0,low=0,peak=0,ups=0,fresh=true,glide=false,wheelTop=false;
+const hush=()=>{acc=0;fresh=false;glide=true;peak=low=lastM=1e4;lastW=performance.now()}; // just landed: what is left of the swipe moves nothing
+addEventListener("wheel",e=>{if(!homeOn()||document.body.classList.contains("open")||e.ctrlKey)return;const px=e.deltaY*(e.deltaMode==1?18:e.deltaMode==2?innerHeight:1),d=Math.sign(px);if(!d)return;
+ const now=e.timeStamp||performance.now(),gap=now-lastW,m=Math.abs(px);
+ if(scene===0){e.preventDefault();lastW=now;SPC.push(Math.max(-.08,Math.min(.08,px/1500)));return}
+ // a new swipe: after a pause, in the other direction, or a fresh push while the old one is still gliding out.
+ // A mouse wheel sends equal, big steps: each one is a flavour. Fingers that keep moving speed up now and then, a glide only slows down
+ const notch=m>=50&&(m===lastM||gap>200&&m>=90),start=gap>200||(acc&&Math.sign(acc)!==d)||(low<peak*.8&&m>=low*2+14&&m>lastM&&now-stepAt>90);
+ ups=start?0:m>lastM+.5?ups+1:ups*.93;lastW=now;lastM=m;
+ if(start){acc=0;peak=low=m;fresh=true;glide=false;wheelTop=atTop()}else if(m>peak)peak=low=m;else low=Math.min(low,m); // low: how far the swipe has slowed down since its fastest moment
+ if(!wants(d)){if(glide&&homeOn()&&atTop())e.preventDefault();return} // the end of a swipe never throws you past the last flavour
+ if(d<0&&scene===NS-1&&!wheelTop){e.preventDefault();return} // coming up from the end section stops on the last flavour
+ e.preventDefault();acc+=px;const go=fresh||notch?14:ups>2?240:1500,since=now-stepAt;if(Math.abs(acc)>=go&&since>=(fresh?50:notch?70:200)){acc=0;fresh=false;glide=true;stepScene(d)}},{passive:false});
+let ty0=null,sy=0,sv=0,sT=0,tS=0,touchTop=false,first=true;const canStep=d=>wants(d)&&!(d<0&&scene===NS-1&&!touchTop);
+addEventListener("touchstart",e=>{if(document.body.classList.contains("open")){ty0=null;return}ty0=sy=e.touches[0].clientY;sv=0;first=true;sT=tS=e.timeStamp;touchTop=atTop();if(scene===0)SPC.fling(0)},{passive:true});
+addEventListener("touchmove",e=>{if(ty0==null||!homeOn())return;const y=e.touches[0].clientY,n=e.timeStamp;if(scene===0){e.preventDefault();const k=(sy-y)/(innerHeight*1.5);sv=sv*.6+k/Math.max(8,n-sT)*.4;sy=y;sT=n;SPC.push(k);return}
+ const dy=ty0-y,d=Math.sign(dy);if(!d)return;if(canStep(d)){e.preventDefault();if(Math.abs(dy)>(first?22:Math.max(150,innerHeight*.26))&&n-stepAt>(first?50:200)&&(first||n-tS>600)){first=false;ty0=y;stepScene(d)}}else if(!first&&atTop()&&e.cancelable)e.preventDefault()},{passive:false});
+addEventListener("touchend",e=>{if(ty0==null)return;ty0=null;if(homeOn()&&scene===0&&e.timeStamp-sT<90)SPC.fling(sv)});
+addEventListener("keydown",e=>{if(!homeOn()||document.body.classList.contains("open")||isField(e.target))return;const d=["ArrowDown","PageDown"," "].includes(e.key)?1:["ArrowUp","PageUp"].includes(e.key)?-1:0;if(!d)return;if(scene===0){e.preventDefault();SPC.push(d*.14);return}if(wants(d)){e.preventDefault();if(performance.now()-stepAt>90)stepScene(d)}});
 $("#skip").addEventListener("click",()=>SPC.leave());
 $("#hint").addEventListener("click",()=>{if(scene===0)SPC.fly();else if(scene<NS-1)stepScene(1);else $(".aim").scrollIntoView({behavior:"smooth"})});
 // pointer: your cursor shoves popcorn; a tap pops more
-hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(pointer){const v=Math.hypot(x-pointer.x,y-pointer.y);if(v>6)wakeNear(x,y,KR*2,Math.min(4,v*.2))}pointer={x,y}});
+hero.addEventListener("pointermove",e=>{if(!bodies.length)return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(pointer){const v=Math.hypot(x-pointer.x,y-pointer.y);if(v>6)wakeNear(x,y,KR*2,Math.min(4,v*.2))}pointer={x,y}});
 hero.addEventListener("pointerleave",()=>pointer=null);
-hero.addEventListener("pointerdown",e=>{if(e.target.closest("a,button")||!CUR||scene===0)return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- wakeNear(x,y,KR*4,6);for(let i=0;i<9;i++)spawn(x+R(-10,10),y+R(-10,10),R(-6,6),R(-12,-5));
- // every tap pops a fresh burst; to keep the heap from climbing, the oldest popcorn already resting on it fades out quietly
- const now=performance.now(),live=bodies.filter(b=>!b.drop&&!b.out),extra=live.length-Math.round(MAX*.75);
- if(extra>0)live.filter(b=>b.sleep).sort((a,b)=>a.born-b.born).slice(0,extra).forEach(b=>b.out=now);
- wake()});
+hero.addEventListener("pointerdown",e=>{if(e.target.closest("a,button")||!CUR||scene===0||calm)return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,now=performance.now();
+ wakeNear(x,y,KR*4,6);for(let i=0;i<8;i++)spawn(x+R(-10,10),y+R(-10,10),R(-6,6),R(-12,-5));
+ // every tap pops a fresh burst; the oldest popcorn leaves, so the heap never climbs
+ bodies.filter(b=>!b.out).sort((a,b)=>a.t-b.t).slice(0,Math.max(0,bodies.length-burst()*1.5)).forEach(b=>b.out=now);wake()});
 // ---------- popcorn that flies out of flavour pages (overlay) ----------
 const fx=$("#fx"),xg=fx.getContext("2d");let parts=[],fxOn=false;
-function fxSize(){const d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d;fx.height=innerHeight*d;xg.setTransform(d,0,0,d,0,0)}
+function fxSize(){const d=Math.min(devicePixelRatio||1,1.5);fx.width=innerWidth*d;fx.height=innerHeight*d;xg.setTransform(d,0,0,d,0,0)}
+function fxGo(){if(fxOn)return;fxOn=true;fx.style.display="block";requestAnimationFrame(fxLoop)}
 // popping always uses the same pieces as the flavour scenes
-function burstList(s){const S=SPR[s];if(S){bits(s);const l=S.ims.filter(loaded);if(l.length)return l}return allPieces()}
-function allPieces(){const l=[];for(const s of ORDER)for(const im of SPR[s].ims)if(loaded(im))l.push(im);return l}
-function fxBurst(x,y,n,list){if(calm||!list||!list.length)return;for(let i=0;i<n;i++){const id=list[Math.floor(Math.random()*list.length)];parts.push({x,y,vx:R(-7,7),vy:R(-16,-8),a:R(0,6),va:R(-.3,.3),r:R(13,22),im:id})}if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
+function burstList(s){const S=SPR[s];if(S){bits(s);if(loaded(S.im))return S.cut.map((c,i)=>[S,i])}return allPieces()}
+function allPieces(){const l=[];for(const s of ORDER){const S=SPR[s];if(loaded(S.im))S.cut.forEach((c,i)=>l.push([S,i]))}return l}
+function fxBurst(x,y,n,list){if(calm||!list||!list.length)return;for(let i=0;i<n;i++){const id=list[Math.floor(Math.random()*list.length)];parts.push({x,y,vx:R(-7,7),vy:R(-16,-8),a:R(0,6),va:R(-.3,.3),r:R(13,22),im:id})}fxGo()}
 // crumbs fly off a button when it is pressed
 const CRUMB=["#E9C98A","#C98A3C","#F6EAD3","#B9762B"];
-function crumbs(x,y,n=11){if(calm)return;for(let i=0;i<n;i++){const a=R(-2.95,-.2);parts.push({c:CRUMB[i%4],x:x+Math.cos(a)*14,y:y+Math.sin(a)*8,vx:Math.cos(a)*R(2,6.5),vy:Math.sin(a)*R(3,8),a:R(0,6),va:R(-.35,.35),s:R(3.5,8),t:performance.now()})}if(!fxOn){fxOn=true;requestAnimationFrame(fxLoop)}}
+function crumbs(x,y,n=11){if(calm)return;for(let i=0;i<n;i++){const a=R(-2.95,-.2);parts.push({c:CRUMB[i%4],x:x+Math.cos(a)*14,y:y+Math.sin(a)*8,vx:Math.cos(a)*R(2,6.5),vy:Math.sin(a)*R(3,8),a:R(0,6),va:R(-.35,.35),s:R(3.5,8),t:performance.now()})}fxGo()}
 function crumb(p){const o=1-(performance.now()-p.t)/760;if(o<=0){p.y=1e6;return}xg.save();xg.globalAlpha=Math.min(1,o*2);xg.translate(p.x,p.y);xg.rotate(p.a);xg.fillStyle=p.c;const s=p.s;xg.beginPath();xg.moveTo(-s*.5,-s*.32);xg.quadraticCurveTo(0,-s*.62,s*.5,-s*.22);xg.lineTo(s*.36,s*.42);xg.quadraticCurveTo(-s*.1,s*.56,-s*.46,s*.26);xg.closePath();xg.fill();xg.restore()}
 addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".btn,.tabs a,.szs button,.qn button,.tubb,.burger,.x");if(b&&!b.disabled&&e.clientX)crumbs(e.clientX,e.clientY)});
-function fxLoop(){xg.clearRect(0,0,innerWidth,innerHeight);for(const p of parts){p.vy+=.5;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.c?crumb(p):drawKernel(xg,{...p,fade:1})}parts=parts.filter(p=>p.y<innerHeight+60);if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;xg.clearRect(0,0,innerWidth,innerHeight)}}
+function fxLoop(){xg.clearRect(0,0,innerWidth,innerHeight);for(const p of parts){p.vy+=.5;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;if(p.c)crumb(p);else{const [S,i]=p.im;piece(xg,S,i,p.x,p.y,p.a,p.r/S.rad[i])}}parts=parts.filter(p=>p.y<innerHeight+60);if(parts.length)requestAnimationFrame(fxLoop);else{fxOn=false;xg.clearRect(0,0,innerWidth,innerHeight);fx.style.display="none"}}
 addEventListener("pointerdown",e=>{if(e.target.closest("#hero,a,button,.drawer,.gal,summary,#checkout,#thanks"))return;const fl=location.hash.slice(1);fxBurst(e.clientX,e.clientY,5,by[fl]?burstList(fl):allPieces())});
 
 // the popcorns on the big name jump when you touch them
@@ -1046,7 +958,7 @@ $(".gw").addEventListener("pointerdown",e=>{const i=e.target.closest("img:not(.n
 const STK=f=>`<span class="sti">50%<br>off</span>${f.x?'<span class="sti new">new</span>':""}`;
 const sizeLine=(s,ks)=>ks.length>1?`${SIZEL[ks[0]]}, or ${SIZEL[ks[1]]} for ${rupee(PRICES[s][ks[1]])}`:SIZEL[ks[0]];
 function panel(f){const el=document.createElement("article"),ks=sizesOf(f.s),p=PRICES[f.s][ks[0]];el.className="tile bite"+(isDark(f)?" dark":"");el.dataset.s=f.s;el.style.cssText=`--c:${f.bg};--i:${f.ink}`;
- el.innerHTML=`<a class="tp" href="#${f.s}" tabindex="-1" aria-hidden="true"><img alt="" src="img/card/${f.s}.webp${PV}" width="600" height="705" loading="lazy">${STK(f)}</a><div class="tx"><h2 class="d"><a href="#${f.s}">${f.n.toLowerCase()}</a></h2><p class="ln">${f.d}</p><p class="price"><b>${rupee(p)}</b> <s title="MRP">${rupee(p*2)}</s></p><p class="sz">${sizeLine(f.s,ks)}</p><button class="btn" type="button" data-buy="${f.s}" aria-label="Gimme ${f.n}, put it in my tub">Gimme</button></div>`;
+ el.innerHTML=`<a class="tp" href="#${f.s}" tabindex="-1" aria-hidden="true"><img alt="" src="img/card/${f.s}.webp${PV}" width="600" height="705" loading="lazy" decoding="async">${STK(f)}</a><div class="tx"><h2 class="d"><a href="#${f.s}">${f.n.toLowerCase()}</a></h2><p class="ln">${f.d}</p><p class="price"><b>${rupee(p)}</b> <s title="MRP">${rupee(p*2)}</s></p><p class="sz">${sizeLine(f.s,ks)}</p><button class="btn" type="button" data-buy="${f.s}" aria-label="Gimme ${f.n}, put it in my tub">Gimme</button></div>`;
  return el}
 
 // ---------- product page ----------
@@ -1149,10 +1061,7 @@ function product(f){const sec=$("#flavour");PP.f=f;PP.size=sizesOf(f.s)[0];PP.qt
  PP.io&&PP.io.disconnect();PP.io=new IntersectionObserver(es=>es.forEach(e=>$("#ppb").classList.toggle("on",!e.isIntersecting)),{rootMargin:"-70px 0px 0px 0px"});PP.io.observe(sec.querySelector(".act .btn"));
  sec.querySelectorAll(".jumpy").forEach(el=>{jumpy(el);el.classList.add("popl")});setTimeout(()=>bits(f.s),1200)}
 function setTheme(f){document.body.style.setProperty("--bg",f?f.bg:"#EFE3CD");document.body.style.setProperty("--ink",f?f.ink:"#6E1626")}
-// the first time a tile comes into view, a few of its popcorns pop out
-const tileIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;tileIO.unobserve(e.target);const s=e.target.dataset.s;bits(s);setTimeout(()=>{const r=e.target.querySelector(".tp").getBoundingClientRect();if(r.width&&r.top<innerHeight*.9&&r.bottom>0)fxBurst(r.left+r.width/2,r.top+r.height*.22,innerWidth<900?4:7,burstList(s))},420)}),{threshold:.35});
 $$(".list").forEach(l=>{const k=l.dataset.kind;F.filter(f=>k=="all"||f.k==k).forEach(f=>l.appendChild(panel(f)))});
-$$(".tile").forEach(t=>tileIO.observe(t));
 // menu
 $("#sw").innerHTML=F.filter(f=>f.k=="sweet").map(f=>`<a href="#${f.s}">${f.n}</a>`).join("")+`<a href="#sweetened">All sweetened</a>`;
 $("#sv").innerHTML=F.filter(f=>f.k=="savoury").map(f=>`<a href="#${f.s}">${f.n}</a>`).join("")+`<a href="#savoury">All savoury</a>`;
@@ -1162,7 +1071,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-close]")||e.tar
 
 // ---------- snow (the two Christmas flavours and the Christmas page) ----------
 const STORYSNOW=[],PAGESNOW=[];let snowLast=0;
-function snowFrame(c,w,h,arr){const now=performance.now(),dt=Math.min(50,now-(arr.t||now));arr.t=now;const n=Math.round(Math.min(150,w*h/8500));
+function snowFrame(c,w,h,arr){const now=performance.now(),dt=Math.min(50,now-(arr.t||now));arr.t=now;const n=Math.round(Math.min(80,w*h/15000));
  while(arr.length<n)arr.push({x:Math.random()*w,y:Math.random()*h,r:R(1,3.4),v:R(.3,1),s:R(0,6.28)});if(arr.length>n)arr.length=n;
  c.save();c.fillStyle="#fff";for(const f of arr){f.y+=f.v*dt/16;f.s+=.012*dt/16;f.x+=Math.sin(f.s)*.4;if(f.y>h+6){f.y=-6;f.x=Math.random()*w}if(f.x<-6)f.x=w+6;if(f.x>w+6)f.x=-6;
   c.globalAlpha=.3+.5*(f.r/3.4);c.beginPath();c.arc(f.x,f.y,f.r,0,6.283);c.fill()}c.restore()}
@@ -1302,7 +1211,7 @@ saveCart();
 // ---------- Christmas launch page ----------
 $("#xg").innerHTML=["matcha","confetti"].map(s=>{const f=by[s];return `<article class="xc bite${isDark(f)?" dark":""}" style="--c:${f.bg};--i:${f.ink}"><a class="tp" href="#${s}" tabindex="-1" aria-hidden="true"><img src="img/shop/m/${s}.webp${PV}" alt="" width="900" height="900" loading="lazy">${STK(f)}</a><div><div class="xn d">${f.n.toLowerCase()}</div><p>${f.d}</p><p class="price">${priceHTML(f)}</p><div class="btnrow"><button class="btn" type="button" data-buy="${s}" aria-label="Gimme ${f.n}, put it in my tub">Gimme</button><a class="btn ghost" href="#${s}">Details</a></div></div></article>`}).join("");
 let xRun=false;
-function xLoop(){if(!$("#christmas").classList.contains("on")){xRun=false;return}const c=$("#snow"),d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;
+function xLoop(){if(!$("#christmas").classList.contains("on")){xRun=false;return}const c=$("#snow"),d=1,w=c.clientWidth,h=c.clientHeight;
  if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);snowFrame(x,w,h,PAGESNOW);requestAnimationFrame(xLoop)}
 function xmasOn(){if(!xRun&&!calm){xRun=true;requestAnimationFrame(xLoop)}
  const h=$("#christmas .jumpy");if(h){h.classList.remove("hop");void h.offsetWidth;h.classList.add("hop")}}
@@ -1319,7 +1228,7 @@ function route(){let h=location.hash.slice(1)||"home";if(h=="new")h="christmas";
  setTheme(id=="flavour"?by[h]:["checkout","thanks"].includes(id)?{bg:"#F9F1E2",ink:"#5A1220"}:id=="christmas"?{bg:XM?"#163C2C":"#6E1626",ink:"#F6EAD3"}:null);
  if(id=="christmas")xmasOn();if(id=="checkout")checkoutOn();if(id=="thanks")thanks();
  $$(`#${id} .pagehead .jumpy`).forEach(el=>{el.classList.remove("hop");void el.offsetWidth;el.classList.add("hop")});
-  if(id=="home"){preload();requestAnimationFrame(()=>{layout();scene=-1;setScene(SPC.seen?2:0);wake()})} // the trip plays once per visit; after that, home starts at the popcorn
+  if(id=="home"){requestAnimationFrame(()=>{layout();scene=-1;bodies=[];setScene(SPC.seen?2:0);wake();preload()})} // the trip plays once per visit; after that, home starts at the popcorn
 }
 // a popcorn of the flavour you are going to rolls across the screen; browsers that can't do it just switch
 function roll(){const h=location.hash.slice(1),r=document.documentElement;if(calm||!document.startViewTransition||document.hidden){route();return}
@@ -1327,12 +1236,15 @@ function roll(){const h=location.hash.slice(1),r=document.documentElement;if(cal
  const t=document.startViewTransition(()=>route()),end=()=>{if(roll.t===t)r.classList.remove("rolling")};roll.t=t;t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}
 addEventListener("hashchange",roll);
 // have the rolling popcorn ready before the first tap
-const ahead=()=>ORDER.forEach(s=>{new Image().src=`img/ui/${s}-big.webp`});window.requestIdleCallback?requestIdleCallback(ahead,{timeout:4000}):setTimeout(ahead,2500);
+const ahead=()=>{for(const s of ORDER)new Image().src=`img/ui/${s}-big.webp`;for(const f of F)new Image().src=`img/card/${f.s}.webp${PV}`};if(document.readyState=="complete")idle(ahead);else addEventListener("load",()=>setTimeout(()=>idle(ahead),600));
+// the big photo of a flavour starts loading the moment you point at it or touch it
+const got=new Set(),soon=e=>{const a=e.target.closest&&e.target.closest("a[href^='#']"),s=a&&a.getAttribute("href").slice(1);if(s&&by[s]&&!got.has(s)){got.add(s);new Image().src=`img/shop/${s}-0.webp${PV}`}};addEventListener("pointerover",soon,{passive:true});addEventListener("touchstart",soon,{passive:true});
 // the top bar shrinks to a small logo while you scroll down and grows back as soon as you scroll up
-let barY=0;const bar=$("header");
-addEventListener("scroll",()=>{const y=scrollY,d=y-barY;if(y<120||document.body.classList.contains("open"))bar.classList.remove("small");else if(Math.abs(d)>7)bar.classList.toggle("small",d>0);if(Math.abs(d)>7||y<120)barY=y;bar.classList.toggle("veil",y>70&&!homeOn()&&$("footer").getBoundingClientRect().top>120)},{passive:true});
+let barY=0,barQ=false,footIn=false;const bar=$("header"),onOff=(c,v)=>{if(bar.classList.contains(c)!==v)bar.classList.toggle(c,v)};
+new IntersectionObserver(e=>{footIn=e[0].isIntersecting;$(".gw").classList.toggle("go",footIn)},{rootMargin:"0px 0px -100px 0px"}).observe($("footer"));
+addEventListener("scroll",()=>{if(barQ)return;barQ=true;requestAnimationFrame(()=>{barQ=false;const y=scrollY,d=y-barY;if(y<120||document.body.classList.contains("open"))onOff("small",false);else if(Math.abs(d)>7)onOff("small",d>0);if(Math.abs(d)>7||y<120)barY=y;onOff("veil",y>70&&!homeOn()&&!footIn)})},{passive:true});
 bar.addEventListener("focusin",e=>{if(e.target.closest("nav"))bar.classList.remove("small")});
-let rt;addEventListener("resize",()=>{fxSize();clearTimeout(rt);rt=setTimeout(()=>{if($("#home").classList.contains("on")){const oW=W,oH=H;layout();bodies.forEach(b=>{b.x*=W/oW;b.y+=H-oH;b.sleep=false;b.still=0});wake()}},150)});
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{fxSize();if(!homeOn())return;const a=W,b=H;layout();if(a!==W||b!==H){bodies=[];if(scene===0)SPC.size();else if(calm&&CUR)settled();else draw()}wake()},120)});
 fxSize();
 route();
 })();
