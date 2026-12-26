@@ -99,6 +99,7 @@ function priceOrder(body) {
   const method = body.delivery === "india" ? "india" : "campus";
   const d = CATALOG.delivery[method];
   if (!d) throw problem("We deliver only on campus for now.");
+  if (d.fee == null) throw problem("We confirm the delivery charge for your address on WhatsApp first. Please send the order there.");
   const shipping = d.freeAbove && subtotal >= d.freeAbove ? 0 : d.fee;
   const customer = readCustomer(body.customer || {}, method);
   return { lines, subtotal, shipping, total: subtotal + shipping, delivery: method, deliveryLabel: d.label, customer };
