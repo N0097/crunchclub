@@ -873,8 +873,10 @@ $("#count").innerHTML=ORDER.map(s=>`<i style="background-image:url(img/ui/${s}.w
 const PAP=$$("#paper i");let pap=0,papC="#060205";
 function paper(c){if(c===papC)return;const a=PAP[pap^=1],b=PAP[pap^1];b.style.cssText=`background:${papC};opacity:1;z-index:0`;a.style.cssText=`background:${c};opacity:0;z-index:1`;void a.offsetWidth;a.style.transition="opacity .13s linear";a.style.opacity=1;papC=c}
 const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:700}):setTimeout(f,60);
-// get the flavours ready one after another in the background, once the home story is opened
-let preOn=false;async function preload(){if(preOn)return;preOn=true;for(const s of ORDER){const L=make(s);await L.ready;await new Promise(r=>idle(()=>{if(W&&homeOn())bedOf(s);r()}));L.pk.querySelectorAll("img").forEach(i=>i.decode&&i.decode().catch(()=>{}))}}
+// get the flavours ready one after another in the background. The first screen comes first: the third flavour and all others
+// wait until everything on it has arrived, or until you are already among the flavours
+const calmly=()=>new Promise(r=>{const t=performance.now(),go=()=>scene>=2||document.readyState=="complete"&&performance.now()-t>1400?r():setTimeout(go,120);go()});
+let preOn=false;async function preload(){if(preOn)return;preOn=true;for(const [k,s] of ORDER.entries()){if(k==2)await calmly();const L=make(s);await L.ready;await new Promise(r=>idle(()=>{if(W&&homeOn())bedOf(s);r()}));L.pk.querySelectorAll("img").forEach(i=>i.decode&&i.decode().catch(()=>{}))}ahead()}
 function setScene(i){
  if(i===scene)return;const prev=scene;scene=i;const f=i>=2?by[ORDER[i-2]]:null,now=performance.now(),quick=!!f&&prev>=2&&now-stepAt<330;stepAt=now;clearTimeout(restT);
  paper(f?f.bg:"#060205");hero.dataset.s=f?"f":0;hero.classList.toggle("dark",!!f&&isDark(f));hero.classList.toggle("quick",quick);hero.style.setProperty("--sink",f?f.ink:"#F6EAD3");
@@ -1236,7 +1238,7 @@ function roll(){const h=location.hash.slice(1),r=document.documentElement;if(cal
  const t=document.startViewTransition(()=>route()),end=()=>{if(roll.t===t)r.classList.remove("rolling")};roll.t=t;t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.then(end,end)}
 addEventListener("hashchange",roll);
 // have the rolling popcorn ready before the first tap
-const ahead=()=>{for(const s of ORDER)new Image().src=`img/ui/${s}-big.webp`;for(const f of F)new Image().src=`img/card/${f.s}.webp${PV}`};if(document.readyState=="complete")idle(ahead);else addEventListener("load",()=>setTimeout(()=>idle(ahead),600));
+let ahd=false;function ahead(){if(ahd)return;ahd=true;for(const s of ORDER)new Image().src=`img/ui/${s}-big.webp`;for(const f of F)new Image().src=`img/card/${f.s}.webp${PV}`};addEventListener("load",()=>setTimeout(()=>homeOn()||idle(ahead),900)); // on the home page this waits for the flavours
 // the big photo of a flavour starts loading the moment you point at it or touch it
 const got=new Set(),soon=e=>{const a=e.target.closest&&e.target.closest("a[href^='#']"),s=a&&a.getAttribute("href").slice(1);if(s&&by[s]&&!got.has(s)){got.add(s);new Image().src=`img/shop/${s}-0.webp${PV}`}};addEventListener("pointerover",soon,{passive:true});addEventListener("touchstart",soon,{passive:true});
 // the top bar shrinks to a small logo while you scroll down and grows back as soon as you scroll up
