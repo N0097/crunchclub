@@ -1184,7 +1184,7 @@ async function payNow(){if(coBusy||!cart.length)return;const d=coRead();if(!d)re
    const o=await r.json().catch(()=>({}));if(!r.ok){const f=del=="campus"?{line1:"hostel",line2:"room"}[o.field]||o.field:o.field;if(f)coErr(f,o.error);throw new Error(o.error||"We couldn't start the payment. Please try again.")}
    P={sig,at:Date.now(),o,s:snapshot(d,o)};store(PENDK,P)}
   await loadRzp();const o=P.o;let finished=false;
-  const rz=new window.Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,order_id:o.order_id,name:"Crunch Club",description:"Order "+o.orderId,image:"https://www.crunchclub.in/img/logo.png",prefill:{name:d.name,contact:"+91"+d.phone,...(d.email?{email:d.email}:{})},notes:o.notes,theme:{color:"#6E1626"},
+  const rz=new window.Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,order_id:o.order_id,name:"Crunch Club",description:"Order "+o.orderId,image:"https://www.crunchclub.in/img/pay-logo.png",prefill:{name:d.name,contact:"+91"+d.phone,...(d.email?{email:d.email}:{})},notes:o.notes,theme:{color:"#6E1626"},
    handler:p=>{finished=true;confirmPay(P,p)},
    modal:{confirm_close:true,ondismiss:async()=>{if(finished)return;const paid=await isPaid(P);if(paid)return paidDone(P,"");coBtn("");$("#cerr").textContent="Payment not finished. Your order is still here, so you can try again."}}});
   rz.on("payment.failed",r=>{$("#cerr").textContent=(r&&r.error&&r.error.description)||"That payment didn't go through. You can try again or use another way to pay."});
