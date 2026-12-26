@@ -14,19 +14,16 @@
     brand: "Crunch Club",
     currency: "INR",
 
-    // Delivery options shown at checkout
+    // Delivery options shown at checkout. For now we deliver only on campus. To deliver outside it as well,
+    // add a second part after campus, and the website shows it everywhere by itself:
+    //   india: { label: "Ship anywhere in India", note: "Delivered in 4–7 working days", fee: null, freeAbove: null, states: [] }
+    // fee: the price in rupees, or null = "we'll confirm on WhatsApp" (then nobody can pay online for that address).
+    // freeAbove: free from this order value on, or null. states: [] = all of India, or only some: ["Haryana", "Delhi"]
     delivery: {
       campus: {
         label: "Campus / hostel delivery",
         note: "Masters' Union, Gurugram — delivered to your hostel or block",
         fee: 0
-      },
-      india: {
-        label: "Ship anywhere in India",
-        note: "Delivered in 4–7 working days",
-        fee: null, // not decided yet: null = "we'll confirm on WhatsApp". Put the price in rupees here
-        freeAbove: null, // free from this order value on, for example 599. null = no free delivery, and no bar in the tub
-        states: [] // empty = all of India. To send only to some states, list them: ["Haryana", "Delhi"]
       }
     },
 

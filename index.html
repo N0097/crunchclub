@@ -452,6 +452,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .tel{position:relative}.tel span{position:absolute;left:15px;top:0;height:52px;display:grid;place-items:center;font-size:16px;color:#3A0A14;opacity:.75;pointer-events:none}.tel input{padding-left:55px}
 .dl{display:grid;gap:10px}
+.dl.one .dc{cursor:default}.dl.one input{display:none}
 .dc{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(110,22,38,.28);cursor:pointer}
 .dc:has(input:checked){box-shadow:inset 0 0 0 2.5px var(--maroon);background:#FFF6E4}
 .dc:has(input:focus-visible){outline:3px solid rgba(226,178,96,.9);outline-offset:2px}
@@ -568,9 +569,8 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
           </div>
           <div class="cb" role="group" aria-labelledby="ch2">
             <h2 id="ch2"><i>2</i>Delivery</h2>
-            <div class="dl" role="radiogroup" aria-label="Where should we deliver?">
+            <div class="dl" id="dl" role="radiogroup" aria-label="Where should we deliver?">
               <label class="dc"><input type="radio" name="del" value="campus"><span><b>Masters' Union campus</b><small>Your hostel or building in Gurugram</small></span><strong data-fee="campus"></strong></label>
-              <label class="dc" id="dout"><input type="radio" name="del" value="india"><span><b>Anywhere in India</b><small>By courier to your address</small></span><strong data-fee="india"></strong></label>
             </div>
             <div data-for="campus">
               <div class="f2">
@@ -651,7 +651,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
     <div id="cfree"></div>
     <div class="tot"><span>Total</span><span id="ctot"></span></div>
     <div class="save" id="csave"></div>
-    <div class="cta" style="margin-top:22px"><a class="btn" href="#checkout">Checkout</a><p class="sm" style="text-align:center;margin-top:0" id="dnote">Delivery is added at checkout.</p></div>
+    <div class="cta" style="margin-top:22px"><a class="btn" href="#checkout">Checkout</a><p class="sm" style="text-align:center;margin-top:0" id="dnote"></p></div>
     <button class="sndb" type="button" data-snd aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="m" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span></span></button>
   </div>
 </aside>
@@ -683,8 +683,8 @@ const by=Object.fromEntries(F.map(f=>[f.s,f]));
 const CAT=window.CATALOG||{products:[]};
 const PRICES=Object.fromEntries(CAT.products.map(p=>[p.id,p.prices||{}]));
 const SIZEL={"150g":"150 g","90g":"90 g","130g":"130 g"};
-// where we deliver besides campus: every state, or only the ones listed in catalog.js
-const OUT=(CAT.delivery||{}).india,SENDTO=(OUT&&OUT.states)||[],AREA=SENDTO.length?SENDTO.join(" and "):"India";
+// where we deliver besides campus: nowhere (no "india" part in catalog.js), every state, or only the ones listed there
+const OUT=(CAT.delivery||{}).india,SENDTO=(OUT&&OUT.states)||[],AREA=SENDTO.length?SENDTO.join(" and "):"India",ONLY=OUT?"":" We don't deliver anywhere else yet.";
 const XMAS=new Set(["matcha","confetti"]);
 const WA="919315922987"; // pre-orders arrive on this WhatsApp number
 const rupee=n=>"₹"+Number(n).toLocaleString("en-IN");
@@ -1104,7 +1104,7 @@ function productHTML(f){const x=FACTS[f.s],alg=`Contains ${x.contains.toLowerCas
    <div class="act"><div class="qn" role="group" aria-label="How many packs"><button type="button" data-n="-1" aria-label="One less">−</button><span data-p="qty" aria-live="polite">1</span><button type="button" data-n="1" aria-label="One more">+</button></div><button class="btn" type="button" data-buy="${f.s}" data-pp>Gimme</button></div>
    <p class="when"><span data-p="how"></span> <span data-p="how2"></span></p>
    <ul class="tk">
-    <li>${ico("box")}<div><b>Free on campus</b><br><span>To your hostel or block at Masters' Union, Gurugram.</span></div></li>
+    <li>${ico("box")}<div><b>Free on campus</b><br><span>To your hostel or block at Masters' Union, Gurugram.${ONLY}</span></div></li>
     ${OUT?`<li>${ico("truck")}<div><b>Anywhere else in ${AREA}</b><br><span>Usually arrives 4–7 working days after dispatch. We confirm the delivery charge before you pay.</span></div></li>`:""}
     <li>${ico("back")}<div><b>Damaged or wrong pack?</b><br><span>Tell us within 48 hours and we'll replace it or refund it.</span></div></li>
    </ul>
@@ -1122,7 +1122,7 @@ function productHTML(f){const x=FACTS[f.s],alg=`Contains ${x.contains.toLowerCas
    <details><summary>Allergens</summary><p>${alg} Allergic to something? <a href="${esc(link)}" target="_blank" rel="noopener">Message us on WhatsApp</a> before you order and we'll check for you.</p></details>
    <details><summary>Nutrition</summary>${nutHTML(x.nut)}<p class="fnn">Approximate values. % RDA per serve is based on 2000 kcal energy, 67 g total fat, 22 g saturated fat, 2 g trans fat, 50 g added sugar and 2000 mg sodium.</p></details>
    <details><summary>Keeping it crunchy</summary><p>Store it in an airtight container in a cool, dry place, away from direct sunlight and moisture. Press the zip shut every time. Don't buy a pack that looks opened or damaged.</p></details>
-   <details><summary>Delivery</summary><p>On campus at Masters' Union, Gurugram, delivery is free to your hostel or block.${OUT?` Anywhere else in ${AREA} we send it by courier, and it usually arrives 4–7 working days after dispatch. We confirm the delivery charge before you pay.`:""} <a href="/shipping.html">Shipping details</a></p></details>
+   <details><summary>Delivery</summary><p>On campus at Masters' Union, Gurugram, delivery is free to your hostel or block.${OUT?` Anywhere else in ${AREA} we send it by courier, and it usually arrives 4–7 working days after dispatch. We confirm the delivery charge before you pay.`:ONLY} <a href="/shipping.html">Shipping details</a></p></details>
    <details><summary>If something goes wrong</summary><p>If your pack arrives damaged, leaking or in the wrong flavour, message us within 48 hours with an unboxing video. We'll send a replacement or refund it. <a href="/refund.html">Refund details</a></p></details>
   </div>
   <div><h2 class="d">pack details</h2><dl>
@@ -1207,7 +1207,7 @@ function renderCart(){const has=cart.length>0;$("#cempty").hidden=has;$("#cfull"
   <div class="ctl">${ks.length>1?`<span class="seg" role="group" aria-label="Pack size">${ks.map(z=>`<button type="button" data-sz="${z}" class="${z==i.size?"on":""}" aria-pressed="${z==i.size}">${SIZEL[z]}</button>`).join("")}</span>`:""}
   <span class="qty"><button type="button" data-q="-1" aria-label="One less ${f.n}">−</button><span>${i.qty}</span><button type="button" data-q="1" aria-label="One more ${f.n}">+</button></span>
   <button type="button" class="rm" data-rm>Remove</button></div></li>`}).join("");
- const t=cartTotal();$("#ctot").innerHTML=`<b>${rupee(t)}</b>`;$("#csave").textContent=`MRP ${rupee(t*2)} · you save ${rupee(t)} (50% off)`;if(OUT&&OUT.fee==null)$("#dnote").textContent="Free delivery on campus. Anywhere else, we confirm the charge on WhatsApp.";freeBar($("#cfree"),t,` anywhere in ${AREA}. On campus it always is.`)}
+ const t=cartTotal();$("#ctot").innerHTML=`<b>${rupee(t)}</b>`;$("#csave").textContent=`MRP ${rupee(t*2)} · you save ${rupee(t)} (50% off)`;$("#dnote").textContent=!OUT?"Free delivery on campus."+ONLY:OUT.fee==null?"Free delivery on campus. Anywhere else, we confirm the charge on WhatsApp.":"Delivery is added at checkout.";freeBar($("#cfree"),t,` anywhere in ${AREA}. On campus it always is.`)}
 $("#cl").addEventListener("click",e=>{const li=e.target.closest("li");if(!li)return;const k=+li.dataset.k,i=cart[k];if(!i)return;
  const q=e.target.closest("[data-q]"),z=e.target.closest("[data-sz]"),rm=e.target.closest("[data-rm]");
  if(q){i.qty=Math.max(0,Math.min(20,i.qty+Number(q.dataset.q)));if(!i.qty)cart.splice(k,1)}
@@ -1228,7 +1228,9 @@ function feeOf(m,t){const d=DLV[m]||{};return d.fee==null?null:d.freeAbove&&t>=d
 const canPay=()=>payOn()&&feeOf(delVal(),cartTotal())!=null;
 const STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
 fe("state").insertAdjacentHTML("beforeend",STATES.filter(s=>!SENDTO.length||SENDTO.includes(s)).map(s=>`<option>${s}</option>`).join(""));
-$("#dout b").textContent="Anywhere in "+AREA;$("#dout").hidden=!OUT;
+// a second place to deliver to, if catalog.js has one; if not, there is no choice to make, just a line that says so
+{const d=$("#dl");if(OUT)d.insertAdjacentHTML("beforeend",`<label class="dc" id="dout"><input type="radio" name="del" value="india"><span><b>Anywhere in ${AREA}</b><small>By courier to your address</small></span><strong data-fee="india"></strong></label>`);
+ else{d.classList.add("one");d.removeAttribute("role");d.removeAttribute("aria-label");d.querySelector("input").checked=true;d.querySelector("small").textContent+="."+ONLY}}
 // the first digits of a PIN code tell the state; where a PIN area crosses a border the customer picks it
 const PIN2={11:"Delhi",12:"Haryana",13:"Haryana",14:"Punjab",15:"Punjab",17:"Himachal Pradesh",18:"Jammu and Kashmir",19:"Jammu and Kashmir",20:"Uttar Pradesh",21:"Uttar Pradesh",22:"Uttar Pradesh",23:"Uttar Pradesh",25:"Uttar Pradesh",27:"Uttar Pradesh",28:"Uttar Pradesh",30:"Rajasthan",31:"Rajasthan",32:"Rajasthan",33:"Rajasthan",34:"Rajasthan",36:"Gujarat",37:"Gujarat",38:"Gujarat",39:"Gujarat",40:"Maharashtra",41:"Maharashtra",42:"Maharashtra",43:"Maharashtra",44:"Maharashtra",45:"Madhya Pradesh",46:"Madhya Pradesh",47:"Madhya Pradesh",48:"Madhya Pradesh",49:"Chhattisgarh",50:"Telangana",51:"Andhra Pradesh",52:"Andhra Pradesh",53:"Andhra Pradesh",56:"Karnataka",57:"Karnataka",58:"Karnataka",59:"Karnataka",60:"Tamil Nadu",61:"Tamil Nadu",62:"Tamil Nadu",63:"Tamil Nadu",64:"Tamil Nadu",67:"Kerala",68:"Kerala",69:"Kerala",70:"West Bengal",71:"West Bengal",72:"West Bengal",73:"West Bengal",74:"West Bengal",75:"Odisha",76:"Odisha",77:"Odisha",78:"Assam",80:"Bihar",83:"Jharkhand",84:"Bihar",85:"Bihar"},
  PIN3={194:"Ladakh",248:"Uttarakhand",249:"Uttarakhand",263:"Uttarakhand",362:"",396:"",403:"Goa",533:"",605:"",673:"",682:"",737:"Sikkim",744:"Andaman and Nicobar Islands",790:"Arunachal Pradesh",791:"Arunachal Pradesh",792:"Arunachal Pradesh",793:"Meghalaya",794:"Meghalaya",795:"Manipur",796:"Mizoram",797:"Nagaland",798:"Nagaland",799:"Tripura"};
