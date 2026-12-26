@@ -37,11 +37,11 @@ footer .fl{flex-basis:100%;font-size:13px;line-height:1.6;opacity:.85;max-width:
 footer .lg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
 footer .lg a{color:var(--cream);opacity:.85}
 /* the name, as big as the screen, with popcorns peeking over it */
-.giant{flex:0 0 calc(100% + 2*clamp(18px,6vw,80px));margin:26px calc(-1*clamp(18px,6vw,80px)) -40px;overflow:hidden;text-align:center}
-.giant img{display:block;width:92%;height:auto;margin:0 auto -2.1vw;animation:peek 7s ease-in-out infinite}
-.giant span{font-family:"CCDisplay",system-ui,sans-serif;font-weight:900;position:relative;display:block;font-size:18.5vw;line-height:.86;letter-spacing:-.055em;padding-bottom:.13em;white-space:nowrap;color:var(--cream)}
-@keyframes peek{0%,62%,100%{transform:none}70%,78%{transform:translateY(52%)}86%{transform:translateY(-4%)}}
-@media(prefers-reduced-motion:reduce){.giant img,.lost{animation:none!important}}
+.giant{flex:0 0 calc(100% + 2*clamp(18px,6vw,80px));margin:22px calc(-1*clamp(18px,6vw,80px)) -40px;padding-top:.21em;overflow:hidden;isolation:isolate;text-align:center;font:900 18.5vw/.86 "CCDisplay",system-ui,sans-serif}
+.gw{position:relative;display:inline-block;letter-spacing:-.055em;white-space:nowrap;padding-bottom:.13em;color:#F6EAD3;text-transform:lowercase}
+.gw img{position:absolute;z-index:-1;left:calc((var(--x) - var(--w)/2)*1em);top:calc((.232 - var(--w)*.64)*1em);width:calc(var(--w)*1em);height:auto;max-width:none;animation:duck 9s ease-in-out infinite;animation-delay:calc(var(--n)*-3.7s)}
+@keyframes duck{0%,80%,100%{transform:none}85%,91%{transform:translateY(46%)}96%{transform:translateY(-5%)}}
+@media(prefers-reduced-motion:reduce){.gw img,.lost{animation:none!important}}
 /* on a laptop the pointer is a popcorn */
 @media(hover:hover) and (pointer:fine){
  html,body{cursor:url(/img/ui/cur.png) 16 16,auto;cursor:-webkit-image-set(url(/img/ui/cur.png) 1x,url(/img/ui/cur2.png) 2x) 16 16,auto;cursor:image-set(url(/img/ui/cur.png) 1x,url(/img/ui/cur2.png) 2x) 16 16,auto}
