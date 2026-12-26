@@ -86,13 +86,13 @@ function readCustomer(c, method) {
 // Re-price the cart on the server from catalog.js so browser prices can't be tampered with.
 function priceOrder(body) {
   const items = Array.isArray(body.items) ? body.items : [];
-  if (!items.length || items.length > 30) throw problem("Your basket is empty.");
+  if (!items.length || items.length > 30) throw problem("Your tub is empty.");
   const lines = items.map((i) => {
     const p = CATALOG.products.find((x) => x.id === (i && i.id));
     const unit = p && Object.prototype.hasOwnProperty.call(p.prices || {}, i.size) ? p.prices[i.size] : 0;
     const qty = Math.floor(Number(i && i.qty));
     if (p && !unit) throw problem(p.name + " can't be ordered right now.");
-    if (!p || !(qty >= 1 && qty <= 20)) throw problem("Something in your basket is no longer available. Please refresh and try again.");
+    if (!p || !(qty >= 1 && qty <= 20)) throw problem("Something in your tub is no longer available. Please refresh and try again.");
     return { id: p.id, name: p.name, size: i.size, sizeLabel: i.size.replace(/(\d)g$/, "$1 g"), qty, unit, total: unit * qty };
   });
   const subtotal = lines.reduce((s, l) => s + l.total, 0);
