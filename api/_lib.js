@@ -151,6 +151,23 @@ async function razorpay(method, path, body) {
   return json;
 }
 
+// Are the keys in place, and does Razorpay accept them? Asks for an order that doesn't exist: good keys
+// get "no such order", bad keys get 401. No money, no customer details. The answer is kept for 10 minutes.
+let keysAnswer = null;
+async function keysCheck() {
+  if (!RZP_KEY_ID || !RZP_KEY_SECRET) return "missing";
+  if (keysAnswer && Date.now() < keysAnswer.until) return keysAnswer.text;
+  let answer = "accepted";
+  try {
+    await razorpay("GET", "/orders/order_00000000000000");
+  } catch (e) {
+    answer = e.status === 401 ? "rejected" : e.status >= 400 && e.status < 500 ? "accepted" : "no answer";
+  }
+  const kind = isTestMode() ? "test" : RZP_KEY_ID.startsWith("rzp_live_") ? "live" : "unknown";
+  keysAnswer = { text: kind + ", " + answer, until: Date.now() + (answer === "no answer" ? 20000 : 600000) };
+  return keysAnswer.text;
+}
+
 // Razorpay collects the money by itself, even if the customer closes the page right after paying.
 // A payment the bank confirms more than an hour late is not taken: it goes back to the customer
 // after 5 days (7200 minutes) unless someone collects it by hand in the Razorpay dashboard.
@@ -185,5 +202,5 @@ async function recordOrder(order) {
 
 module.exports = {
   CATALOG, STATES, RZP_KEY_ID, razorpayEnabled, isTestMode, send, readBody, priceOrder, newOrderId, orderNotes,
-  razorpay, COLLECT, verifySignature, recordOrder,
+  razorpay, keysCheck, COLLECT, verifySignature, recordOrder,
 };
