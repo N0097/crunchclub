@@ -185,6 +185,12 @@ main>section.on{display:block}
 .inf summary::after{content:"+";font-size:24px;line-height:.9}
 .inf details[open] summary::after{content:"\2013"}
 .inf details p{font-size:15.5px;line-height:1.55;padding-bottom:18px;max-width:56ch;opacity:.88}
+.inf .nt{width:100%;max-width:560px;border-collapse:collapse;font-size:15px;line-height:1.35;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.inf .nt th,.inf .nt td{padding:8px 0 8px 12px;text-align:right;font-weight:400;border-bottom:1px solid rgba(90,18,32,.12)}
+.inf .nt thead th{font-size:13.5px;opacity:.75;vertical-align:bottom}
+.inf .nt th:first-child{text-align:left;padding-left:0}.inf .nt small{font-size:1em;opacity:.7;white-space:nowrap}.inf .nt .sb th{padding-left:14px}
+.inf details .fnn{font-size:13.5px;opacity:.75}
+.vg{display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-2px}
 .inf dl{border-radius:22px;background:rgba(226,178,96,.17);padding:8px 22px}
 .inf dl div{display:grid;grid-template-columns:128px 1fr;gap:14px;padding:13px 0;font-size:15px;line-height:1.4}
 .inf dl div+div{border-top:1px solid rgba(90,18,32,.12)}
@@ -461,7 +467,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
             <h2 id="ch2"><i>2</i>Delivery</h2>
             <div class="dl" role="radiogroup" aria-label="Where should we deliver?">
               <label class="dc"><input type="radio" name="del" value="campus"><span><b>Masters' Union campus</b><small>Your hostel or building in Gurugram</small></span><strong data-fee="campus"></strong></label>
-              <label class="dc"><input type="radio" name="del" value="india"><span><b>Anywhere in India</b><small>By courier to your address</small></span><strong data-fee="india"></strong></label>
+              <label class="dc" id="dout"><input type="radio" name="del" value="india"><span><b>Anywhere in India</b><small>By courier to your address</small></span><strong data-fee="india"></strong></label>
             </div>
             <div data-for="campus">
               <div class="f2">
@@ -545,6 +551,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script src="catalog.js"></script>
+<script src="facts.js"></script>
 <script>
 (()=>{
 // Matcha and Confetti arrived on 25 December 2026; from January the word Christmas drops off by itself
@@ -566,6 +573,8 @@ const by=Object.fromEntries(F.map(f=>[f.s,f]));
 const CAT=window.CATALOG||{products:[]};
 const PRICES=Object.fromEntries(CAT.products.map(p=>[p.id,p.prices||{}]));
 const SIZEL={"150g":"150 g","90g":"90 g","130g":"130 g"};
+// where we deliver besides campus: every state, or only the ones listed in catalog.js
+const OUT=(CAT.delivery||{}).india,SENDTO=(OUT&&OUT.states)||[],AREA=SENDTO.length?SENDTO.join(" and "):"India";
 const XMAS=new Set(["matcha","confetti"]);
 const WA="919315922987"; // pre-orders arrive on this WhatsApp number
 const rupee=n=>"₹"+Number(n).toLocaleString("en-IN");
@@ -893,7 +902,12 @@ const ICO={truck:'<path d="M2 6h12v10H2zM14 9.5h4l3 3.2V16h-7z"/><circle cx="6.5
 const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 function shots(f,size){const n=f.n;return [[f.s+(size=="130g"?"-1b":"-1"),`${n} popcorn in its brown pouch, ${SIZEL[size]}`],[f.s+"-2",`A bowl of ${n} popcorn next to its brown pouch`],[f.s+"-3",`${n} popcorn, very close up`],[f.s+"-4",`${n} pouch: what you get`]]}
-function productHTML(f){const ks=sizesOf(f.s),z=PP.size,months=f.k=="sweet"?4:3,kind=f.k=="sweet"?"Sweetened":"Savoury",S=shots(f,z),others=[...F.filter(x=>x.k==f.k&&x.s!=f.s),...F.filter(x=>x.k!=f.k)];
+// the back of the pack: per serve is 30 g, % RDA as on the printed label
+const N2=x=>String(Math.round(x*100+1e-6)/100),RDA={Energy:2000,"Total Fat":67,"Saturated Fat":22,"Trans Fat":2,"Added Sugar":50,Sodium:2000},NSUB=["Saturated Fat","Trans Fat","Total Sugar","Added Sugar"];
+const nutHTML=a=>`<table class="nt"><thead><tr><th scope="col">Nutrition</th><th scope="col">Per 100\u00a0g</th><th scope="col">Per serve<br>(30\u00a0g)</th><th scope="col">% RDA<br>per serve</th></tr></thead><tbody>${a.map(([n,v,u])=>`<tr${NSUB.includes(n)?' class="sb"':""}><th scope="row">${n[0]+n.slice(1).toLowerCase()} <small>(${u})</small></th><td>${N2(v)}</td><td>${N2(v*.3)}</td><td>${RDA[n]?N2(v*.3/RDA[n]*100)+"%":"–"}</td></tr>`).join("")}</tbody></table>`;
+const says=t=>{const l=t.toLowerCase().replace(/\bins\b/g,"INS");return l[0].toUpperCase()+l.slice(1)};
+const VEG='<svg class="vg" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="1.5" fill="#fff" stroke="#0B7A32" stroke-width="1.7"/><circle cx="8" cy="8" r="3.9" fill="#0B7A32"/></svg>';
+function productHTML(f){const x=FACTS[f.s],alg=`Contains ${x.contains.toLowerCase()}.${x.may?` May contain ${x.may}.`:""}`,ks=sizesOf(f.s),z=PP.size,months=f.k=="sweet"?4:3,kind=f.k=="sweet"?"Sweetened":"Savoury",S=shots(f,z),others=[...F.filter(x=>x.k==f.k&&x.s!=f.s),...F.filter(x=>x.k!=f.k)];
  const link=wa(`Hi Crunch Club! I have a question about ${f.n}.`);
  return `<div class="pp" style="--c:${f.bg}">
  <nav class="crumb" aria-label="Where you are"><a href="#products">Popcorns</a> / <a href="#${f.k=="sweet"?"sweetened":"savoury"}">${kind}</a> / ${f.n}</nav>
@@ -918,7 +932,7 @@ function productHTML(f){const ks=sizesOf(f.s),z=PP.size,months=f.k=="sweet"?4:3,
    <p class="when"><span data-p="how"></span> <span data-p="how2"></span></p>
    <ul class="tk">
     <li>${ico("box")}<div><b>Free on campus</b><br><span>To your hostel or block at Masters' Union, Gurugram.</span></div></li>
-    <li>${ico("truck")}<div><b>Anywhere else in India</b><br><span>Usually arrives 4–7 working days after dispatch. We confirm the delivery charge before you pay.</span></div></li>
+    ${OUT?`<li>${ico("truck")}<div><b>Anywhere else in ${AREA}</b><br><span>Usually arrives 4–7 working days after dispatch. We confirm the delivery charge before you pay.</span></div></li>`:""}
     <li>${ico("back")}<div><b>Damaged or wrong pack?</b><br><span>Tell us within 48 hours and we'll replace it or refund it.</span></div></li>
    </ul>
   </div>
@@ -931,19 +945,21 @@ function productHTML(f){const ks=sizesOf(f.s),z=PP.size,months=f.k=="sweet"?4:3,
  </div>
  <div class="inf">
   <div><h2 class="d">about this flavour</h2><p class="ab">${MORE[f.s]}</p>
-   <details><summary>Ingredients and allergens</summary><p>The full ingredients, allergens and nutrition are printed on the back of every pack. Allergic to something? <a href="${esc(link)}" target="_blank" rel="noopener">Message us on WhatsApp</a> before you order and we'll check for you.</p></details>
-   <details><summary>Keeping it crunchy</summary><p>Keep it in a cool, dry place, away from sunlight and moisture. Press the zip shut every time.</p></details>
-   <details><summary>Delivery</summary><p>On campus at Masters' Union, Gurugram, delivery is free to your hostel or block. Anywhere else in India we send it by courier, and it usually arrives 4–7 working days after dispatch. We confirm the delivery charge with you before you pay. <a href="/shipping.html">Shipping details</a></p></details>
+   <details><summary>Ingredients</summary><p>${x.ing}</p><p>${says(x.decl)}</p></details>
+   <details><summary>Allergens</summary><p>${alg} Allergic to something? <a href="${esc(link)}" target="_blank" rel="noopener">Message us on WhatsApp</a> before you order and we'll check for you.</p></details>
+   <details><summary>Nutrition</summary>${nutHTML(x.nut)}<p class="fnn">Approximate values. % RDA per serve is based on 2000 kcal energy, 67 g total fat, 22 g saturated fat, 2 g trans fat, 50 g added sugar and 2000 mg sodium.</p></details>
+   <details><summary>Keeping it crunchy</summary><p>Store it in an airtight container in a cool, dry place, away from direct sunlight and moisture. Press the zip shut every time. Don't buy a pack that looks opened or damaged.</p></details>
+   <details><summary>Delivery</summary><p>On campus at Masters' Union, Gurugram, delivery is free to your hostel or block.${OUT?` Anywhere else in ${AREA} we send it by courier, and it usually arrives 4–7 working days after dispatch. You see the delivery charge before you pay.`:""} <a href="/shipping.html">Shipping details</a></p></details>
    <details><summary>If something goes wrong</summary><p>If your pack arrives damaged, leaking or in the wrong flavour, message us within 48 hours with an unboxing video. We'll send a replacement or refund it. <a href="/refund.html">Refund details</a></p></details>
   </div>
   <div><h2 class="d">pack details</h2><dl>
-   <div><dt>Flavour</dt><dd>${f.n}</dd></div><div><dt>Type</dt><dd>${kind} popcorn</dd></div><div><dt>Net quantity</dt><dd data-p="sz"></dd></div><div><dt>MRP</dt><dd data-p="mrpt"></dd></div>
-   <div><dt>Servings</dt><dd data-p="serv"></dd></div><div><dt>Best before</dt><dd>${months} months from the date of manufacture</dd></div><div><dt>Pack</dt><dd>Stand-up pouch with a clear window and a zip</dd></div><div><dt>Marketed by</dt><dd>Crunch Club, Gurugram</dd></div><div><dt>FSSAI Reg. No.</dt><dd>23326006006542</dd></div></dl></div>
+   <div><dt>Flavour</dt><dd>${f.n}</dd></div><div><dt>Type</dt><dd>${kind} popcorn, a ready-to-eat corn product</dd></div><div><dt>Food</dt><dd>${VEG}Vegetarian</dd></div><div><dt>Allergens</dt><dd>${alg}</dd></div><div><dt>Net quantity</dt><dd data-p="sz"></dd></div><div><dt>MRP</dt><dd data-p="mrpt"></dd></div>
+   <div><dt>Servings</dt><dd data-p="serv"></dd></div><div><dt>Best before</dt><dd>${months} months from the date of manufacture</dd></div><div><dt>Pack</dt><dd>Stand-up pouch with a clear window and a zip</dd></div><div><dt>Made and packed by</dt><dd>Krackle Foods Pvt. Ltd., A-82, Ground Floor, Naraina Industrial Area Phase I, New Delhi – 110028<br>FSSAI Lic. No. 13322999000024</dd></div><div><dt>Marketed by</dt><dd>Crunch Club, Posangipur, Janakpuri, Delhi – 110058<br>FSSAI Reg. No. 23326006006542</dd></div><div><dt>Customer care</dt><dd><a href="tel:+919315922987">+91 93159 22987</a><br><a href="mailto:crunch.clubco@gmail.com">crunch.clubco<wbr>@gmail.com</a></dd></div><div><dt>Made in</dt><dd>India</dd></div></dl></div>
  </div>
  <div class="mr"><h2 class="d">try these next</h2><div class="cards">${others.map(x=>{const k=sizesOf(x.s)[0],p=PRICES[x.s][k];return `<a class="card" href="#${x.s}" style="--c:${x.bg}"><span class="ct"><img src="img/card/${x.s}.webp${PV}" alt="" width="600" height="705" loading="lazy"></span><span class="cn">${x.n}</span><span class="price"><b>${rupee(p)}</b> <s title="MRP">${rupee(p*2)}</s></span></a>`}).join("")}</div></div>
  </div>
  <div class="ppb" id="ppb"><div><span class="bn">${f.n} · <i style="font-style:normal" data-p="szn"></i></span><span class="bp"><b data-p="tot"></b><s data-p="totm" title="MRP"></s></span></div><button class="btn" type="button" data-buy="${f.s}" data-pp>Pre-order</button></div>`}
-function ppFill(){const f=PP.f,z=PP.size,u=PRICES[f.s][z],n=PP.qty,net=!!(CFG&&CFG.razorpayEnabled),T={how:net?"Next: your address, then pay by UPI, card or net banking.":"Next: your address. You don't pay on this page.",how2:"We'll confirm your delivery date on WhatsApp.",price:rupee(u),mrp:rupee(u*2),mrpt:`${rupee(u*2)}, inclusive of all taxes`,tax:`MRP ${rupee(u*2)}, inclusive of all taxes.`,save:`You save ${rupee(u)} on every pack.`,qty:n,serv:SERVE[z],sz:SIZEL[z],szn:SIZEL[z]+(n>1?` × ${n}`:""),tot:rupee(u*n),totm:rupee(u*2*n)};
+function ppFill(){const f=PP.f,z=PP.size,u=PRICES[f.s][z],n=PP.qty,net=!!(CFG&&CFG.razorpayEnabled),T={how:net?"Next: your address, then pay by UPI, card or net banking.":"Next: your address. You don't pay on this page.",how2:"We'll confirm your delivery date on WhatsApp.",price:rupee(u),mrp:rupee(u*2),mrpt:`${rupee(u*2)}, inclusive of all taxes (₹${(u*2/parseInt(z)).toFixed(2)} per g)`,tax:`MRP ${rupee(u*2)}, inclusive of all taxes.`,save:`You save ${rupee(u)} on every pack.`,qty:n,serv:SERVE[z],sz:SIZEL[z],szn:SIZEL[z]+(n>1?` × ${n}`:""),tot:rupee(u*n),totm:rupee(u*2*n)};
  $$("#flavour [data-p]").forEach(e=>{e.textContent=T[e.dataset.p]});
  $("#flavour .act .btn").textContent=n>1?`Pre-order ${n} · ${rupee(u*n)}`:`Pre-order · ${rupee(u)}`;
  $$("#flavour [data-z]").forEach(b=>{const on=b.dataset.z==z;b.setAttribute("aria-checked",on);b.tabIndex=on?0:-1})}
@@ -1016,24 +1032,25 @@ fetch("/api/config").then(r=>r.ok?r.json():null).then(c=>{CFG=c;coDraw();if(PP.f
 const payOn=()=>!!(CFG&&CFG.razorpayEnabled),delVal=()=>fe("del").value=="india"?"india":"campus";
 function feeOf(m,t){const d=DLV[m]||{};return d.freeAbove&&t>=d.freeAbove?0:d.fee||0}
 const STATES=["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Ladakh","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"];
-fe("state").insertAdjacentHTML("beforeend",STATES.map(s=>`<option>${s}</option>`).join(""));
+fe("state").insertAdjacentHTML("beforeend",STATES.filter(s=>!SENDTO.length||SENDTO.includes(s)).map(s=>`<option>${s}</option>`).join(""));
+$("#dout b").textContent="Anywhere in "+AREA;$("#dout").hidden=!OUT;
 // the first digits of a PIN code tell the state; where a PIN area crosses a border the customer picks it
 const PIN2={11:"Delhi",12:"Haryana",13:"Haryana",14:"Punjab",15:"Punjab",17:"Himachal Pradesh",18:"Jammu and Kashmir",19:"Jammu and Kashmir",20:"Uttar Pradesh",21:"Uttar Pradesh",22:"Uttar Pradesh",23:"Uttar Pradesh",25:"Uttar Pradesh",27:"Uttar Pradesh",28:"Uttar Pradesh",30:"Rajasthan",31:"Rajasthan",32:"Rajasthan",33:"Rajasthan",34:"Rajasthan",36:"Gujarat",37:"Gujarat",38:"Gujarat",39:"Gujarat",40:"Maharashtra",41:"Maharashtra",42:"Maharashtra",43:"Maharashtra",44:"Maharashtra",45:"Madhya Pradesh",46:"Madhya Pradesh",47:"Madhya Pradesh",48:"Madhya Pradesh",49:"Chhattisgarh",50:"Telangana",51:"Andhra Pradesh",52:"Andhra Pradesh",53:"Andhra Pradesh",56:"Karnataka",57:"Karnataka",58:"Karnataka",59:"Karnataka",60:"Tamil Nadu",61:"Tamil Nadu",62:"Tamil Nadu",63:"Tamil Nadu",64:"Tamil Nadu",67:"Kerala",68:"Kerala",69:"Kerala",70:"West Bengal",71:"West Bengal",72:"West Bengal",73:"West Bengal",74:"West Bengal",75:"Odisha",76:"Odisha",77:"Odisha",78:"Assam",80:"Bihar",83:"Jharkhand",84:"Bihar",85:"Bihar"},
  PIN3={194:"Ladakh",248:"Uttarakhand",249:"Uttarakhand",263:"Uttarakhand",362:"",396:"",403:"Goa",533:"",605:"",673:"",682:"",737:"Sikkim",744:"Andaman and Nicobar Islands",790:"Arunachal Pradesh",791:"Arunachal Pradesh",792:"Arunachal Pradesh",793:"Meghalaya",794:"Meghalaya",795:"Manipur",796:"Mizoram",797:"Nagaland",798:"Nagaland",799:"Tripura"};
 const stateOf=p=>{const a=p.slice(0,3);return a in PIN3?PIN3[a]:PIN2[p.slice(0,2)]||""};let stateByHand=false;
 // what was typed stays while this tab is open, so a refresh or a failed payment never loses it
 function coSave(){const o={};for(const e of cof.elements)if(e.name&&(e.type!="radio"||e.checked))o[e.name]=e.value;try{sessionStorage.setItem(KEEP,JSON.stringify(o))}catch(x){}}
-function coLoad(){let o={};try{o=JSON.parse(sessionStorage.getItem(KEEP)||"{}")||{}}catch(x){}for(const k in o)if(fe(k))fe(k).value=o[k];if(!fe("del").value)fe("del").value="campus";stateByHand=!!fe("state").value}
+function coLoad(){let o={};try{o=JSON.parse(sessionStorage.getItem(KEEP)||"{}")||{}}catch(x){}for(const k in o)if(fe(k))fe(k).value=o[k];if(!fe("del").value||!OUT)fe("del").value="campus";stateByHand=!!fe("state").value}
 coLoad();
 function coErr(n,t){const e=fe(n);if(!e||!e.closest)return;const b=e.closest(".fd");b.classList.toggle("bad",!!t);t?e.setAttribute("aria-invalid","true"):e.removeAttribute("aria-invalid");let p=b.querySelector(".fe");if(!p&&t){p=document.createElement("p");p.className="fe";p.id="err-"+n;b.appendChild(p);e.setAttribute("aria-describedby",p.id)}if(p)p.textContent=t||""}
 cof.addEventListener("input",e=>{const n=e.target.name;if(!n)return;if(n=="state")stateByHand=!!e.target.value;coErr(n,"");$("#cerr").textContent="";
- if(n=="pincode"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);if(e.target.value.length==6&&!stateByHand){fe("state").value=stateOf(e.target.value);if(fe("state").value)coErr("state","")}}
+ if(n=="pincode"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);if(e.target.value.length==6){const s=stateOf(e.target.value);if(!stateByHand){fe("state").value=s;if(fe("state").value)coErr("state","")}if(s&&SENDTO.length&&!SENDTO.includes(s))coErr("pincode",`We don't deliver to ${s} yet, only in ${AREA}.`)}}
  if(n=="del")coDraw();coSave()});
 function coRead(){const g=n=>(fe(n).value||"").replace(/\s+/g," ").trim(),del=delVal(),E=[],bad=(c,n,t)=>{coErr(n,c?t:"");if(c)E.push(n)};
  const d={del,name:g("name"),phone:g("phone").replace(/\D/g,"").replace(/^(91|0)(?=\d{10}$)/,""),email:g("email"),note:g("note")};
  bad(d.name.length<2,"name","Please add your full name.");bad(!/^[6-9]\d{9}$/.test(d.phone),"phone","Please add a 10-digit mobile number.");bad(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email),"email","That email doesn't look right.");
  if(del=="campus"){d.line1=g("hostel");d.line2=g("room");bad(d.line1.length<2,"hostel","Please add your hostel or building.");bad(!d.line2,"room","Please add your floor and room.")}
- else{for(const n of ["line1","line2","landmark","pincode","city","state"])d[n]=g(n);bad(d.line1.length<2,"line1","Please add your flat, house number or building.");bad(d.line2.length<2,"line2","Please add your area or street.");bad(!/^[1-9]\d{5}$/.test(d.pincode),"pincode","Please add a 6-digit PIN code.");bad(d.city.length<2,"city","Please add your town or city.");bad(!d.state,"state","Please choose your state.")}
+ else{for(const n of ["line1","line2","landmark","pincode","city","state"])d[n]=g(n);bad(d.line1.length<2,"line1","Please add your flat, house number or building.");bad(d.line2.length<2,"line2","Please add your area or street.");const st=stateOf(d.pincode),far=st&&SENDTO.length&&!SENDTO.includes(st);bad(far||!/^[1-9]\d{5}$/.test(d.pincode),"pincode",far?`We don't deliver to ${st} yet, only in ${AREA}.`:"Please add a 6-digit PIN code.");bad(d.city.length<2,"city","Please add your town or city.");bad(!d.state,"state","Please choose your state.")}
  if(!E.length)return d;const f=fe(E[0]);f.focus({preventScroll:true});f.closest(".fd").scrollIntoView({block:"center",behavior:calm?"auto":"smooth"});$("#cerr").textContent=E.length>1?`Please check the ${E.length} boxes marked in red.`:"Please check the box marked in red.";return null}
 const placeText=d=>d.del=="campus"?`${d.line1}, ${d.line2}, Masters' Union campus, Gurugram`:[d.line1,d.line2,d.landmark&&"near "+d.landmark,d.city,`${d.state} ${d.pincode}`].filter(Boolean).join(", ");
 const orderLines=c=>c.map(i=>({n:by[i.id].n,z:SIZEL[i.size],q:i.qty,t:PRICES[i.id][i.size]*i.qty}));

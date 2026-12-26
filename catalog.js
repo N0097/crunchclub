@@ -25,7 +25,8 @@
         label: "Ship anywhere in India",
         note: "Delivered in 4–7 working days",
         fee: 60,
-        freeAbove: 599 // shipping becomes free when the order subtotal is at least this
+        freeAbove: 599, // shipping becomes free when the order subtotal is at least this
+        states: [] // empty = all of India. To send only to some states, list them: ["Haryana", "Delhi"]
       }
     },
 

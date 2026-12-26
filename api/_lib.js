@@ -77,6 +77,8 @@ function readCustomer(c, method) {
     if (p.line2.length < 2) throw problem("Please add your area or street.", "line2");
     if (p.city.length < 2) throw problem("Please add your town or city.", "city");
     if (!STATES.includes(p.state)) throw problem("Please choose your state.", "state");
+    const area = (CATALOG.delivery.india || {}).states || [];
+    if (area.length && !area.includes(p.state)) throw problem("We don't deliver to " + p.state + " yet, only in " + area.join(" and ") + ".", "state");
   }
   return p;
 }
@@ -96,6 +98,7 @@ function priceOrder(body) {
   const subtotal = lines.reduce((s, l) => s + l.total, 0);
   const method = body.delivery === "india" ? "india" : "campus";
   const d = CATALOG.delivery[method];
+  if (!d) throw problem("We deliver only on campus for now.");
   const shipping = d.freeAbove && subtotal >= d.freeAbove ? 0 : d.fee;
   const customer = readCustomer(body.customer || {}, method);
   return { lines, subtotal, shipping, total: subtotal + shipping, delivery: method, deliveryLabel: d.label, customer };
@@ -147,6 +150,14 @@ async function razorpay(method, path, body) {
   return json;
 }
 
+// Razorpay collects the money by itself, even if the customer closes the page right after paying.
+// A payment the bank confirms more than an hour late is not taken: it goes back to the customer
+// after 5 days (7200 minutes) unless someone collects it by hand in the Razorpay dashboard.
+const COLLECT = {
+  capture: "automatic",
+  capture_options: { automatic_expiry_period: 60, manual_expiry_period: 7200, refund_speed: "normal" },
+};
+
 function verifySignature(rzpOrderId, paymentId, signature) {
   const expected = crypto.createHmac("sha256", RZP_KEY_SECRET).update(rzpOrderId + "|" + paymentId).digest("hex");
   const a = Buffer.from(expected);
@@ -173,5 +184,5 @@ async function recordOrder(order) {
 
 module.exports = {
   CATALOG, STATES, RZP_KEY_ID, razorpayEnabled, isTestMode, send, readBody, priceOrder, newOrderId, orderNotes,
-  razorpay, verifySignature, recordOrder,
+  razorpay, COLLECT, verifySignature, recordOrder,
 };

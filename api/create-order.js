@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
   const orderId = L.newOrderId();
   const notes = L.orderNotes(orderId, order);
   try {
-    const o = await L.razorpay("POST", "/orders", { amount: Math.round(order.total * 100), currency: "INR", receipt: orderId, notes });
+    const o = await L.razorpay("POST", "/orders", { amount: Math.round(order.total * 100), currency: "INR", receipt: orderId, notes, payment: L.COLLECT });
     return L.send(res, 200, {
       orderId, order_id: o.id, amount: o.amount, currency: o.currency, keyId: L.RZP_KEY_ID, notes,
       subtotal: order.subtotal, shipping: order.shipping, total: order.total, testMode: L.isTestMode(),
