@@ -739,7 +739,7 @@ $$(".jumpy").forEach(el=>hopIO.observe(el));
 // ---------- the home story: the trip through space, then one scene per flavour ----------
 // Built to be quick. Every scene is made ready ahead of time (packet, heap, ingredients), so a scroll only switches layers
 // and the graphics chip moves them. Popcorn is drawn only while it moves: once it has landed, nothing runs.
-const hero=$("#hero"),cv=$("#world");let g=null,W=0,H=0,DPR=1,KR=20,bodies=[],running=false,lastT=0,pointer=null,CUR=null,scene=-1,stepAt=0,restT=0,pourN=0,floor=null;
+const hero=$("#hero"),cv=$("#world");let g=null,W=0,H=0,DPR=1,KR=20,bodies=[],running=false,lastT=0,pointer=null,CUR=null,scene=-1,stepAt=0,nextT=0,restT=0,pourN=0,floor=null;
 const ez=p=>p<=0?0:p>=1?1:p*p*(3-2*p),GRAV=.5,REST=.3,ST4=4;
 const ORDER=["confetti","crunchy-litchi","caramel-krisp","double-choco-fudge","blueberry","matcha","chilli-caramel","garlic-cheese","cheddar-cheese","cheesy-sriracha","sriracha-spice"];
 const NS=2+ORDER.length;
@@ -878,7 +878,7 @@ const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:700}):se
 const calmly=()=>new Promise(r=>{const t=performance.now(),go=()=>scene>=2||document.readyState=="complete"&&performance.now()-t>1400?r():setTimeout(go,120);go()});
 let preOn=false;async function preload(){if(preOn)return;preOn=true;for(const [k,s] of ORDER.entries()){if(k==2)await calmly();const L=make(s);await L.ready;await new Promise(r=>idle(()=>{if(W&&homeOn())bedOf(s);r()}));L.pk.querySelectorAll("img").forEach(i=>i.decode&&i.decode().catch(()=>{}))}ahead()}
 function setScene(i){
- if(i===scene)return;const prev=scene;scene=i;const f=i>=2?by[ORDER[i-2]]:null,now=performance.now(),quick=!!f&&prev>=2&&now-stepAt<330;stepAt=now;clearTimeout(restT);
+ clearTimeout(nextT);if(i===scene)return;const prev=scene;scene=i;const f=i>=2?by[ORDER[i-2]]:null,now=performance.now(),quick=!!f&&prev>=2&&now-stepAt<330;stepAt=now;clearTimeout(restT);
  paper(f?f.bg:"#060205");hero.dataset.s=f?"f":0;hero.classList.toggle("dark",!!f&&isDark(f));hero.classList.toggle("quick",quick);hero.style.setProperty("--sink",f?f.ink:"#F6EAD3");
  DOTS.forEach((e,k)=>{e.classList.toggle("lit",!!f&&k<=i-2);e.classList.toggle("now",!!f&&k==i-2)});
  const n=$("#hint");n.classList.remove("away");n.textContent=i<2?"come closer ↓":i<NS-1?"Next one ↓":`That was all ${ORDER.length} ↓`;
@@ -902,38 +902,45 @@ document.addEventListener("selectionchange",()=>{const sel=getSelection();if(sel
 function jumpTop(){scrollTo(0,0)}
 function syncLock(){const on=homeOn()&&scene<NS-1,r=document.documentElement;if(r.classList.contains("lockscroll")!==on){r.classList.toggle("lockscroll",on);r.classList.toggle("instory",on)}}
 addEventListener("scroll",()=>{if(homeOn()&&scene<NS-1&&scrollY>0)jumpTop()},{passive:true});
-// ---- scrolling through the flavours: one swipe is one flavour, at once, and nothing waits for an animation.
-// Swipe again and the next one is there. Only a very hard swipe, or fingers that keep moving, go on by themselves, one after one.
-// It always stops at the last flavour.
+// ---- scrolling through the flavours: one scroll is ONE flavour, however hard, long or uneven it is. What is left of it moves nothing,
+// so nobody flies past a flavour. The next scroll brings the next flavour at once; each one stays at least STAY ms, and a scroll that
+// comes sooner waits for that. It always stops at the last flavour.
+const STAY=420;
 const atTop=()=>scrollY<4;
 // the trip through space is one way: once you have landed, scrolling up stops at the first flavour
 const minScene=()=>scene>=2?2:scene;
 const wants=d=>homeOn()&&atTop()&&(d>0?scene<NS-1:scene>minScene());
 function stepScene(d){const n=Math.max(minScene(),Math.min(NS-1,scene+d));if(n===scene)return false;setScene(n);return true}
-let acc=0,lastW=0,lastM=0,low=0,peak=0,ups=0,fresh=true,glide=false,wheelTop=false;
-// a pause means a new swipe, but not when the page itself was stuck for a moment: the heartbeat (only while you swipe) knows how long it was
+function go(d){clearTimeout(nextT);const w=stepAt+STAY-performance.now();if(w<=0)stepScene(d);else nextT=setTimeout(()=>{if(!document.body.classList.contains("open")&&wants(d))stepScene(d)},w)}
+let acc=0,lastW=0,lastM=0,low=0,peak=0,hi=0,eq=0,dir=0,back=0,born=0,pace=0,rested=0,used=false,wheelTop=false;
+// a pause means a new scroll, but not when the page itself was stuck for a moment: the heartbeat (only while you scroll) knows how long it was
 let alive=0,stuck=0,beat=0,seenW=0;const slow=g=>g>70?g:0,pulse=()=>{const t=performance.now();stuck+=slow(t-alive);alive=t;beat=t-seenW<700?requestAnimationFrame(pulse):0};
 function frozen(){const t=performance.now(),f=beat?stuck+slow(t-alive):0;stuck=0;alive=seenW=t;if(!beat)beat=requestAnimationFrame(pulse);return f}
-const hush=()=>{acc=0;fresh=false;glide=true;peak=low=lastM=1e4;lastW=performance.now()}; // just landed: what is left of the swipe moves nothing
-addEventListener("wheel",e=>{if(!homeOn()||document.body.classList.contains("open")||e.ctrlKey)return;const px=e.deltaY*(e.deltaMode==1?18:e.deltaMode==2?innerHeight:1),d=Math.sign(px);if(!d)return;
- const now=e.timeStamp||performance.now(),gap=now-lastW,m=Math.abs(px);
- if(scene===0){e.preventDefault();lastW=now;SPC.push(Math.max(-.08,Math.min(.08,px/1500)));return}
- // a new swipe: after a pause, in the other direction, or a fresh push while the old one is still gliding out.
- // A mouse wheel sends equal, big steps: each one is a flavour. Fingers that keep moving speed up now and then, a glide only slows down
- const notch=m>=50&&(m===lastM||gap>200&&m>=90),start=gap-frozen()>200||gap>1200||(acc&&Math.sign(acc)!==d)||(low<peak*.8&&m>=low*2+14&&m>lastM&&now-stepAt>90);
- ups=start?0:m>lastM+.5?ups+1:ups*.93;lastW=now;lastM=m;
- if(start){acc=0;peak=low=m;fresh=true;glide=false;wheelTop=atTop()}else if(m>peak)peak=low=m;else low=Math.min(low,m); // low: how far the swipe has slowed down since its fastest moment
- if(!wants(d)){if(glide&&homeOn()&&atTop())e.preventDefault();return} // the end of a swipe never throws you past the last flavour
- if(d<0&&scene===NS-1&&!wheelTop){e.preventDefault();return} // coming up from the end section stops on the last flavour
- e.preventDefault();acc+=px;const go=fresh||notch?14:ups>2?240:1500,since=now-stepAt;if(Math.abs(acc)>=go&&since>=(fresh?50:notch?70:200)){acc=0;fresh=false;glide=true;stepScene(d)}},{passive:false});
-let ty0=null,sy=0,sv=0,sT=0,tS=0,touchTop=false,first=true;const canStep=d=>wants(d)&&!(d<0&&scene===NS-1&&!touchTop);
-addEventListener("touchstart",e=>{if(document.body.classList.contains("open")){ty0=null;return}ty0=sy=e.touches[0].clientY;sv=0;first=true;sT=tS=e.timeStamp;touchTop=atTop();if(scene===0)SPC.fling(0)},{passive:true});
+const hush=()=>{used=did=true;acc=lastM=low=peak=hi=eq=back=pace=rested=0;dir=1;born=lastW=performance.now()}; // just landed: what is left of the scroll moves nothing
+addEventListener("wheel",e=>{if(!homeOn()||document.body.classList.contains("open")||e.ctrlKey)return;const px=e.deltaY*(e.deltaMode==1?18:e.deltaMode==2?innerHeight:1),d=Math.sign(px),now=e.timeStamp||performance.now(),gap=now-lastW;lastW=now;
+ if(scene===0){if(d){e.preventDefault();SPC.push(Math.max(-.08,Math.min(.08,px/1500)))}return}
+ const hang=frozen(),rest=gap-hang,m=Math.abs(px);if(rest>180)rested=Math.max(rested,rest);if(!d)return;
+ // a mouse wheel sends equal, big steps; a trackpad sends a stream that swells and glides out
+ eq=m>=40&&m===lastM?eq+1:0;lastM=m;back=d===dir?0:back+m;const lines=e.deltaMode==1,pause=rested>(lines||eq?280:180),turn=d!==dir&&back>=14;
+ if(d!==dir&&!turn&&!pause){if(atTop()&&(used||wants(dir)))e.preventDefault();return} // only a trembling finger
+ // v is the speed, so events that the browser has put together don't look like a push. valley: after the push, the scroll has slowed down almost to nothing
+ const v=m*16/Math.max(8,Math.min(80,rest)+hang),early=now-born<240,valley=!early&&peak>=10&&low<=Math.max(5,peak*.2);if(valley&&v>=low*2.5+8)hi++;
+ const start=pause||turn||used&&(hi>1                 // a clear new push after the valley
+  ||(lines||eq>1)&&(now-stepAt>700||rest>150&&pace&&rest>pace*2.2));  // a mouse wheel that turns on and on, or its next turn
+ if(start){if(used||rested>700||turn||d!==dir)acc=0;used=false;dir=d;born=now;rested=pace=back=hi=0;peak=low=v;wheelTop=atTop()}
+ else{pace=pace?pace*.6+gap*.4:gap;if(early||!valley&&v>peak){peak=Math.max(peak,v);low=v}else if(v<low){low=v;hi=0}}
+ if(!wants(d)){if(used&&atTop())e.preventDefault();return} // the end of a scroll never throws you past the last flavour
+ e.preventDefault();if(d<0&&scene===NS-1&&!wheelTop)return; // coming up from the end section stops on the last flavour
+ acc+=px;if(!used&&Math.abs(acc)>=14){used=true;go(d)}},{passive:false});
+// a finger: one touch is one flavour
+let ty0=null,sy=0,sv=0,sT=0,touchTop=false,did=false;const canStep=d=>wants(d)&&!(d<0&&scene===NS-1&&!touchTop);
+addEventListener("touchstart",e=>{if(document.body.classList.contains("open")){ty0=null;return}ty0=sy=e.touches[0].clientY;sv=0;did=false;sT=e.timeStamp;touchTop=atTop();if(scene===0)SPC.fling(0)},{passive:true});
 addEventListener("touchmove",e=>{if(ty0==null||!homeOn())return;const y=e.touches[0].clientY,n=e.timeStamp;if(scene===0){e.preventDefault();const k=(sy-y)/(innerHeight*1.5);sv=sv*.6+k/Math.max(8,n-sT)*.4;sy=y;sT=n;SPC.push(k);return}
- const dy=ty0-y,d=Math.sign(dy);if(!d)return;if(canStep(d)){e.preventDefault();if(Math.abs(dy)>(first?22:Math.max(150,innerHeight*.26))&&n-stepAt>(first?50:200)&&(first||n-tS>600)){first=false;ty0=y;stepScene(d)}}else if(!first&&atTop()&&e.cancelable)e.preventDefault()},{passive:false});
+ const dy=ty0-y,d=Math.sign(dy);if(!d)return;if((did||canStep(d))&&atTop()&&e.cancelable)e.preventDefault();if(!did&&canStep(d)&&Math.abs(dy)>22){did=true;go(d)}},{passive:false});
 addEventListener("touchend",e=>{if(ty0==null)return;ty0=null;if(homeOn()&&scene===0&&e.timeStamp-sT<90)SPC.fling(sv)});
-addEventListener("keydown",e=>{if(!homeOn()||document.body.classList.contains("open")||isField(e.target))return;const d=["ArrowDown","PageDown"," "].includes(e.key)?1:["ArrowUp","PageUp"].includes(e.key)?-1:0;if(!d)return;if(scene===0){e.preventDefault();SPC.push(d*.14);return}if(wants(d)){e.preventDefault();if(performance.now()-stepAt>90)stepScene(d)}});
+addEventListener("keydown",e=>{if(!homeOn()||document.body.classList.contains("open")||isField(e.target))return;const d=["ArrowDown","PageDown"," "].includes(e.key)?1:["ArrowUp","PageUp"].includes(e.key)?-1:0;if(!d)return;if(scene===0){e.preventDefault();SPC.push(d*.14);return}if(wants(d)){e.preventDefault();if(!e.repeat||performance.now()-stepAt>700)go(d)}});
 $("#skip").addEventListener("click",()=>SPC.leave());
-$("#hint").addEventListener("click",()=>{if(scene===0)SPC.fly();else if(scene<NS-1)stepScene(1);else $(".aim").scrollIntoView({behavior:"smooth"})});
+$("#hint").addEventListener("click",()=>{if(scene===0)SPC.fly();else if(scene<NS-1)go(1);else $(".aim").scrollIntoView({behavior:"smooth"})});
 // pointer: your cursor shoves popcorn; a tap pops more
 hero.addEventListener("pointermove",e=>{if(!bodies.length)return;const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(pointer){const v=Math.hypot(x-pointer.x,y-pointer.y);if(v>6)wakeNear(x,y,KR*2,Math.min(4,v*.2))}pointer={x,y}});
 hero.addEventListener("pointerleave",()=>pointer=null);
