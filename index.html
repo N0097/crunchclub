@@ -912,23 +912,24 @@ const minScene=()=>scene>=2?2:scene;
 const wants=d=>homeOn()&&atTop()&&(d>0?scene<NS-1:scene>minScene());
 function stepScene(d){const n=Math.max(minScene(),Math.min(NS-1,scene+d));if(n===scene)return false;setScene(n);return true}
 function go(d){clearTimeout(nextT);const w=stepAt+STAY-performance.now();if(w<=0)stepScene(d);else nextT=setTimeout(()=>{if(!document.body.classList.contains("open")&&wants(d))stepScene(d)},w)}
-let acc=0,lastW=0,lastM=0,low=0,peak=0,hi=0,eq=0,dir=0,back=0,born=0,pace=0,rested=0,used=false,wheelTop=false;
+let acc=0,lastW=0,lastM=0,low=0,peak=0,lowM=0,peakM=0,hi=0,eq=0,dir=0,back=0,born=0,pace=0,rested=0,used=false,wheelTop=false;
 // a pause means a new scroll, but not when the page itself was stuck for a moment: the heartbeat (only while you scroll) knows how long it was
 let alive=0,stuck=0,beat=0,seenW=0;const slow=g=>g>70?g:0,pulse=()=>{const t=performance.now();stuck+=slow(t-alive);alive=t;beat=t-seenW<700?requestAnimationFrame(pulse):0};
 function frozen(){const t=performance.now(),f=beat?stuck+slow(t-alive):0;stuck=0;alive=seenW=t;if(!beat)beat=requestAnimationFrame(pulse);return f}
-const hush=()=>{used=did=true;acc=lastM=low=peak=hi=eq=back=pace=rested=0;dir=1;born=lastW=performance.now()}; // just landed: what is left of the scroll moves nothing
+const hush=()=>{used=did=true;acc=lastM=low=peak=lowM=peakM=hi=eq=back=pace=rested=0;dir=1;born=lastW=performance.now()}; // just landed: what is left of the scroll moves nothing
 addEventListener("wheel",e=>{if(!homeOn()||document.body.classList.contains("open")||e.ctrlKey)return;const px=e.deltaY*(e.deltaMode==1?18:e.deltaMode==2?innerHeight:1),d=Math.sign(px),now=e.timeStamp||performance.now(),gap=now-lastW;lastW=now;
  if(scene===0){if(d){e.preventDefault();SPC.push(Math.max(-.08,Math.min(.08,px/1500)))}return}
  const hang=frozen(),rest=gap-hang,m=Math.abs(px);if(rest>180)rested=Math.max(rested,rest);if(!d)return;
  // a mouse wheel sends equal, big steps; a trackpad sends a stream that swells and glides out
  eq=m>=40&&m===lastM?eq+1:0;lastM=m;back=d===dir?0:back+m;const lines=e.deltaMode==1,pause=rested>(lines||eq?280:180),turn=d!==dir&&back>=14;
  if(d!==dir&&!turn&&!pause){if(atTop()&&(used||wants(dir)))e.preventDefault();return} // only a trembling finger
- // v is the speed, so events that the browser has put together don't look like a push. valley: after the push, the scroll has slowed down almost to nothing
- const v=m*16/Math.max(8,Math.min(80,rest)+hang),early=now-born<240,valley=!early&&peak>=10&&low<=Math.max(5,peak*.2);if(valley&&v>=low*2.5+8)hi++;
+ // valley: after the push, the scroll has slowed down almost to nothing. Steps (m) and speed (v) both have to say so, because
+ // a busy computer hands over steps late, in bursts or put together
+ const v=m*16/Math.max(8,Math.min(80,rest)+hang),early=now-born<240,valley=!early&&peak>=10&&low<=Math.max(5,peak*.2)&&lowM<=Math.max(5,peakM*.25);if(valley&&v>=low*2.5+8&&m>=lowM*2+4)hi++;
  const start=pause||turn||used&&(hi>1                 // a clear new push after the valley
   ||(lines||eq>1)&&(now-stepAt>700||rest>150&&pace&&rest>pace*2.2));  // a mouse wheel that turns on and on, or its next turn
- if(start){if(used||rested>700||turn||d!==dir)acc=0;used=false;dir=d;born=now;rested=pace=back=hi=0;peak=low=v;wheelTop=atTop()}
- else{pace=pace?pace*.6+gap*.4:gap;if(early||!valley&&v>peak){peak=Math.max(peak,v);low=v}else if(v<low){low=v;hi=0}}
+ if(start){if(used||rested>700||turn||d!==dir)acc=0;used=false;dir=d;born=now;rested=pace=back=hi=0;peak=low=v;peakM=lowM=m;wheelTop=atTop()}
+ else{pace=pace?pace*.6+gap*.4:gap;if(early||!valley&&v>peak){peak=Math.max(peak,v);low=v}else if(v<low){low=v;hi=0}if(early||!valley&&m>peakM){peakM=Math.max(peakM,m);lowM=m}else if(m<lowM){lowM=m;hi=0}}
  if(!wants(d)){if(used&&atTop())e.preventDefault();return} // the end of a scroll never throws you past the last flavour
  e.preventDefault();if(d<0&&scene===NS-1&&!wheelTop)return; // coming up from the end section stops on the last flavour
  acc+=px;if(!used&&Math.abs(acc)>=14){used=true;go(d)}},{passive:false});
