@@ -5,8 +5,9 @@
  * The website and the payment server both read prices from here,
  * so a customer can never change the price in their browser.
  *
- * Flavours are the real ones. Prices are the selling prices from the team's
- * cost sheet (December 2026), in rupees. Sweetened flavours and Chilli Caramel
+ * Flavours are the real ones. "prices" is what the customer pays, "mrp" is the MRP printed on the packet, both in
+ * rupees (set on 29 December 2026). The website says "25% off", so every price must be at least 25% below its MRP.
+ * Change an MRP here only together with the printed packets. Sweetened flavours and Chilli Caramel
  * come in 150 g pouches; the other savoury flavours come in 90 g and 130 g pouches.
  */
 (function (root) {
@@ -49,7 +50,8 @@
                 "name": "Crunchy Litchi",
                 "tagline": "Sweet, floral litchi on a crunchy shell.",
                 "description": "Sweet, floral litchi on a crunchy shell.",
-                "prices": {"150g": 269},
+                "prices": {"150g": 299},
+                "mrp": {"150g": 399},
                 "colors": [
                       "#F3C3C6",
                       "#F3C3C6"
@@ -63,7 +65,8 @@
                 "name": "Caramel Krisp",
                 "tagline": "Golden caramel coating with a proper crackle.",
                 "description": "Golden caramel coating with a proper crackle.",
-                "prices": {"150g": 229},
+                "prices": {"150g": 249},
+                "mrp": {"150g": 339},
                 "colors": [
                       "#E8C08A",
                       "#E8C08A"
@@ -77,7 +80,8 @@
                 "name": "Double Choco Fudge",
                 "tagline": "Chocolate on chocolate. Fudge-level rich.",
                 "description": "Chocolate on chocolate. Fudge-level rich.",
-                "prices": {"150g": 229},
+                "prices": {"150g": 249},
+                "mrp": {"150g": 339},
                 "colors": [
                       "#4A2418",
                       "#4A2418"
@@ -91,7 +95,8 @@
                 "name": "Blueberry",
                 "tagline": "Bright, fruity blueberry sweetness.",
                 "description": "Bright, fruity blueberry sweetness.",
-                "prices": {"150g": 279},
+                "prices": {"150g": 299},
+                "mrp": {"150g": 399},
                 "colors": [
                       "#CDA9C9",
                       "#CDA9C9"
@@ -105,7 +110,8 @@
                 "name": "Confetti",
                 "tagline": "Every piece a different colour.",
                 "description": "Every piece a different colour.",
-                "prices": {"150g": 299},
+                "prices": {"150g": 349},
+                "mrp": {"150g": 469},
                 "colors": [
                       "#1E4A37",
                       "#1E4A37"
@@ -119,7 +125,8 @@
                 "name": "Matcha",
                 "tagline": "Green tea, sweet and a little earthy.",
                 "description": "Green tea, sweet and a little earthy.",
-                "prices": {"150g": 299},
+                "prices": {"150g": 349},
+                "mrp": {"150g": 469},
                 "colors": [
                       "#C6D7A0",
                       "#C6D7A0"
@@ -133,7 +140,8 @@
                 "name": "Chilli Caramel",
                 "tagline": "Chilli and caramel. The kick first, then a warm sweetness.",
                 "description": "Chilli and caramel. The kick first, then a warm sweetness.",
-                "prices": {"150g": 219},
+                "prices": {"150g": 249},
+                "mrp": {"150g": 339},
                 "colors": [
                       "#7E2A19",
                       "#7E2A19"
@@ -147,7 +155,8 @@
                 "name": "Garlic Cheese",
                 "tagline": "Toasty garlic and cheese in every handful.",
                 "description": "Toasty garlic and cheese in every handful.",
-                "prices": {"90g": 149, "130g": 199},
+                "prices": {"90g": 179, "130g": 239},
+                "mrp": {"90g": 239, "130g": 319},
                 "colors": [
                       "#F2E2A8",
                       "#F2E2A8"
@@ -161,7 +170,8 @@
                 "name": "Cheddar Cheese",
                 "tagline": "Sharp, salty cheddar, edge to edge.",
                 "description": "Sharp, salty cheddar, edge to edge.",
-                "prices": {"90g": 179, "130g": 249},
+                "prices": {"90g": 199, "130g": 279},
+                "mrp": {"90g": 269, "130g": 379},
                 "colors": [
                       "#F5C24D",
                       "#F5C24D"
@@ -175,7 +185,8 @@
                 "name": "Cheesy Sriracha",
                 "tagline": "Cheese first, then the sriracha kicks in.",
                 "description": "Cheese first, then the sriracha kicks in.",
-                "prices": {"90g": 179, "130g": 249},
+                "prices": {"90g": 199, "130g": 279},
+                "mrp": {"90g": 269, "130g": 379},
                 "colors": [
                       "#F29A55",
                       "#F29A55"
@@ -189,7 +200,8 @@
                 "name": "Sriracha Spice",
                 "tagline": "Straight sriracha heat. For the brave.",
                 "description": "Straight sriracha heat. For the brave.",
-                "prices": {"90g": 149, "130g": 189},
+                "prices": {"90g": 179, "130g": 239},
+                "mrp": {"90g": 239, "130g": 319},
                 "colors": [
                       "#A3241A",
                       "#A3241A"

@@ -7,13 +7,13 @@ var FACTS = {
     ing: "Candy Sugar (Cane Sugar, Artificial Flavouring Substances, Synthetic Food Colour (INS 124)), Popped Maize Kernels, Basic Mix (Corn Syrup Solids, Sugar, Emulsifier [INS 322 – Soy Lecithin], Acidity Regulator [INS 336(ii) – Potassium Hydrogen Tartrate]), Refined Sunflower Oil.",
     decl: "CONTAINS PERMITTED SYNTHETIC FOOD COLOUR (INS 124) AND ADDED FLAVOUR (ARTIFICIAL FLAVOURING SUBSTANCES – LITCHI).",
     contains: "Soy",
-    nut: [["Energy", 428.63, "kcal"], ["Protein", 2.41, "g"], ["Total Fat", 10.73, "g"], ["Saturated Fat", 2.3, "g"], ["Trans Fat", 0, "g"], ["Cholesterol", 0, "mg"], ["Total Carbohydrate", 84.78, "g"], ["Total Sugar", 53.63, "g"], ["Added Sugar", 46.77, "g"], ["Sodium", 28.43, "mg"]]
+    nut: [["Energy", 428.63, "kcal"], ["Protein", 2.41, "g"], ["Total Fat", 10.73, "g"], ["Saturated Fat", 2.3, "g"], ["Trans Fat", 0, "g"], ["Total Carbohydrate", 84.78, "g"], ["Total Sugar", 53.63, "g"], ["Added Sugar", 46.77, "g"], ["Sodium", 28.43, "mg"]]
   },
   "caramel-krisp": {
     ing: "Brown Cane Sugar, Caramel Mix (Corn Syrup Solids, Brown Sugar, Dark Molasses Granules [Cane Sugar, Molasses, Caramel Colour], Emulsifier (Soy Lecithin – INS 322), Acidity Regulator (Cream of Tartar – INS 336(ii))), Popped Maize Kernels, Refined Sunflower Oil.",
     decl: "CONTAINS PERMITTED NATURAL COLOUR (CARAMEL).",
     contains: "Soy",
-    nut: [["Energy", 445.16, "kcal"], ["Protein", 1.86, "g"], ["Total Fat", 13.96, "g"], ["Saturated Fat", 3, "g"], ["Trans Fat", 0, "g"], ["Cholesterol", 0, "mg"], ["Total Carbohydrate", 81.87, "g"], ["Total Sugar", 53.03, "g"], ["Added Sugar", 43.55, "g"], ["Sodium", 25.13, "mg"]]
+    nut: [["Energy", 445.16, "kcal"], ["Protein", 1.86, "g"], ["Total Fat", 13.96, "g"], ["Saturated Fat", 3, "g"], ["Trans Fat", 0, "g"], ["Total Carbohydrate", 81.87, "g"], ["Total Sugar", 53.03, "g"], ["Added Sugar", 43.55, "g"], ["Sodium", 25.13, "mg"]]
   },
   "double-choco-fudge": {
     ing: "Brown Cane Sugar, Caramel Mix (Corn Syrup Solids, Brown Sugar, Dark Molasses Granules [Cane Sugar, Molasses, Caramel Colour], Emulsifier (Soy Lecithin – INS 322), Acidity Regulator (Cream of Tartar – INS 336(ii))), Popped Maize Kernels, Refined Sunflower Oil, Milk Chocolate (Sugar, Hydrogenated Vegetable Oil (Palm Kernel Oil), Milk Solids, Cocoa Solids, Emulsifier (INS 322), Emulsifier (INS 492), Emulsifier (INS 476), Nature-Identical Flavouring Substances (Vanillin, Condensed Milk, Dark Chocolate)), White Chocolate (Sugar, Hydrogenated Vegetable Oil (Palm Kernel Oil), Milk Solids, Anhydrous Milk Fat, Emulsifier (INS 322), Emulsifier (INS 476), Nature-Identical Flavouring Substance (Vanillin), Colour (INS 171)).",
@@ -25,7 +25,7 @@ var FACTS = {
     ing: "Basic Mix (Corn Syrup Solids, Sugar, Emulsifier (Soy Lecithin – INS 322), Acidity Regulator (Cream of Tartar – INS 336(ii))), White Sugar, Maize Kernels, Refined Sunflower Oil, Flavour and Colour Emulsion (Water, Propylene Glycol, Stabilizer (Xanthan Gum – INS 415), Synthetic Food Colours (INS 129 – Allura Red AC, INS 133 – Brilliant Blue FCF), Alcohol, Preservative (Potassium Sorbate – INS 202), Natural and Artificial Flavouring Substances).",
     decl: "CONTAINS PERMITTED SYNTHETIC FOOD COLOURS (INS 129, INS 133) AND ADDED FLAVOURS (NATURAL AND ARTIFICIAL FLAVOURING SUBSTANCES – BLUEBERRY).",
     contains: "Soy",
-    nut: [["Energy", 434.52, "kcal"], ["Protein", 3.91, "g"], ["Total Fat", 11.58, "g"], ["Saturated Fat", 3.06, "g"], ["Trans Fat", 0, "g"], ["Cholesterol", 0, "mg"], ["Total Carbohydrate", 82.41, "g"], ["Total Sugar", 49.45, "g"], ["Added Sugar", 40.73, "g"], ["Sodium", 22.86, "mg"]]
+    nut: [["Energy", 434.52, "kcal"], ["Protein", 3.91, "g"], ["Total Fat", 11.58, "g"], ["Saturated Fat", 3.06, "g"], ["Trans Fat", 0, "g"], ["Total Carbohydrate", 82.41, "g"], ["Total Sugar", 49.45, "g"], ["Added Sugar", 40.73, "g"], ["Sodium", 22.86, "mg"]]
   },
   "confetti": {
     ing: "White Sugar, Basic Mix (Corn Syrup Solids, Sugar, Emulsifier (Soy Lecithin – INS 322), Acidity Regulator (Cream of Tartar – INS 336(ii))), Popped Maize Kernels, Refined Sunflower Oil, Yellow Colour (Beta-Carotene – INS 160a), Green Colour (Copper Chlorophyll – INS 141) and Rosemary Extract, Orange Colour (Paprika Extract – INS 160c) and Rosemary Extract, Blueberry Flavour and Colour Emulsion (Water, Propylene Glycol, Stabilizer (Xanthan Gum – INS 415), Colour (INS 163)), Orange Flavour (Nature-Identical Flavouring Substances, Antioxidant (Butylated Hydroxyanisole – INS 320)), Yellow Pineapple Flavour (Edible Sunflower Oil, Nature-Identical Flavouring Substances).",
