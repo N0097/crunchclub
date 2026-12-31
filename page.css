@@ -31,11 +31,11 @@ main.pg{flex:1 0 auto;width:100%;max-width:760px;margin:0 auto;padding:36px clam
 footer{padding:40px clamp(18px,6vw,80px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px;background:#561020 url(/img/ui/grain.webp?v=2);color:var(--cream)}
 footer .ft{flex-basis:100%;display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap}
 footer .fc{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.4}
-footer .fc a{color:var(--cream)}
+footer .fc a{color:var(--cream);padding:5px 0;margin:-1px 0}
 footer .fc b{color:var(--gold);font-weight:600}
 footer .fl{flex-basis:100%;font-size:13px;line-height:1.6;opacity:.85;max-width:90ch}
-footer .lg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
-footer .lg a{color:var(--cream);opacity:.85}
+footer .lg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:0 18px;font-size:14px}
+footer .lg a{color:var(--cream);opacity:.9;padding:9px 0}
 /* the name, as big as the screen, with popcorns peeking over it */
 .giant{flex:0 0 calc(100% + 2*clamp(18px,6vw,80px));margin:14px calc(-1*clamp(18px,6vw,80px)) 0;padding-bottom:max(6px,1.2vw);overflow:hidden}
 .gw{position:relative;width:93%;margin:0 auto;aspect-ratio:100/22.6}
@@ -43,12 +43,16 @@ footer .lg a{color:var(--cream);opacity:.85}
 .gw .nm{left:0;bottom:0;width:100%;transform:none;animation:none}
 @keyframes hopup{0%,84%,100%{transform:rotate(var(--r))}87%{transform:rotate(var(--r)) scale(1.1,.86)}92%{transform:translateY(-30%) rotate(calc(var(--r)*-1.6)) scale(.96,1.06)}96.5%{transform:rotate(var(--r)) scale(1.08,.9)}}
 @media(prefers-reduced-motion:reduce){.gw img,.lost{animation:none!important}}
-/* on a laptop the pointer is a popcorn */
+/* on a laptop the pointer is a popcorn; it grows over anything you can tap. Browsers swap a pointer above 32 px for the normal one close to the window's edge, so the small popcorn is its backup */
+:root{--cur:auto;--tap:pointer}
 @media(hover:hover) and (pointer:fine){
- html,body{cursor:url(/img/ui/cur.png) 16 16,auto;cursor:-webkit-image-set(url(/img/ui/cur.png) 1x,url(/img/ui/cur2.png) 2x) 16 16,auto;cursor:image-set(url(/img/ui/cur.png) 1x,url(/img/ui/cur2.png) 2x) 16 16,auto}
- a,button,summary,label,select,input[type=radio]{cursor:url(/img/ui/tap.png) 22 22,pointer;cursor:-webkit-image-set(url(/img/ui/tap.png) 1x,url(/img/ui/tap2.png) 2x) 22 22,pointer;cursor:image-set(url(/img/ui/tap.png) 1x,url(/img/ui/tap2.png) 2x) 22 22,pointer}
- input:not([type=radio]),textarea{cursor:text}
+ :root{--cur:url(/img/ui/cur.png) 16 16,auto;--tap:url(/img/ui/tap.png) 22 22,url(/img/ui/cur.png) 16 16,pointer}
+ @supports(cursor:-webkit-image-set(url(a.png) 1x) 1 1,auto){:root{--cur:-webkit-image-set(url(/img/ui/cur.png) 1x,url(/img/ui/cur2.png) 2x) 16 16,auto;--tap:-webkit-image-set(url(/img/ui/tap.png) 1x,url(/img/ui/tap2.png) 2x) 22 22,-webkit-image-set(url(/img/ui/cur.png) 1x,url(/img/ui/cur2.png) 2x) 16 16,pointer}}
+ @supports(cursor:image-set(url(a.png) 1x) 1 1,auto){:root{--cur:image-set(url(/img/ui/cur.png) 1x,url(/img/ui/cur2.png) 2x) 16 16,auto;--tap:image-set(url(/img/ui/tap.png) 1x,url(/img/ui/tap2.png) 2x) 22 22,image-set(url(/img/ui/cur.png) 1x,url(/img/ui/cur2.png) 2x) 16 16,pointer}}
 }
+html,body{cursor:var(--cur)}
+a,button,summary,label,select,input[type=radio],input[type=checkbox]{cursor:var(--tap)}
+input:not([type=radio]):not([type=checkbox]),textarea{cursor:text}
 /* page not found */
 .lost{display:block;width:min(230px,56vw);height:auto;margin:10px 0 26px;animation:look 3.2s ease-in-out infinite}
 @keyframes look{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateY(-6px)}}

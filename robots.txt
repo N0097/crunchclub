@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://crunchclub.in/sitemap.xml
+Sitemap: https://www.crunchclub.in/sitemap.xml
