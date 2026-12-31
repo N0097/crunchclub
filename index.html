@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://www.crunchclub.in/img/og.jpg?v=7">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Crunch Club", "alternateName": "Crunch Club Gourmet Popcorn", "url": "https://www.crunchclub.in/", "logo": "https://www.crunchclub.in/img/logo.png", "image": "https://www.crunchclub.in/img/og.jpg?v=7", "description": "Crunch Club is a gourmet popcorn brand from Masters' Union, Gurugram. 11 flavours, from Crunchy Litchi and Caramel Krisp to Chilli Caramel and Cheesy Sriracha. Pre-orders are open at 25% off, including the new Matcha and Confetti.", "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressRegion": "Haryana", "addressCountry": "IN"}}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Crunch Club", "alternateName": "Crunch Club Gourmet Popcorn", "url": "https://www.crunchclub.in/"}]</script>
 <link rel="icon" href="/favicon.svg">
-<script>/* a flavour page: ask for its picture before anything else */self.PV0="?v=7";{const s=location.hash.slice(1);if(/^[a-z]+(-[a-z]+)+$|^(blueberry|confetti|matcha)$/.test(s)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href="img/shop/"+s+"-0.webp"+PV0;l.fetchPriority="high";document.head.append(l)}}</script>
+<script>/* a flavour page: ask for its picture before anything else */self.PV0="?v=7";{const s=location.hash.slice(1);if(!s||s=="home")document.documentElement.classList.add("h0");if(/^[a-z]+(-[a-z]+)+$|^(blueberry|confetti|matcha)$/.test(s)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href="img/shop/"+s+"-0.webp"+PV0;l.fetchPriority="high";document.head.append(l)}}</script>
 <style>
 @font-face{font-family:"CCDisplay";src:url(font/display-black.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"CCText";src:url(font/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -85,6 +85,8 @@ header nav a:hover{transform:translateY(-2px) rotate(-2deg)}
 main{min-height:100vh;min-height:100svh} /* the footer never flashes at the top while a page loads */
 main>section{display:none}
 main>section.on{display:block}
+/* the first picture is dark space, not an empty bright page */
+.h0 #home{display:block}.h0 body{background:#060205}
 /* home story */
 .story{position:relative}
 .tapnote{cursor:var(--tap);border:0;font:inherit;color:var(--maroon)}
@@ -375,7 +377,6 @@ body.open .cur .x.pop img{animation:kout .4s .1s both}body.open .cur .x.pop span
 .sizes button{padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 2px currentColor;font-size:15px}
 .sizes button.on{background:var(--ink);color:var(--bg)}
 /* header */
-header nav a.xm{background:#1E4A37;color:#F6EAD3;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 /* end section */
 .aim .btnrow{margin-top:34px}.aim .btnrow .btn{margin-top:0}
 .aim .btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 3px currentColor}
@@ -429,12 +430,9 @@ footer .fc b{color:var(--gold);font-weight:600}
 .drawer .cta .btn{text-align:center;background:var(--cream);color:var(--maroon);box-shadow:0 5px 0 #C9B48F}
 .drawer .cta .btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 3px rgba(246,234,211,.8)}
 .drawer .cta .btn[disabled]{opacity:.6}
-/* Christmas launch */
-#christmas{background:#0E2A1E}
-.noxmas #christmas,.noxmas .xmas{background:var(--maroon) url(img/ui/grain.webp?v=2)}.noxmas .snow{display:none}
-.noxmas header nav a.xm{background:var(--cream);color:var(--maroon);box-shadow:0 2px 0 rgba(110,22,38,.25)}
-.xmas{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#24563F 0%,#163C2C 55%,#0E2A1E 100%);color:#F6EAD3}
-.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* the new flavours */
+#new{background:var(--maroon)}
+.newp{position:relative;min-height:100svh;overflow:hidden;background:var(--maroon) url(img/ui/grain.webp?v=2);color:#F6EAD3}
 .xin{position:relative;z-index:1;padding:130px clamp(18px,6vw,80px) 90px;max-width:1240px;margin:0 auto}
 .xk{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .xin h1{font-size:clamp(52px,9vw,140px);line-height:1;margin:12px 0 22px;max-width:11ch}
@@ -451,7 +449,6 @@ footer .fc b{color:var(--gold);font-weight:600}
 @media(max-width:560px){.xc{grid-template-columns:minmax(0,1fr)}.xc img{height:auto;min-height:0;aspect-ratio:1}.xc>div{padding:20px 22px 24px}}
 #cart h2{font-size:clamp(34px,9.5vw,44px)}
 .scopy .price{max-width:none}
-header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178,96,.85)}
 /* checkout */
 .co{max-width:1140px;margin:0 auto;padding:112px clamp(16px,4vw,40px) 90px}
 .co h1{font-size:clamp(50px,8vw,96px);margin-top:10px}
@@ -511,7 +508,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
 <body>
 <header>
   <a class="logo" href="#home" aria-label="Crunch Club home"><img id="logo" src="img/logo-s.webp" width="590" height="204" alt="crunch club, gourmet popcorn"></a>
-  <nav aria-label="Main"><a href="#christmas" class="xm" data-xt="Christmas|New">Christmas</a><a href="#products">Popcorns</a><a href="#about">About</a></nav>
+  <nav aria-label="Main"><a href="#new">New</a><a href="#products">Popcorns</a><a href="#about">About</a></nav>
   <button class="tubb" type="button" data-open="cart" id="tubb" aria-label="Your tub"><span class="tub" aria-hidden="true"><span id="tubk"></span><svg viewBox="0 0 62 52" aria-hidden="true"><path d="M3 4h56l-7 46H10z" fill="#F6EAD3"/><path d="M13 4h9l2 46h-7zM31 4h9l-2 46h-6zM50 4h9l-7 46h-7z" fill="#A92A40"/><path d="M3 4h56l-7 46H10z" fill="none" stroke="#6E1626" stroke-width="3.5" stroke-linejoin="round"/></svg></span><span class="n" id="cartn" aria-hidden="true"></span></button>
   <button class="burger" type="button" data-open="menu" aria-label="Open menu"><img src="img/ui/sriracha-spice.webp" alt="" width="96" height="92"></button>
 </header>
@@ -536,7 +533,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
     <div class="aim">
       <h2 class="d jumpy">so. which one first?</h2>
       <p>Crunch Club is a student-run popcorn brand from Masters' Union, Gurugram. Eleven flavours, sweet to fiery, and not one of them plain. Pre-orders are open, at 25% off.</p>
-      <div class="btnrow"><a class="btn" href="#products">Show me all 11</a><a class="btn ghost" href="#christmas">New: Matcha &amp; Confetti</a></div>
+      <div class="btnrow"><a class="btn" href="#products">Show me all 11</a><a class="btn ghost" href="#new">New: Matcha &amp; Confetti</a></div>
     </div>
   </section>
 
@@ -560,12 +557,11 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
 
   <section id="flavour"></section>
 
-  <section id="christmas">
-    <div class="xmas">
-      <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+  <section id="new">
+    <div class="newp">
       <div class="xin">
-        <p class="xk" data-xt="New this Christmas|Just landed">New this Christmas</p>
-        <h1 class="d jumpy" data-xt="two new flavours for christmas.|two new flavours. not plain either.">two new flavours for christmas.</h1>
+        <p class="xk">Just landed</p>
+        <h1 class="d jumpy">two new flavours. not plain either.</h1>
         <p class="xl">Meet Matcha and Confetti. Pre-order yours at 25% off, and we'll confirm your delivery date on WhatsApp.</p>
         <div class="xg" id="xg"></div>
       </div>
@@ -651,7 +647,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
   <button class="x pop" data-close aria-label="Close menu"><img src="img/ui/sriracha-spice.webp" alt=""><span aria-hidden="true">×</span></button>
   <nav>
     <a href="#home">home</a>
-    <a href="#christmas" style="color:var(--gold)" data-xt="christmas|new flavours">christmas</a>
+    <a href="#new" style="color:var(--gold)">new flavours</a>
     <button data-tog="pops" aria-expanded="true">popcorns <span>–</span></button>
     <div class="sub show" id="pops">
       <button data-tog="sw" aria-expanded="true">sweetened <span>–</span></button>
@@ -684,17 +680,13 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
 <script src="facts.js"></script>
 <script>
 (()=>{
-// Matcha and Confetti arrived on 25 December 2026; on 1 January the Christmas page turns into a new-flavours page by itself
-const XM=Date.now()<new Date("2027-01-01T00:00:00+05:30"),NEWX=XM?"New this Christmas":"New";
-document.documentElement.classList.toggle("noxmas",!XM);
-document.querySelectorAll("[data-xt]").forEach(e=>{e.textContent=e.dataset.xt.split("|")[XM?0:1]});
 const F=[
  {s:"crunchy-litchi",n:"Crunchy Litchi",k:"sweet",bg:"#F3C3C6",ink:"#6E1626",d:"A litchi that bites back."},
  {s:"caramel-krisp",n:"Caramel Krisp",k:"sweet",bg:"#E8C08A",ink:"#5A1220",d:"Your neighbours will hear this one."},
  {s:"double-choco-fudge",n:"Double Choco Fudge",k:"sweet",bg:"#4A2418",ink:"#F6EAD3",d:"Hide it. They'll still find it."},
  {s:"blueberry",n:"Blueberry",k:"sweet",bg:"#CDA9C9",ink:"#4A0D19",d:"Looks shy. Isn't."},
- {s:"confetti",n:"Confetti",k:"sweet",bg:"#1E4A37",ink:"#F6EAD3",x:NEWX,d:"Pick a colour. Any colour."},
- {s:"matcha",n:"Matcha",k:"sweet",bg:"#C6D7A0",ink:"#4A0D19",x:NEWX,d:"Calm popcorn. We're as surprised as you."},
+ {s:"confetti",n:"Confetti",k:"sweet",bg:"#1E4A37",ink:"#F6EAD3",x:"New",d:"Pick a colour. Any colour."},
+ {s:"matcha",n:"Matcha",k:"sweet",bg:"#C6D7A0",ink:"#4A0D19",x:"New",d:"Calm popcorn. We're as surprised as you."},
  {s:"chilli-caramel",n:"Chilli Caramel",k:"savoury",bg:"#7E2A19",ink:"#F6EAD3",d:"Chilli and caramel. The kick first, then a warm sweetness."},
  {s:"garlic-cheese",n:"Garlic Cheese",k:"savoury",bg:"#F2E2A8",ink:"#6E1626",d:"Garlic bread, but louder."},
  {s:"cheddar-cheese",n:"Cheddar Cheese",k:"savoury",bg:"#F5C24D",ink:"#5A1220",d:"Cheesy fingers guaranteed."},
@@ -707,7 +699,6 @@ const PRICES=Object.fromEntries(CAT.products.map(p=>[p.id,p.prices||{}])),MRPS=O
 const SIZEL={"150g":"150 g","90g":"90 g","130g":"130 g"};
 // where we deliver besides campus: nowhere (no "india" part in catalog.js), every state, or only the ones listed there
 const OUT=(CAT.delivery||{}).india,SENDTO=(OUT&&OUT.states)||[],AREA=SENDTO.length?SENDTO.join(" and "):"India",ONLY=OUT?"":" We don't deliver anywhere else yet.";
-const XMAS=new Set(["matcha","confetti"]);
 const WA="919315922987"; // pre-orders arrive on this WhatsApp number
 const rupee=n=>"₹"+Number(n).toLocaleString("en-IN");
 const sizesOf=s=>Object.keys(PRICES[s]||{});
@@ -1099,13 +1090,6 @@ $$("[data-open]").forEach(b=>b.onclick=()=>b.dataset.open=="cart"?openCart():ope
 document.addEventListener("click",e=>{const a=e.target.closest(".drawer a");if(a||e.target.closest("[data-close]"))closeDrawer(!a)});
 addEventListener("keydown",e=>{if(e.key=="Escape")closeDrawer(true)});
 
-// ---------- snow (the two Christmas flavours and the Christmas page) ----------
-const STORYSNOW=[],PAGESNOW=[];let snowLast=0;
-function snowFrame(c,w,h,arr){const now=performance.now(),dt=Math.min(50,now-(arr.t||now));arr.t=now;const n=Math.round(Math.min(80,w*h/15000));
- while(arr.length<n)arr.push({x:Math.random()*w,y:Math.random()*h,r:R(1,3.4),v:R(.3,1),s:R(0,6.28)});if(arr.length>n)arr.length=n;
- c.save();c.fillStyle="#fff";for(const f of arr){f.y+=f.v*dt/16;f.s+=.012*dt/16;f.x+=Math.sin(f.s)*.4;if(f.y>h+6){f.y=-6;f.x=Math.random()*w}if(f.x<-6)f.x=w+6;if(f.x>w+6)f.x=-6;
-  c.globalAlpha=.3+.5*(f.r/3.4);c.beginPath();c.arc(f.x,f.y,f.r,0,6.283);c.fill()}c.restore()}
-
 // ---------- pre-order cart ----------
 const CK="cc_preorder_v1";let cart=[];
 try{const v=JSON.parse(localStorage.getItem(CK)||"[]");if(Array.isArray(v))cart=v.map(i=>i&&i.size=="tin"?{...i,size:"150g"}:i)}catch(e){}
@@ -1238,25 +1222,22 @@ $("#ty").addEventListener("click",e=>{if(e.target.closest("[data-new]")){cart=[]
 function checkoutOn(){coDraw();if(payOn())loadRzp().catch(()=>{})}
 saveCart();
 
-// ---------- Christmas launch page ----------
+// ---------- the page of the new flavours ----------
 $("#xg").innerHTML=["matcha","confetti"].map(s=>{const f=by[s];return `<article class="xc bite${isDark(f)?" dark":""}" style="--c:${f.bg};--i:${f.ink}"><a class="tp" href="#${s}" tabindex="-1" aria-hidden="true"><img src="img/shop/m/${s}.webp${PV}" alt="" width="900" height="900" loading="lazy">${STK(f)}</a><div><div class="xn d">${f.n.toLowerCase()}</div><p>${f.d}</p><p class="price">${priceHTML(f)}</p><div class="btnrow"><button class="btn" type="button" data-buy="${s}" aria-label="Gimme ${f.n}, put it in my tub">Gimme</button><a class="btn ghost" href="#${s}">Details</a></div></div></article>`}).join("");
-let xRun=false;
-function xLoop(){if(!$("#christmas").classList.contains("on")){xRun=false;return}const c=$("#snow"),d=1,w=c.clientWidth,h=c.clientHeight;
- if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);snowFrame(x,w,h,PAGESNOW);requestAnimationFrame(xLoop)}
-function xmasOn(){if(!xRun&&!calm){xRun=true;requestAnimationFrame(xLoop)}
- const h=$("#christmas .jumpy");if(h){h.classList.remove("hop");void h.offsetWidth;h.classList.add("hop")}}
+function newOn(){const h=$("#new .jumpy");if(h){h.classList.remove("hop");void h.offsetWidth;h.classList.add("hop")}}
 
 // ---------- routing ----------
 const TITLE=document.title;
-function route(){let h=location.hash.slice(1)||"home";if(h=="new")h="christmas";let id=h;
+function route(){let h=location.hash.slice(1)||"home";if(h=="christmas")h="new"; // an old address
+ let id=h;
  if(by[h]){id="flavour";product(by[h])}
- else if(!["home","products","sweetened","savoury","about","christmas","checkout","thanks"].includes(h))id="home";
+ else if(!["home","products","sweetened","savoury","about","new","checkout","thanks"].includes(h))id="home";
  closeDrawer();$("header").classList.remove("small");$("#toast").classList.remove("on");if(id!="home")document.documentElement.style.backgroundColor="";parts=[]; // popcorn from the last page does not follow you
- $$("main>section").forEach(s=>s.classList.toggle("on",s.id==id));syncLock();
+ $$("main>section").forEach(s=>s.classList.toggle("on",s.id==id));document.documentElement.classList.remove("h0");syncLock();
  jumpTop();
  document.documentElement.classList.toggle("shop",id=="flavour");document.documentElement.classList.toggle("still",id=="checkout"||id=="thanks");$("header").classList.remove("veil");document.title=id=="flavour"?`${by[h].n} popcorn | Crunch Club`:id=="checkout"?"Checkout | Crunch Club":id=="thanks"?"Your order | Crunch Club":TITLE;
- setTheme(id=="flavour"?by[h]:["checkout","thanks"].includes(id)?{bg:"#F9F1E2",ink:"#5A1220"}:id=="christmas"?{bg:XM?"#163C2C":"#6E1626",ink:"#F6EAD3"}:null);
- if(id=="christmas")xmasOn();if(id=="checkout")checkoutOn();if(id=="thanks")thanks();
+ setTheme(id=="flavour"?by[h]:["checkout","thanks"].includes(id)?{bg:"#F9F1E2",ink:"#5A1220"}:id=="new"?{bg:"#6E1626",ink:"#F6EAD3"}:null);
+ if(id=="new")newOn();if(id=="checkout")checkoutOn();if(id=="thanks")thanks();
  $$(`#${id} .pagehead .jumpy`).forEach(el=>{el.classList.remove("hop");void el.offsetWidth;el.classList.add("hop")});
   if(id=="home"){requestAnimationFrame(()=>{layout();scene=-1;bodies=[];setScene(SPC.seen?2:0);wake();preload()})} // the trip plays once per visit; after that, home starts at the popcorn
 }
