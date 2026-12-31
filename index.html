@@ -23,6 +23,7 @@
 <meta name="twitter:image" content="https://www.crunchclub.in/img/og.jpg?v=7">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Crunch Club", "alternateName": "Crunch Club Gourmet Popcorn", "url": "https://www.crunchclub.in/", "logo": "https://www.crunchclub.in/img/logo.png", "image": "https://www.crunchclub.in/img/og.jpg?v=7", "description": "Crunch Club is a gourmet popcorn brand from Masters' Union, Gurugram. 11 flavours, from Crunchy Litchi and Caramel Krisp to Chilli Caramel and Cheesy Sriracha. Pre-orders are open at 25% off, including the new Matcha and Confetti.", "address": {"@type": "PostalAddress", "addressLocality": "Gurugram", "addressRegion": "Haryana", "addressCountry": "IN"}}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Crunch Club", "alternateName": "Crunch Club Gourmet Popcorn", "url": "https://www.crunchclub.in/"}]</script>
 <link rel="icon" href="/favicon.svg">
+<script>/* a flavour page: ask for its picture before anything else */self.PV0="?v=6";{const s=location.hash.slice(1);if(/^[a-z]+(-[a-z]+)+$|^(blueberry|confetti|matcha)$/.test(s)){const l=document.createElement("link");l.rel="preload";l.as="image";l.href="img/shop/"+s+"-0.webp"+PV0;l.fetchPriority="high";document.head.append(l)}}</script>
 <style>
 @font-face{font-family:"CCDisplay";src:url(font/display-black.woff2) format("woff2");font-weight:900;font-display:swap}
 @font-face{font-family:"CCText";src:url(font/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -81,6 +82,7 @@ header nav a:hover{transform:translateY(-2px) rotate(-2deg)}
 @media(hover:hover){.burger:hover{transform:rotate(-14deg) scale(1.08)}}
 @media(max-width:700px){header nav{display:none}.logo img{height:56px}header.small .logo img{transform:scale(.6)}header{gap:6px}.tubb{margin-left:auto}.toast{top:78px}.toast::before{right:78px}}
 /* views */
+main{min-height:100vh;min-height:100svh} /* the footer never flashes at the top while a page loads */
 main>section{display:none}
 main>section.on{display:block}
 /* home story */
@@ -391,6 +393,7 @@ footer .fc b{color:var(--gold);font-weight:600}
 .gw .nm,.gw.go .nm{left:0;bottom:0;width:100%;transform:none;animation:none}
 @keyframes hopup{0%,84%,100%{transform:rotate(var(--r))}87%{transform:rotate(var(--r)) scale(1.1,.86)}92%{transform:translateY(-30%) rotate(calc(var(--r)*-1.6)) scale(.96,1.06)}96.5%{transform:rotate(var(--r)) scale(1.08,.9)}}
 /* asleep: what an empty tub looks like */
+.inf dd a{display:inline-block;padding:4px 0}
 .nap{text-align:center;margin-top:46px}.nap img{display:block;width:min(270px,78%);height:auto;margin:0 auto}
 .nap p{font:900 clamp(30px,7vw,40px)/1 "CCDisplay",system-ui,sans-serif;letter-spacing:-.035em;text-transform:lowercase;margin:16px 0 22px;opacity:1}
 .drawer .nap .btn{background:var(--cream);color:var(--maroon);box-shadow:0 5px 0 #C9B48F}
@@ -575,7 +578,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
       <h1 class="d">checkout</h1>
       <p class="conote">This is a pre-order at 25% off. We'll confirm your delivery date on WhatsApp.</p>
       <p class="cotest" id="cotest" hidden>Test mode: no real money is taken.</p>
-      <div class="coe" id="coe" hidden><div class="nap"><img src="img/ui/sleep.webp" alt="Three popcorns, fast asleep" width="620" height="357" loading="lazy"><p>so quiet in here.</p><a class="btn" href="#products">Pick your crunch</a></div></div>
+      <div class="coe" id="coe" hidden><div class="nap"><img src="img/ui/sleep.webp" alt="Three popcorns, fast asleep" width="620" height="325" loading="lazy"><p>so quiet in here.</p><a class="btn" href="#products">Pick your crunch</a></div></div>
       <div class="cog" id="cog">
         <form class="cof" id="cof" novalidate>
           <div class="cb" role="group" aria-labelledby="ch1">
@@ -663,7 +666,7 @@ header nav a.xm{box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 0 0 1.5px rgba(226,178
 <aside class="drawer" id="cart" aria-label="Your tub">
   <button class="x" data-close aria-label="Close">×</button>
   <h2>your tub</h2>
-  <div id="cempty"><div class="nap"><img src="img/ui/sleep.webp" alt="Three popcorns, fast asleep" width="620" height="357" loading="lazy"><p>so quiet in here.</p><a class="btn" href="#products">Pick your crunch</a></div></div>
+  <div id="cempty"><div class="nap"><img src="img/ui/sleep.webp" alt="Three popcorns, fast asleep" width="620" height="325" loading="lazy"><p>so quiet in here.</p><a class="btn" href="#products">Pick your crunch</a></div></div>
   <div id="cfull" hidden>
     <p class="sm">Launch offer: every flavour is 25% off.</p>
     <ul class="cl" id="cl"></ul>
@@ -994,7 +997,7 @@ const MORE={
  "cheesy-sriracha":"Orange, cheesy and warm. The cheese comes first and the sriracha builds slowly, so keep the pouch close.",
  "sriracha-spice":"Loud, tangy and hot. If you put chilli on everything, start here."};
 const SERVE={"150g":"5 servings of 30\u00a0g","90g":"3 servings of 30\u00a0g","130g":"About 4 servings of 30\u00a0g"};
-const PV="?v=6"; // raise this number when a product picture changes
+const PV=self.PV0; // the number in <head>: raise it when a product picture changes
 const PP={f:null,size:null,qty:1,io:null};
 // what to drink with it
 const SIP={"crunchy-litchi":["rose lemonade","Rose and litchi are old friends."],"caramel-krisp":["iced lemon tea","The lemon keeps the caramel in line."],"double-choco-fudge":["cold coffee","Chocolate and coffee. No notes."],blueberry:["mint lemonade","Sweet, sour and very cold."],confetti:["orange soda","A party in a bowl, a party in a glass."],matcha:["an iced matcha latte","Green on green. Very calm."],"chilli-caramel":["iced lemon tea","It cools the chilli and leaves the caramel."],"garlic-cheese":["cola","The fizz makes room for one more handful."],"cheddar-cheese":["cola","Salty and fizzy, like the good seats at the movies."],"cheesy-sriracha":["mint lemonade","It puts the fire out. Mostly."],"sriracha-spice":["iced lemon tea","You will need it."]};
